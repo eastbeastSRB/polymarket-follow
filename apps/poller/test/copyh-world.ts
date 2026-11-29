@@ -50,9 +50,9 @@ export const keyOf = (
   return `${format}/hourly/${d.toISOString().slice(0, 10).replaceAll("-", "")}/${d.getUTCHours()}.lz4`;
 };
 
-/** A raw store of these files (text by key), each an LZ4 frame, its folder `…\WAVE-H\store`; its list, key to SHA-256. */
+/** A raw store of these files (text by key, read once: a generator keeps a large world out of memory), each an LZ4 frame, its folder `…\WAVE-H\store`; its list, key to SHA-256, in the files' order. */
 export function makeStore(
-  files: ReadonlyMap<string, string>,
+  files: Iterable<readonly [string, string]>,
   blockSize = 65_536,
 ) {
   const root = mkdtempSync(path.join(tmpdir(), "copyh-store-"));
