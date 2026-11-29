@@ -426,6 +426,8 @@ describe("a round's refusals (C14, in its order)", () => {
     const ready = (round: number) => () =>
       readyForRound({ root, packageRoot: pkg, round });
     const tries = JSON.stringify({ rounds: [[tryOf("a")], [tryOf("b")]] });
+    expect(ready(2)).toThrow("round 2: round 1's output is not written");
+    expect(await codeOf(ready(2))).toBe(5);
     put(roundFile(root, 1), "{}");
     expect(ready(1)).toThrow(AlreadyRun);
     expect(await codeOf(ready(1))).toBe(5);

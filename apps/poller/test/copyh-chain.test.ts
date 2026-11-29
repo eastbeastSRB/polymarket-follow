@@ -43,8 +43,10 @@ import {
   REHEARSAL_WINDOW,
   WORKER_HEAP_GB,
 } from "../src/copyh/design.js";
+import { sealedOf } from "../src/copyh/fresh2.js";
 import { fundingKey, readWindow } from "../src/copyh/funding.js";
 import { FROZEN_FILE } from "../src/copyh/gate.js";
+import { SealedResult } from "../src/copyh/phase-sealed.js";
 import { RANGES } from "../src/copyh/range.js";
 import {
   PACKAGE_ROOT,
@@ -681,6 +683,11 @@ describe.runIf(MODE === "pieces" || MODE === "chain")(
         };
         for (const x of result.sets)
           expect(x.statistic.money, x.name).toMatchObject(onF2);
+        // Each set's sentences at its own z: MAIN's print its bounds at 1.645.
+        for (const x of SealedResult.parse(result).sets)
+          expect(x.sentences, x.name).toEqual(
+            sealedOf(x.statistic, x.z).sentences,
+          );
         copiesHeld(positionsOf(look, result.positions), world.traders);
         expect(Object.keys(report.main).sort()).toEqual([
           "concentration",

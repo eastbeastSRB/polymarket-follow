@@ -2,9 +2,11 @@
  * A part's write (src/copyh/engine.ts `runJob`; COPYH-ENGINE-REVIEW-2 H1 and
  * M3), in this process: a made-up chunk stands for gigabytes (its length
  * passes its bytes), and node:fs's writeSync, stubbed, counts its writes
- * without making them and refuses one of 2^31 bytes or more, as Node does.
+ * without making them and refuses one of 2^31 bytes or more, as Node does;
+ * renameSync refuses with EPERM while asked to, as Windows does.
  * A part above 2 GiB, whole or as chunks, is written a gigabyte a write at
- * most, through one file descriptor, flushed before its rename.
+ * most, through one file descriptor, flushed before its rename; a refused
+ * rename is tried again.
  */
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -14,8 +16,12 @@ import { runJob } from "../src/copyh/engine.js";
 import { SEALED } from "../src/copyh/seal.js";
 import { loadResearch } from "../src/paper/research.js";
 
-/** The calls of node:fs's writers while `on`. */
-const fs = vi.hoisted(() => ({ on: false, calls: [] as unknown[][] }));
+/** The calls of node:fs's writers while `on`; the renames left to refuse. */
+const fs = vi.hoisted(() => ({
+  on: false,
+  calls: [] as unknown[][],
+  refuse: 0,
+}));
 vi.mock("node:fs", async (importOriginal) => {
   const real = await importOriginal<typeof import("node:fs")>();
   const writeSync = (fd: number, b: unknown, ...rest: unknown[]): number => {
@@ -45,6 +51,12 @@ vi.mock("node:fs", async (importOriginal) => {
   };
   const renameSync = (...a: Parameters<typeof real.renameSync>) => {
     if (fs.on) fs.calls.push(["rename", a[0], a[1]]);
+    if (fs.on && fs.refuse > 0) {
+      fs.refuse -= 1;
+      throw Object.assign(new Error("EPERM: operation not permitted, rename"), {
+        code: "EPERM",
+      });
+    }
     real.renameSync(...a);
   };
   const stubs = { writeSync, openSync, fsyncSync, closeSync, renameSync };
@@ -144,6 +156,17 @@ describe("a part's write (H1, M3)", { timeout: 60_000 }, () => {
       ...writesOf(fd, 3 * GB + 5),
       ["fsync", fd],
       ["close", fd],
+      ["rename", `${file}.tmp`, file],
+    ]);
+    expect(readFileSync(file, "utf8")).toBe(`${HEADER}\n`);
+  });
+
+  it("tries a refused rename again", async () => {
+    fs.refuse = 1;
+    const { reply, file, calls } = await written("whole");
+    expect(reply).toMatchObject({ ok: true, id: "c000" });
+    expect(calls.filter(([c]) => c === "rename")).toEqual([
+      ["rename", `${file}.tmp`, file],
       ["rename", `${file}.tmp`, file],
     ]);
     expect(readFileSync(file, "utf8")).toBe(`${HEADER}\n`);

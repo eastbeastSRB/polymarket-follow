@@ -287,6 +287,7 @@ describe("FRESH-2's judged sets (C14 (4); C12's verdict)", () => {
     for (const c of [
       [...confirmed("CONFIRMED", "CONFIRMED")].reverse(),
       confirmed("CONFIRMED", "CONFIRMED").slice(1),
+      confirmed("CONFIRMED", "CONFIRMED").slice(0, 1),
       [
         { name: "a", reading: "CONFIRMED" },
         { name: "c", reading: "CONFIRMED" },
@@ -344,12 +345,19 @@ describe("FRESH-2's one funding list (the supervisor's ruling, 2026-11-27)", () 
     );
   });
 
-  it("refuses a window in both lists and a missing list (exit 5)", () => {
+  it("refuses a window in both lists, a line not of a list's form and a missing list (exit 5)", () => {
     const l = lists();
     writeFileSync(l.two, `${H(4)} *info/fundingHistory/ETH/1.json\n`);
     const twice = () => composedFunding(path.join(l.dir, "e"), [l.one, l.two]);
     expect(twice).toThrow(/info\/fundingHistory\/ETH\/1\.json twice/);
     expect(codeOf(twice)).toBe(5);
+    writeFileSync(l.two, "not a list line\n");
+    const malformed = () =>
+      composedFunding(path.join(l.dir, "e"), [l.one, l.two]);
+    expect(malformed).toThrow(
+      /^FRESH-2's funding lists: data\.sha256: line 1 is not a list line$/,
+    );
+    expect(codeOf(malformed)).toBe(5);
     const gone = () =>
       composedFunding(path.join(l.dir, "e"), [
         l.one,

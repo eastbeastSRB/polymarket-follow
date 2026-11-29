@@ -488,7 +488,7 @@ describe("the identity and the logs (C0; the store review's L15)", () => {
     expect(codeOf(missing)).toBe(5);
   });
 
-  it("copies copyh/calibration.json into a look's report, held to the SHA-256 its identity names; one changed after the identity was taken, or not JSON, refused (exit 5)", () => {
+  it("copies copyh/calibration.json into a look's report, held to the SHA-256 its identity names; one changed after the identity was taken, not JSON, or JSON that is not an object, refused (exit 5)", () => {
     const pkg = temp("pkg-calibration");
     for (const f of ["dist/schedule.js", "dist/log.js"]) {
       mkdirSync(path.dirname(path.join(pkg, f)), { recursive: true });
@@ -522,6 +522,10 @@ describe("the identity and the logs (C0; the store review's L15)", () => {
       /no calibration that parses/,
     );
     expect(codeOf(() => calibrationOf(file, named))).toBe(5);
+    writeFileSync(file, "[]");
+    const list = { lists: { "calibration.json": sha256("[]") } };
+    expect(() => calibrationOf(file, list)).toThrow(/ is not the calibration$/);
+    expect(codeOf(() => calibrationOf(file, list))).toBe(5);
   });
 
   it("copies the program's day logs beside a look's outputs, and nothing else", () => {
@@ -847,7 +851,7 @@ describe(
       });
     });
 
-    it("prices the rehearsal's fortnight in memory by the code that prices at step 1: on the whole world's window its lines are RESULT's, no file of priced copies written; a window before the copy holds none", async () => {
+    it("prices the rehearsal's fortnight in memory by the code that prices at step 1: on the whole world's window, its Mondays from its first, its lines are RESULT's, no file of priced copies written; a window before the copy holds none", async () => {
       const kit = await loadResearch();
       const r = resultOf(first.e.result.dir, first.e.result.record);
       const dir = path.join(engineDir(), "fortnight");
@@ -857,6 +861,11 @@ describe(
         lanes: NO_LANES,
       });
       const f = await fortnightOf(run, kit, [M1, END], never);
+      // The window's Mondays from its first: BUILD's part takes M1 and M2.
+      expect(headerOf(path.join(dir, "build"), "b001").inputs).toMatchObject({
+        stage: [M1, END],
+        mondays: [M1, M2],
+      });
       const [p] = [
         ...positionLines({
           prices: first.e.prices,

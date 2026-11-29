@@ -358,7 +358,7 @@ describe("the build phase (C4–C8, C10, C11)", { timeout: 60_000 }, () => {
     ]);
   });
 
-  it("counts the most fills of one order event the kit merged into an entry group (the rehearsal's print; decisions 2026-11-26), an event merged into none not counted", async () => {
+  it("counts the most fills of one order event the kit merged into an entry group (the rehearsal's print; decisions 2026-11-26), an event merged into none not counted; one merged event of one fill counted 1", async () => {
     const t0 = at(3, 10);
     /** One order event of A's: n fills of one oid at one time, each its own position before it. */
     const event = (n: number, time: number, oid: number, from: number) =>
@@ -382,6 +382,15 @@ describe("the build phase (C4–C8, C10, C11)", { timeout: 60_000 }, () => {
     ]);
     const { built } = await buildRun(w);
     expect(built.facts).toMatchObject({ built: 1, largestMerged: 3 });
+    // One merged event of one fill: 1.
+    const one = await phaseWorld([
+      ...event(1, t0, 9_401, 0),
+      ...event(1, t0 + 30_000, 9_411, 1),
+    ]);
+    expect((await buildRun(one)).built.facts).toMatchObject({
+      built: 1,
+      largestMerged: 1,
+    });
   });
 });
 

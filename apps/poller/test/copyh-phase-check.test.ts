@@ -11,7 +11,9 @@
  * MAIN's by its habits). The part's labels are the kit's on both captures
  * read here from the store, L's difference listed with MAIN's, A's MAIN
  * under both, and the pass mark failing (1 of 2); LABELS itself leaves L
- * out of P1 there; the large lane gives the same check.
+ * out of P1 there; the large lane gives the same check. An account whose
+ * whole capture passes fillsMax is counted apart, never as a difference;
+ * an account's bucket is its address's last two hex digits.
  */
 import { describe, expect, it } from "vitest";
 import { readBucket } from "../src/copyh/accounts.js";
@@ -20,6 +22,7 @@ import { ARCHIVE_START } from "../src/copyh/design.js";
 import { boundedCapture, labelOf } from "../src/copyh/labels.js";
 import { normOf } from "../src/copyh/normalize.js";
 import {
+  bucketOf,
   checksOf,
   labelCheckOf,
   labelCheckParts,
@@ -204,4 +207,51 @@ describe("the label bound's check where the bound binds (C15 (c) 7)", () => {
       );
     },
   );
+
+  it(
+    "counts apart every account whose whole capture passes fillsMax, with its fills, never as a difference",
+    { timeout: 120_000 },
+    async () => {
+      const parts = await checked(
+        engineDir(),
+        "LABELCHECK",
+        labelCheckParts(
+          { ...world.reading, code: "made-up", fillsMax: 0, lane: null },
+          [1],
+          [M2],
+        ),
+      );
+      const views = readBucket(
+        [world.store],
+        1,
+        { from: ARCHIVE_START, to: M2 },
+        KINDS,
+      );
+      const whole = (a: string) =>
+        views.find((v) => v.addr === a)!.count(ARCHIVE_START, M2);
+      // A, B and L are apart; C, silent in the 14 days, is checked alone.
+      expect(parts).toEqual([
+        {
+          mondays: [
+            {
+              M: M2,
+              checked: 1,
+              main90: 0,
+              mainWhole: 0,
+              differ: [],
+              apart: [A, addr(0xb01), L].map((a) => [a, whole(a)]),
+              deferred: [],
+            },
+          ],
+        },
+      ]);
+    },
+  );
+});
+
+describe("an account's bucket (C3)", () => {
+  it("takes an account's bucket from its address's last two hex digits", () => {
+    expect(bucketOf(L)).toBe(1);
+    expect(bucketOf(addr(0xfa5))).toBe(0xa5);
+  });
 });

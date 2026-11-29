@@ -863,9 +863,14 @@ describe(
         minutes: 60,
         freezeWaits: true,
       });
+      // The freeze waits on the mark set's share, not the 5-minute rule's.
+      expect(settlementMarkOf({ 5: 0.02, 60: 0.01 })).toMatchObject({
+        minutes: 60,
+        freezeWaits: false,
+      });
     });
 
-    it("gives each coin's first Settlement before END with its market trades in the minutes after its own and MAIN's entries after it (RL11); a trade in the Settlement's minute left out, a Settlement at END none", async () => {
+    it("gives each coin's first Settlement before END with its market trades in the minutes after its own and MAIN's entries after it (RL11); a trade in the Settlement's minute left out, a Settlement at END or after it none", async () => {
       const s = at(1, 5) + 10_000;
       const W = addr(0xa05);
       const sol = (time: number, tid: number) =>
@@ -904,6 +909,8 @@ describe(
           mainEntriesAfter: 1,
         },
       ]);
+      // A Settlement at END, then one after it: none.
+      expect(settlementsOf([store], s, {}, coins)).toEqual([]);
       expect(
         settlementsOf(
           [store],
@@ -993,6 +1000,22 @@ describe("the checks' pieces (C15 (c) 5 and 7, RL4)", () => {
       pass: false,
     });
     expect(two.pass).toBe(false);
+    // Two Mondays, the first failing and the second passing: the check fails.
+    const later = M + 7 * DAY_MS;
+    const both = labelCheckOf(
+      [
+        {
+          mondays: [
+            day({ mainWhole: 100, differ: differs(1, "main") }),
+            day({ M: later, mainWhole: 101, differ: differs(1, "main") }),
+          ],
+        },
+      ],
+      [M, later],
+      0.01,
+    );
+    expect(both.mondays.map((d) => d.pass)).toEqual([false, true]);
+    expect(both.pass).toBe(false);
   });
 
   it("names the ten built accounts with the most exit rows, a tie by address", () => {
@@ -1036,8 +1059,14 @@ describe("the checks' pieces (C15 (c) 5 and 7, RL4)", () => {
     const large: LabelsPart[] = [
       {
         vaults: [],
-        mondays: [monday({ counts: { directional: 1, churner: 1 }, p1: [a!] })],
+        mondays: [
+          monday({ counts: { directional: 1, churner: 1 }, p1: [a!] }),
+          // a's second P1 Monday, a week on: its history counts both.
+          monday({ M: M + 7 * DAY_MS, p1: [a!] }),
+        ],
       },
+      // A second part of the same Monday: its labels summed with the first's.
+      { vaults: [], mondays: [monday({ counts: { directional: 2 } })] },
     ];
     const build: Pick<BuildFacts, "deferred" | "tooManyFills"> = {
       deferred: [[a!, 3e6]],
@@ -1056,11 +1085,11 @@ describe("the checks' pieces (C15 (c) 5 and 7, RL4)", () => {
             [a, 5e6, true],
             [b, 4e6, false],
           ],
-          largeLabels: { directional: 1, churner: 1 },
+          largeLabels: { directional: 3, churner: 1 },
           tooLarge: [[c, 2e7]],
         },
       ],
-      histories: { largeLane: [[a, 3e6, 1]], tooManyFills: [[d, 9e6, 1]] },
+      histories: { largeLane: [[a, 3e6, 2]], tooManyFills: [[d, 9e6, 1]] },
       largest: { p1CapturePastLane: 5e6, history: 9e6 },
     });
   });

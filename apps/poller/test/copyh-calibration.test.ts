@@ -4,17 +4,19 @@
  * prices of one moment only:
  * - the asset_ctxs reader, as WAVE-H reads its marks: a minute from the row
  *   of the latest stamp in (m, m + 1 min], the first line on a tie; another
- *   coin's row skipped, a failed row counted, a row at or after the bound
- *   never used; the impact prices of that row;
+ *   coin's row skipped, a failed row counted (a price of 0 among them), a
+ *   row at or after the bound never used; the impact prices of that row;
  * - a cell pairs a minute's tape with that same minute's row alone: never a
- *   difference of two instants;
+ *   difference of two instants; a crossed impact row gives the mark alone;
+ *   each value's standard error is sd/√n;
  * - a book's half-spread and its $1,000 walk from each side, a level crossed;
  *   the book half's days and coins from the book list;
  * - on the phases' world, through real child processes: the mark half's day
  *   held to WAVE-H's list, its one cell at A's trade minute (a row stamped
  *   at that minute's start belongs to the minute before and pairs with
  *   nothing); the book half's one cell, from the last snapshot at or before
- *   the hour start in the hour files WAVE-H reads, against C9's c.
+ *   the hour start in the hour files WAVE-H reads, against C9's c; a list
+ *   not the one its part names refused for either half.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -31,6 +33,7 @@ import {
   cellsOf,
   marksOf,
   marksParts,
+  marksSummary,
 } from "../src/copyh/phase-calibration.js";
 import { StoreError, sha256 } from "../src/copyh/run.js";
 import { spreadsOf } from "../src/copyh/setting.js";
@@ -56,7 +59,7 @@ const row = (time: string, coin: string, mark: string, bid = "", ask = "") =>
 const SOL = 2;
 
 describe("the asset_ctxs reader (C13's mark half)", () => {
-  it("gives each minute the row of the latest stamp in (m, m + 1 min], the first line on a tie; another coin skipped, a failed row counted, a row at or after the bound unused; the impact prices of that row", () => {
+  it("gives each minute the row of the latest stamp in (m, m + 1 min], the first line on a tie; another coin skipped, a failed row counted (a price of 0 among them), a row at or after the bound unused; the impact prices of that row", () => {
     const text = [
       HEADER,
       row("2025-09-16T00:01:00Z", "SOL", "100", "99.9", "100.1"),
@@ -88,12 +91,22 @@ describe("the asset_ctxs reader (C13's mark half)", () => {
     for (const k of [2, 3, 4, 6, 29])
       expect(Number.isNaN(d.mark[k]!), String(k)).toBe(true);
     expect(count).toEqual({ rows: 8, failed: 2, late: 1, twice: 2 });
+    const zero = ctxsOf(
+      [HEADER, row("2025-09-16T00:01:00Z", "SOL", "0"), ""].join("\n"),
+      new Set(["SOL"]),
+      DAY,
+      DAY + 30 * MINUTE_MS,
+    );
+    expect([zero.byCoin.size, zero.count]).toEqual([
+      0,
+      { rows: 1, failed: 1, late: 0, twice: 0 },
+    ]);
     expect(() => ctxsOf("time,coin\n", new Set(), DAY, DAY + DAY_MS)).toThrow(
       /asset_ctxs header/,
     );
   });
 
-  it("pairs a minute's tape with that same minute's row alone: never a difference of two instants", () => {
+  it("pairs a minute's tape with that same minute's row alone: never a difference of two instants; a crossed impact row gives its minute the mark alone", () => {
     const tape = (k: number) => [100, 102, Number.NaN, 106][k] ?? Number.NaN;
     const nan = Number.NaN;
     const c = cellsOf(tape, {
@@ -105,6 +118,30 @@ describe("the asset_ctxs reader (C13's mark half)", () => {
     expect(c.mark).toEqual([0, 0]);
     expect(c.impactMid).toEqual([0]);
     expect(c.impactHalf).toEqual([100]);
+    // Its ask below its bid.
+    expect(
+      cellsOf(() => 100, {
+        mark: Float64Array.of(100),
+        bid: Float64Array.of(100.1),
+        ask: Float64Array.of(99.9),
+      }),
+    ).toEqual({ mark: [0], impactMid: [], impactHalf: [] });
+  });
+
+  it("gives each value's cells and mean with its standard error, sd/√n, none of one cell", () => {
+    const s = marksSummary(kit, [
+      {
+        day: DAY,
+        count: { rows: 0, failed: 0, late: 0, twice: 0 },
+        byCoin: { SOL: { mark: [1, 4], impactMid: [2], impactHalf: [] } },
+      },
+    ]);
+    // sd = √4.5 over two cells: SE = √4.5 / √2 = 1.5.
+    expect(s.byCoin.SOL).toMatchObject({
+      markBps: { cells: 2, mean: 2.5, se: expect.closeTo(1.5, 12) as unknown },
+      impactMidBps: { cells: 1, mean: 2, se: null },
+      impactHalfBps: { cells: 0 },
+    });
   });
 });
 
@@ -176,7 +213,7 @@ describe(
   "the calibration on the phases' world, through real child processes",
   { timeout: 120_000 },
   () => {
-    it("pairs A's trade minute with its own row, held to WAVE-H's list; reads the book half's one cell from the last snapshot at or before the hour start, against C9's c", async () => {
+    it("pairs A's trade minute with its own row, held to WAVE-H's list; reads the book half's one cell from the last snapshot at or before the hour start, against C9's c; a list not its part's refused for either half", async () => {
       const world = await phaseWorld();
       const trade = 600;
       expect(minuteOf(trade)).toBe(CALIBRATION_DAY + 10 * HOUR_MS);
@@ -275,6 +312,43 @@ describe(
           },
         },
       });
+      // A list that is not the one its part names: refused, for either half.
+      const wrongMarks = phaseOf(
+        engineDir(),
+        "CALIBRATION-MARKS",
+        "phase-calibration.js",
+        "marksPart",
+        marksParts(
+          {
+            ...world.reading,
+            code: "made-up",
+            end: END,
+            coins,
+            list: "0".repeat(64),
+          },
+          [CALIBRATION_DAY],
+        ),
+        { ...context, wavehList: w.list },
+      );
+      await expect(runPhase(wrongMarks)).rejects.toThrow(/is not its part's/);
+      const wrongBooks = phaseOf(
+        engineDir(),
+        "CALIBRATION-BOOKS",
+        "phase-calibration.js",
+        "booksPart",
+        booksParts(
+          {
+            ...world.reading,
+            code: "made-up",
+            end: END,
+            list: "0".repeat(64),
+          },
+          [`market_data/20250916/10/l2Book/SOL.lz4`],
+          new Map([["SOL", SOL]]),
+        ),
+        { ...context, booksList: w.books },
+      );
+      await expect(runPhase(wrongBooks)).rejects.toThrow(/is not its part's/);
       // The day file changed after its list: refused (exit 5), never read.
       writeFileSync(
         path.join(w.store, "asset_ctxs", "20250916.csv.lz4"),

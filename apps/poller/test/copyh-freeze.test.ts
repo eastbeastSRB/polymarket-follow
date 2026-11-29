@@ -636,7 +636,7 @@ describe(
       ).toEqual(["copyh/choice.json", "copyh/look1.sha256"]);
     });
 
-    it("--rounds refuses, writing nothing: choice.json not the program's or missing, a look file missing, a file of the list before changed, added elsewhere or gone, the tree's list not the tag's, a tag not the next free, a tree not clean", async () => {
+    it("--rounds refuses, writing nothing: choice.json not the program's, missing from the tree or from the program's folder, a look file missing, a file of the list before changed, added elsewhere or gone, the tree's list not the tag's, a tag not the next free, a tree not clean", async () => {
       const refused = async (
         change: (r: Repo) => void,
         why: RegExp,
@@ -664,6 +664,10 @@ describe(
         () => {},
         /the rounds' list \(copyh-freeze\.cjs --rounds\) holds copyh\/choice\.json; this tree does not: nothing written/,
         { choice: false },
+      );
+      await refused(
+        (r) => rmSync(path.join(r.root, "rounds", "choice.json")),
+        /no .*rounds[\\/]choice\.json: nothing written/,
       );
       await refused(
         (r) => rmSync(path.join(r.root, "look1", "report.json")),
