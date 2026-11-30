@@ -800,7 +800,7 @@ describe(
       });
     });
 
-    it("takes the worker heap at twice the largest peak measured, rounded up to a whole GB, naming where it was, and cuts the parts above the 20 GB cap", () => {
+    it("takes the worker heap at twice the largest peak measured, rounded up to a whole GB, naming where it was, and cuts the parts above the large lane's 20 GB heap", () => {
       const peaks = (rss: number) => ({
         pass: { main: { rss: 2 ** 30 }, workers: [{ rss }, { rss: 2 ** 29 }] },
         merge: { rss: 2 ** 31 },

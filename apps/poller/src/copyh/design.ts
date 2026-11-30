@@ -135,9 +135,10 @@ export const CLOSED_WINDOWS: readonly (readonly [number, number])[] = [
 /**
  * Each thread's old-generation ceiling, GB: every pass worker's, the
  * program's own (the merge, the integrity) and each engine child's in the
- * normal lanes (the large lanes run at LARGE_LANE_HEAP_GB). Set before the
- * freeze (C15; the supervisor's rulings of 2026-11-28 23:31Z and 2026-11-30
- * 09:20Z): twice the rehearsal's largest running peak of what runs under it,
+ * normal lanes (the large lanes run at LARGE_LANE_HEAP_GB, or at the step's
+ * worker heap when larger). Set before the freeze (C15; the supervisor's
+ * rulings of 2026-11-28 23:31Z and 2026-11-30 09:20Z): twice the
+ * rehearsal's largest running peak of what runs under it,
  * BUILD's 10,236 MB (b/b080; copyh/rehearsal.json, 2026-11-28), rounded up
  * to a whole GB. A run file's peak is its long-lived child's running peak; a
  * part alone in a fresh child needs less: LABELS b075-m016 8,585 MB, BUILD

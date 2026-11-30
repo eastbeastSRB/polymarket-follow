@@ -1292,9 +1292,11 @@ rehearsal's fortnight and the tests' worlds. A module a rule:
   sized by the index alone, `partSizesOf`, the rehearsal's print).
 - `phase-removal.ts` (C10): REMOVAL, a part a coin: its keys from every
   BUILD and BUILD-L part (each part held to its record once a process,
-  `heldPart`, then its coin's lines read by the index), a Monday at a time
-  and by line by the mask, each group through the kit's `removalOf`
-  (judge.ts), read back: the coin's removal tables for PRICES.
+  `heldPart`, then its coin's lines read by the index), held by Monday in
+  three plain arrays (`MondayKeys`: mask, time, tid), fed by `coinKeys` as
+  a generator, a part opened only when its keys are wanted (7968993); then
+  a Monday at a time and by line by the mask, each group through the kit's
+  `removalOf` (judge.ts), read back: the coin's removal tables for PRICES.
 - `phase-coin.ts` (C9, C16): a coin's reading for TRIPWIRE and PRICES:
   its bars across the reading's stores (`coinOf`) and its funding rows from
   the windows `copyh/funding.sha256` lists for it that start before END,
