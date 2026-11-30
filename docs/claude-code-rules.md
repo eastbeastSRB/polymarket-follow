@@ -245,6 +245,13 @@ The supervisor owns this file (CLAUDE.md, WHO EDITS WHICH DOC).
   (`-t` alone can fail on its own) (POLISH-FIX, 2026-11-20).
 - **Never move or rename a file that a running command still reads** (a
   commit message file during its verify; POLISH-RULES, 2026-11-20).
+- **A break on code that runs in an engine child rebuilds dist around the
+  break:** the child loads the built program, so a break left in the
+  source alone is never run and only looks like a survivor (COPYH-SURVIVORS,
+  2026-11-29: 4 of 40).
+- **A break script writes by absolute path:** a script that `cd`s into the
+  repository and writes a relative path leaves a file in the working tree
+  (COPYH-CHECK-2, 2026-11-30).
 
 ## Research studies (round 2, 2026-11-11)
 
@@ -328,6 +335,26 @@ The supervisor owns this file (CLAUDE.md, WHO EDITS WHICH DOC).
   (COPYH-BREAKS' P13, COPYH-GUARDS, 2026-11-26).
 - **A COPY-H part's `dir` column holds at most 256 names** (COPYH-GUARDS,
   2026-11-26).
+- **A hash-checked part can still hold a wrong number:** a silent memory
+  fault changed two header numbers of one part of E's twin after they were
+  computed (decisions 2026-11-28). Every store build keeps its twin, and a
+  third computation of the one part picks the right build.
+- **A peak at a high heap ceiling overstates the need:** V8 grows the heap
+  far past the live set before it collects, and a run file's `maxRssMb` is
+  a long-lived child's running peak. Find a phase's need by completing it
+  under a lower ceiling in a fresh child (COPYH-ENGINE-12, COPYH-CAPACITY,
+  2026-11-30).
+- **The store's columns are Buffers, off-heap, counted in RSS but not in
+  `--max-old-space-size`:** size the number of workers by RSS, not by the
+  heap ceiling (COPYH-CAPACITY, 2026-11-30).
+- **Count growth in kept fills, never in raw bytes:** HIP-3's builder-dex
+  fills, which COPY-H does not keep, became 29–53% of S's bytes
+  (COPYH-CAPACITY, 2026-11-30).
+- **Tens of millions of small records go in plain parallel arrays:** a
+  Zod-parsed tuple kept whole costs ~241 B (its 17-slot backing array),
+  three arrays ~59 B a record. Feed them from a generator, and measure the
+  bytes a record on 2 M made-up ones with `--expose-gc` (COPYH-ENGINE-13,
+  2026-11-30).
 - **A long run gets a generous heap ceiling from its start** (the owner,
   2026-11-17): size it from a measured peak with a wide margin, never from
   an estimate made on a smaller sample. This PC has 31.9 GB of RAM. WAVE-H's

@@ -1,5 +1,262 @@
 # Decisions log (append-only; newest on top)
 
+2026-11-30 (the supervisor — COPY-H's REHEARSAL PASSED; ITS VALUES SET;
+EVERY PHASE FITS AT S's AND FRESH-2's SIZE AFTER TWO MEMORY FIXES WITH
+OUTPUTS UNCHANGED; READY TO FREEZE): **EVERY PRE-FREEZE CHECK PASSED. NO
+OUTCOME OF E HAS BEEN SEEN.**
+
+**The rehearsal on E (C15 (c)) passed**, 2026-11-28 08:31:44Z–23:23:54Z,
+from runner4 (`git archive` of `001658d`, program `aeea9f84…a289`; store
+closure `31faeb25…3a27`, E's store's).
+- 56 runs. R26 stopped on one 0xC0000005 in a LABELS child and was rerun
+  unchanged, as code-rules allow. No other exit.
+- LABELS-L (517 deferred pairs of 27 accounts, 3.03 G capture fills a
+  copy) took 16:13Z–21:19Z.
+- One commit charge touched 39.9 of 40.9 GB in BUILD with 3 workers. The
+  owner closed other apps at ~17:00Z.
+- Committed as `c291032`: rehearsal.json `ab6ce250…` and calibration.json
+  `34e2c071…`.
+- Its prints: ids met twice 1,390; size-0 entries 0; largestMerged 5,427
+  (under 100,000, no ruling).
+- Its values: the settlement mark 60 (1.545% of copies at 5 minutes,
+  0.048% at 60); the kit and the label bound pass.
+
+**The label cap** (C4): one account, `0xecb63caa…2b00`, was above 13,000,000
+at 4 Mondays (2025-11-24 to 12-15). The large lane labelled it non-P1 at
+every other Monday. Labelled once with the cap lifted (COPYH-VALUES,
+2026-11-29 00:10–00:17Z, LABELS-L's own function at the 20 GB cap, copies
+equal), all 4 came out "algorithm", none P1. So **LABEL_FILLS_MAX stays
+13,000,000 and HISTORY_FILLS_MAX 8,500,000** (the largest history is
+4,219,260), as C4's formula gives them.
+
+**The breaks for commits 13 on:** 271 breaks in 17 lists (COPYH-BREAKS-2
+prepared them, COPYH-BREAKS-RUN ran them 2026-11-29 00:30–02:03Z, at
+`c291032`).
+- 231 were killed and 40 survived; all 66 controls passed.
+- COPYH-SURVIVORS read the 40 and found **no bug**:
+  - 4 were never tested: their code runs in an engine child built from
+    dist, which the runner had not rebuilt;
+  - 7 are equivalent;
+  - 29 are gaps in right code.
+- COPYH-TESTS added 26 tests in 10 test files, with no source change
+  (`83b749c`). The 25 breaks run again were all killed.
+- Accepted with their reasons: the equivalents (f02, f08, q01, d21, h17,
+  x11) and the prints that decide nothing (f04, f05, f09, q03, d23, h20,
+  x06, g03).
+- d24's assertion runs in the chain only, at the chain run on the
+  candidate (below).
+
+**The values set before the freeze** (COPYH-VALUES-2, `2e6d9fb`):
+- SETTLEMENT_MARK_MINUTES 60;
+- WORKER_HEAP_GB 20 (twice BUILD's running peak, 10,236 MB, rounded up);
+- LABEL_FILLS_MAX 13,000,000; HISTORY_FILLS_MAX 8,500,000;
+- FORTNIGHT_MINUTES 5 (the fortnight's and the counts' seconds, 200.5 s,
+  rounded up, + 1 minute);
+- rules.md's 10 markers replaced; C17's own sentence is the one left;
+- `--closure` prints `31faeb25…3a27` (checked by the supervisor).
+
+**The full-size measurement** (COPYH-VALUES-2, `57edce3`; made-up worlds
+at E's real bytes a copy within 0.03%, at E's average rate, S ×1.513 and
+FRESH-2 ×2.060 of E's span; one child a copy, copies equal). **At S,
+RESULT ran out of memory at its 20 GB cap**: it kept every voted copy whole
+for its prints. After the freeze this could not have been fixed.
+- COPYH-ENGINE-12 (`b679e62`) made the print copies keep only what
+  `reportOf` reads, and `statisticOf` lean, with the same sums in the same
+  order.
+- The proof:
+  - 15 steps-world and 8 chain outputs are SHA-256-equal against
+    `57edce3` (checked by the supervisor);
+  - an independent Sonnet re-check (COPYH-ENGINE-12-CHECK) found no output
+    difference, and 0 differences in 508 old-against-new comparisons on
+    random sets;
+  - its 30 breaks: 26 killed after `87bf9a5`'s four gap tests, and 4
+    memory-only equivalents.
+- RESULT at S now completes under a 7 GB ceiling.
+
+**Peaks at a 20 GB ceiling overstate need:** V8 grows the heap far past the
+live set, and a run file's maxRssMb is a long-lived child's running peak.
+In fresh children, LABELS b075-m016 needs 8,585 MB and BUILD b080 2,902
+MB, against BUILD's 10,236 MB running peak.
+
+**Every phase's need at S's and FRESH-2's real size** (COPYH-CAPACITY,
+2026-11-30 11:58–13:39Z; one fresh child a copy, each copy's bytes equal
+to the earlier run's). **The rule** (the supervisor's; the owner left the
+call to the supervisor on 2026-11-30, asking for "correct and precise
+results without crashes"): a phase passes when its need at the stage's
+real size, times 2, fits within the 20 GB ceiling it runs under.
+- **Growth, counted in kept fills** (24 files a month; the sampled count
+  of E within ±3% of its exact count): S is 1.034× its made-up world;
+  FRESH-2 is 1.027× at November's rate, 1.13× at S's busiest month's; BTC
+  0.94× and 0.89×. Raw bytes had doubled only because HIP-3's builder-dex
+  fills, which COPY-H does not keep, became 29–53% of S's bytes.
+- **Passed:** BUILD and LABELS (E's heaviest parts complete at 3,520 and
+  5,120 MB); LABELS-L b000-m024 (completes at 10,240 MB, at the limit,
+  its accounts capped); on F2's world at 7,168 MB SEALED (4,797 MB, 885
+  s), PRICES (7,182 MB, 711 s) and TRIPWIRE (6,285 MB, 90 s); RESULT on
+  S's world under 7 GB.
+- **Failed: REMOVAL.** It ran out of memory at 9,900 MB on S's world
+  (= 20,480 / (2 × 1.034); 37.1 M keys, 8,599 MB live) and at 9,060 MB on
+  FRESH-2's (= 20,480 / (2 × 1.13); 50.5 M keys). A key cost ~241 B as a
+  Zod tuple copy (a 17-slot backing array each).
+- **The fix, COPYH-ENGINE-13 `7968993`:** REMOVAL holds a Monday's keys in
+  three plain arrays (`MondayKeys`: mask, t, tid; 59 B a key, measured on
+  2 M keys), fed by `coinKeys` as a generator. The outputs are equal
+  before and after: A = `2e6d9fb`, B = the change, each its own git
+  archive; the steps world's 22 outputs (7 REMOVAL part bodies) and the
+  chain's 578 (570 REMOVAL bodies, 180 distinct) are SHA-256-equal
+  (checked by the supervisor, by kind, hash and path).
+- **REMOVAL then completed at the rule's ceilings** (14:53–15:03Z; each
+  copy's part SHA-256-equal to the earlier run's, checked by the
+  supervisor): S at 9,900 MB 6,634 / 6,665 MB; FRESH-2 at 9,060 MB 6,562 /
+  6,545 MB; E's real c000 at 10,240 MB 6,275 / 6,247 MB, equal to the
+  rehearsal's part. **So every phase passes the rule at S's and FRESH-2's
+  real size.**
+- **BUILD's columns are off-heap Buffers, counted in RSS** (b075 holds
+  6.12 GB at E). At FRESH-2 they reach ~14–15 GB a child, so FRESH-2's
+  BUILD runs `--workers 2`, ruled in its own entry before that step. The
+  growth count is rerun before FRESH-2.
+
+**The escape hatch** (COPYH-ENGINE-13, `1409e1a`; the supervisor's
+technical call under the owner's delegation):
+- Since `2e6d9fb` the worker heap equalled its cap (20 GB), so
+  `COPYH_HEAP_GB` could no longer raise a later step's heap, as C15
+  allows.
+- `WORKER_HEAP_CAP_GB` is now 28 GB, a setting's most;
+  `LARGE_LANE_HEAP_GB` = 20 is the at-cap phases' heap and the caps' base.
+  rules.md C5, C15 and C18 say so.
+- At the default setting every heap and cap is unchanged; `run.ts` is
+  unchanged (0 diff lines), and `--closure` prints `31faeb25…3a27`
+  (checked by the supervisor).
+- A ruling that raises the setting names the number of workers and the
+  commit charge with it, since several workers at 28 GB exceed this PC's
+  31.9 GB.
+
+**The fresh re-check of both commits** (COPYH-CHECK-2, Sonnet, 2026-11-30):
+- no output difference and no bug; the grep of every use of the cap and
+  the lane heap finds each in its right role;
+- 0 differences between 2e6d9fb's grouping and the new one on 200 and
+  2,000 random key sets (a planted defect is caught in 191 of 200);
+- at the default setting every computed value of `1409e1a` equals
+  `2e6d9fb`'s;
+- 25 breaks (14 on `7968993`, 11 on `1409e1a`): 19 killed, 6 survived,
+  all 6 controls passed (the supervisor's count of its runner file).
+- COPYH-ENGINE-13's `47f4cab` added the 4 gaps' tests (coinKeys past a
+  part without the coin; more than one line of a coin's keys in a part; a
+  mask-0 key in no line; the tables in numeric Monday order past ten),
+  red-green each, plus three comment fixes. Rerun at `47f4cab`: c1-09,
+  c1-14, c1-17 and c1-18 killed.
+- Accepted with their reasons: c1-12, equivalent (the kit counts distinct
+  trades a minute, and each table is sorted by minute); c1-16, a gap no
+  input can reach (a malformed key chunk, in parts held to their SHA-256).
+
+**The chain on the freeze candidate passed** (C15 (b) once more, the
+last code-level check; the supervisor, 2026-11-30 16:20:53–16:40:07Z):
+`git archive` of `47f4cab` in the scratchpad, its own tsc build,
+`test/copyh-chain.test.ts` with COPYH_WORLD=chain.
+- 12 tests passed and 1 skipped (the pieces' gate test, as at every chain
+  run), 0 failed. FRESH-2's test passed, with d24's sentences read
+  through SealedResult.
+- Its 578 outputs (570 REMOVAL part bodies, 3 RESULT, 1 CONFIRM, 1 SEALED,
+  the look1, look2 and fresh2 result.json) are SHA-256-equal, by kind,
+  hash and path, to `7968993`'s and `2e6d9fb`'s (COPYH-ENGINE-13's A and B
+  lists). So the hatch and commit 3 changed no output.
+- The scratch's 7 junctions were unlinked one by one.
+
+`pnpm verify` is green at `47f4cab` (COPYH-ENGINE-13: 143 test files + 1
+skipped; 1,420 tests + 16 skipped). This entry's commit changes docs only,
+which Prettier ignores and no test reads.
+
+**The owner's go for the freeze** (2026-11-30 08:25Z): "yeah, you can run
+the freeze today", in answer to "May I run the freeze today once every
+check passes, without waiting for you?".
+
+2026-11-28 (the supervisor — E'S STORE BUILT TWICE AND ITS INTEGRITY PASSED,
+AFTER A SILENT FAULT IN THE TWIN; THE PRE-FREEZE RUNS):
+**E'S STORE (THE FIRST BUILD) IS THE RECORD, UNCHANGED. THE TWIN CAUGHT A
+SILENT MEMORY FAULT IN ITS OWN BUILD, AND THE TWIN ALONE WAS REBUILT. NO
+OUTCOME OF E HAS BEEN SEEN.**
+
+**The twin and the first integrity.** E's twin (`build --range E --twin`,
+runner3, code `cbb010fc…9240`) ran 2026-11-27 12:35Z–21:30Z with exit 0.
+`integrity --range E` then stopped at exit 7 ("the two builds differ"). Two
+of 5,711 partitions differed: bars/002/2026-03 (ATOM) and bars/004/2026-03
+(DYDX). Every other file and partition was equal, including files.jsonl.
+
+- The cause is part 6893 (the hour 2026-03-08 18Z). Its two copies differ
+  in 4 header bytes: the `start` of iid 2's and iid 4's bars. The payloads
+  are equal.
+- The first build's starts (18:01, 18:09) are the minutes of each coin's
+  first taker, and start + minutes (59, 48) covers its last taker. The
+  twin's (18:00 for both) end before the coins' own last takers.
+- writers.ts barsOf sets start and the minutes from one value. No code
+  writes start later. So the twin's two numbers were changed after the
+  computation: a silent memory fault in E-twin16's run (written 16:08:40Z),
+  on the machine that blue-screened twice that week (0x1A on 11-26).
+- A third computation of part 6893 alone, by runner3's own code into a
+  scratch folder, equals the first build's part byte for byte
+  (`4f3dfcb7…49ab`). The twin's was `b422c0e8…6672`.
+
+**Ruled (the supervisor, 2026-11-27 ~21:44Z).** The first build stays as
+E's store, untouched.
+- The twin's part 6893 and its store were moved aside, never deleted, to
+  `F:\polymarket-follow-research\COPY-H-aside-20261127\E-twin\`, with a
+  manifest.
+- The twin was rebuilt: the pass redid that one part, the merge ran whole,
+  21:45Z–06:19Z.
+- Nothing was repaired in code.
+- This is the pre-freeze store. Step 1's own rule for a difference (rules
+  C15: exit 7, both builds moved aside, step 1 run again) is unchanged.
+
+**The integrity passed** (2026-11-28 07:54Z):
+- builds.json `27fd0391…f5f9`: equal, 71,863 files read back, no problem.
+- integrity.json `7c1d69b6…a229`: passed.
+  - K0 0.
+  - K1: 7 listed, 0 unexpected.
+  - K2: 15 days re-read from the raw files, 0 cells differing.
+  - K3: 89 holes, as the count found.
+- The counts equal the manifest's: kept 1,932,059,087; failed 268, all
+  `1.sz`; outcome 2,453,238.
+
+**The 268 sz failures, counted** (COPYH-BUILD-E's step 7, for the record;
+the ruling "kept as failed" stands):
+- They are 134 taker–maker pairs in 63 files, on 24 coins (FARTCOIN 132,
+  XAI 16).
+- Each sz is written with 16–18 significant digits, and each lies within
+  1e-6 of its coin's lot.
+- WAVE-H's reader accepted all 268. They are 268 of 1.93 billion records.
+
+**Considered and not done:**
+- A write-time guard (a bars descriptor's start + minutes must cover its
+  own first and last taker) would have caught the fault at the part. It
+  would change the frozen store closure, so it is not added. The twin
+  comparison covers it, and every store build keeps its twin.
+- The aside data (~117 GB on F:, 508 GB free) stays until the owner rules
+  on it.
+
+**The pre-freeze runs** (COPYH-PREFREEZE-RUN):
+runner4 is `git archive` of `001658d`; its fingerprint is `aeea9f84…a289`,
+and its store closure `31faeb25…3a27` equals E's store's.
+- **The world's record run (C15 (b)) passed:** 2026-11-28
+  08:08:38–08:31:10Z, COPYH-WORLD's chain (`test/copyh-chain.test.ts`,
+  COPYH_WORLD=chain) on HEAD `001658d`.
+  - 12 tests passed, 1 skipped (the pieces' gate test), 0 failed.
+  - Every run exited 0: build --range E 42 s, step1 284 s, tries 1.4 s,
+    choice 1.3 s, step2 512 s, fresh2 465 s.
+  - Step 1 gave look 1 KEEP on the world's numbers. T1 qualified and was
+    confirmed on S at 2.24. On FRESH-2, MAIN at 1.645 and T1 at 1.96 were
+    confirmed.
+  - The control, a source changed after the tag, stopped at step 1's gate
+    (exit 4).
+  - The repository's tags and tree were unchanged.
+  - The evidence is in the supervisor's
+    `workers\COPYH-PREFREEZE-RUN\evidence\`: chain1.json `90aee963…5b43`
+    and chain.jsonl `7d1393f6…2288`.
+
+  The chain runs once more on the freeze candidate, with the values set,
+  before the tag.
+- The rehearsal on E (C15 (c)) started 08:31:44Z from runner4 and passed
+  at 23:23:54Z (decisions 2026-11-30).
+
 2026-11-27 (the supervisor — A BLUE SCREEN DURING E'S BUILD, RECOVERED;
 THE ENGINE BUILT TO COMMIT 16 AND REVIEWED TWICE; THE REHEARSAL'S COMMAND):
 **NOTHING WAS LOST TO THE CRASH. THE ENGINE MAY FREEZE AFTER THE SECOND
