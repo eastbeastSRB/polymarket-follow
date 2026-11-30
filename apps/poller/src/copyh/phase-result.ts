@@ -26,7 +26,7 @@ import type { PartFunction, PartSpec, PhaseRecord } from "./engine.js";
 import { partBytes, partLines, recordAt } from "./engine.js";
 import { positionOf, type Position } from "./phase-prices.js";
 import { rankTablesOf, type RankTables } from "./phase-rank.js";
-import { printCopyOf, reportOf, type PrintCopy } from "./prints.js";
+import { interner, printCopyOf, reportOf, type PrintCopy } from "./prints.js";
 import { StoreError } from "./run.js";
 import {
   afterTheVerdict,
@@ -212,6 +212,7 @@ export const resultPart: PartFunction = (inputs, ctx) => {
   let lines = 0;
   const set: JudgedCopy[] = [];
   const voted: PrintCopy[] = [];
+  const intern = interner();
   for (const { p, line, rank } of positionLines({
     prices: { dir: c.prices, record: recordAt(c.prices, i.prices) },
     rank: { dir: c.rank, record: recordAt(c.rank, i.rank) },
@@ -220,7 +221,7 @@ export const resultPart: PartFunction = (inputs, ctx) => {
     hash.update(`${line}\n`);
     lines += 1;
     if (inLookSet(p)) set.push(judgedCopyOf(p));
-    if (p.voted) voted.push(printCopyOf(p, rank));
+    if (p.voted) voted.push(printCopyOf(p, rank, intern));
   }
   const statistic = statisticOf(ctx.kit, set);
   const z = Z_LOOKS[i.look - 1]!;

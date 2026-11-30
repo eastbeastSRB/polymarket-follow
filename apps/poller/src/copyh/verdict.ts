@@ -66,35 +66,47 @@ export type Statistic = {
 const meanOf = (xs: readonly number[]): number | null =>
   xs.length === 0 ? null : xs.reduce((s, x) => s + x, 0) / xs.length;
 
-/** The mean of the groups' own means. */
-function meanOfMeans<T>(
-  items: readonly { readonly x: number; readonly key: T }[],
+/** The mean of the groups' own means, each group's sum and the means' sum taken in order from 0, as `meanOf` sums. */
+function meanOfMeans<I extends { readonly x: number }, K>(
+  items: readonly I[],
+  keyOf: (i: I) => K,
 ): number | null {
-  const groups = new Map<T, number[]>();
-  for (const { x, key } of items) {
-    const g = groups.get(key);
-    if (g === undefined) groups.set(key, [x]);
-    else g.push(x);
+  const groups = new Map<K, { s: number; n: number }>();
+  for (const i of items) {
+    const key = keyOf(i);
+    let g = groups.get(key);
+    if (g === undefined) {
+      g = { s: 0, n: 0 };
+      groups.set(key, g);
+    }
+    g.s += i.x;
+    g.n += 1;
   }
-  return meanOf([...groups.values()].map((g) => meanOf(g)!));
+  let s = 0;
+  for (const g of groups.values()) s += g.s / g.n;
+  return groups.size === 0 ? null : s / groups.size;
 }
 
-/** C12's forms on a set of copies. */
+/**
+ * C12's forms on a set of copies. A set can hold every voted copy of a look
+ * (BROAD's: 10.4 million on S's made-up world, COPYH-VALUES-2, 2026-11-29),
+ * so its copies are not copied: the priced items are the copies themselves,
+ * the edged items are made once and moved to their week after the day's
+ * error, and the signs are summed in place, each sum in the copies' order.
+ */
 export function statisticOf(
   kit: Research,
   copies: readonly JudgedCopy[],
 ): Statistic {
-  const priced = copies.flatMap((c) =>
-    c.x === null ? [] : [{ addr: c.addr, tIn: c.tIn, x: c.x, thin: c.thin }],
+  const priced = copies.filter(
+    (c): c is JudgedCopy & { readonly x: number } => c.x !== null,
   );
   const edged = copies.flatMap((c) =>
     c.edge === null ? [] : [{ addr: c.addr, tIn: c.tIn, x: c.edge }],
   );
   const byDay = twoWay(kit, edged);
-  const byWeek = twoWay(
-    kit,
-    edged.map((c) => ({ ...c, tIn: weekOf(c.tIn) })),
-  );
+  for (const c of edged) c.tIn = weekOf(c.tIn);
+  const byWeek = twoWay(kit, edged);
   const unpriced = copies.length - priced.length;
   return {
     copies: copies.length,
@@ -110,8 +122,8 @@ export function statisticOf(
           : Math.max(byDay.se, byWeek.se),
     },
     signs: {
-      traders: meanOfMeans(priced.map((c) => ({ x: c.x, key: c.addr }))),
-      days: meanOfMeans(priced.map((c) => ({ x: c.x, key: dayOf(c.tIn) }))),
+      traders: meanOfMeans(priced, (c) => c.addr),
+      days: meanOfMeans(priced, (c) => dayOf(c.tIn)),
       withoutThin: meanOf(priced.filter((c) => !c.thin).map((c) => c.x)),
     },
   };

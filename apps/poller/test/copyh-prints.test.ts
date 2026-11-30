@@ -8,6 +8,9 @@
  * lines; RANK); SIDES, MONTHS and SLICES; concentration; the venues, H1's
  * prints, the settled, thin and gap copies and the cascade print; no
  * verdict word anywhere; and the paper's look's helpers as it computes them.
+ * The copies are made whole, as positions hold them, and given to the
+ * prints as RESULT gives them (printCopyOf), so that every figure is held to
+ * the whole readings; and printCopyOf's slim form is pinned.
  */
 import { describe, expect, it } from "vitest";
 import { loadResearch } from "../src/paper/research.js";
@@ -18,6 +21,7 @@ import type { Position } from "../src/copyh/phase-prices.js";
 import {
   concentrationOf,
   drawdownUsd,
+  interner,
   lineFiguresOf,
   normalUpper,
   partsOf,
@@ -52,8 +56,51 @@ const judged = (d: number | null, edge: number | null) =>
     ? { d: null, reason: "no trades in the hour", edge: null }
     : { d, nullGross: d / 3, edge };
 
+/** A voted copy whole, as its position holds it (the print copy before COPYH-ENGINE-12 slimmed it). */
+type Whole = Pick<
+  Position,
+  | "addr"
+  | "iid"
+  | "dir"
+  | "t"
+  | "lines"
+  | "gap"
+  | "thin"
+  | "money"
+  | "judged"
+  | "main"
+> & {
+  readonly tIn: number;
+  readonly flag: Position["plan"]["flag"];
+  readonly settled: boolean;
+  readonly rank: boolean;
+};
+/** A whole copy's position, its other fields made up. */
+const positionOf = (c: Whole): Position => ({
+  ...c,
+  id: "x",
+  type: "OPEN",
+  D: c.tIn - c.t,
+  M: START,
+  exits: [],
+  plan: { legs: [], flag: c.flag, lastExitT: null, settled: c.settled },
+  voted: true,
+  covariates: {
+    closedCycles: 3,
+    medianHoldHours: 7,
+    longShare: 0.5,
+    entries: 4,
+    coin: 2,
+    sizeUsd: 10,
+    priorCopies: 0,
+  },
+});
+/** Whole copies as RESULT gives them to the prints. */
+const slim = (cs: readonly Whole[]): PrintCopy[] =>
+  cs.map((c) => printCopyOf(positionOf(c), c.rank));
+
 /** The k-th made-up MAIN copy: its trader, day, nets and edges uneven in k (k²/10), every one of its lines' readings its own. */
-function copy(k: number, o: Partial<PrintCopy> = {}): PrintCopy {
+function copy(k: number, o: Partial<Whole> = {}): Whole {
   const net = ((k * k) % 17) / 10 - 0.7 + k;
   const edge = ((k * k) % 13) / 10 - 0.4;
   const t = START + (k % 5) * 3 * DAY_MS + k * HOUR_MS;
@@ -96,9 +143,9 @@ function copy(k: number, o: Partial<PrintCopy> = {}): PrintCopy {
 const SET = Array.from({ length: 24 }, (_, k) => copy(k));
 /** The statistic of copies, each value read as told. */
 const statOf = (
-  cs: readonly PrintCopy[],
-  x: (c: PrintCopy) => number | null,
-  e: (c: PrintCopy) => number | null,
+  cs: readonly Whole[],
+  x: (c: Whole) => number | null,
+  e: (c: Whole) => number | null,
 ) =>
   statisticOf(
     kit,
@@ -111,10 +158,7 @@ const statOf = (
     })),
   );
 const net = (m: Money) => (m.reason === undefined ? m.net : null);
-const items = (
-  cs: readonly PrintCopy[],
-  x: (c: PrintCopy) => number | null,
-): Item[] =>
+const items = (cs: readonly Whole[], x: (c: Whole) => number | null): Item[] =>
   cs.flatMap((c) => {
     const v = x(c);
     return v === null ? [] : [{ addr: c.addr, tIn: c.tIn, x: v }];
@@ -159,7 +203,7 @@ describe("R14's list on MAIN's set (C13)", () => {
               : c,
   );
   const o = { z: 2.81, look: 1 as const, start: START, end: END, endS: END_S };
-  const r = r14Of(kit, set, o);
+  const r = r14Of(kit, slim(set), o);
   const pricedSet = set.filter((c) => c.money.reason === undefined);
   const x = items(pricedSet, (c) => net(c.money));
   const m = twoWay(kit, x)!;
@@ -265,7 +309,9 @@ describe("R14's list on MAIN's set (C13)", () => {
       money: (2.43 + 0.8416212335729143) * m.se! * root,
       edge: (2.43 + 0.8416212335729143) * e.edge.se! * root,
     });
-    expect(r14Of(kit, set, { ...o, look: 2 }).smallestEdgeAtLook2).toBeNull();
+    expect(
+      r14Of(kit, slim(set), { ...o, look: 2 }).smallestEdgeAtLook2,
+    ).toBeNull();
   });
 });
 
@@ -276,9 +322,9 @@ describe("every line's figures (C7, C13)", () => {
     { ...copy(30), lines: ["BROAD" as const], main: null },
   ];
   const main = voted.filter((c) => c.lines.includes("MAIN"));
-  const l = lineFiguresOf(kit, voted);
-  const mainEdge = (c: PrintCopy) => c.judged.MAIN?.edge ?? null;
-  const mainOf = (c: PrintCopy) => c.main!;
+  const l = lineFiguresOf(kit, slim(voted));
+  const mainEdge = (c: Whole) => c.judged.MAIN?.edge ?? null;
+  const mainOf = (c: Whole) => c.main!;
 
   it("reads TEN, BROAD and DAY on their own copies and x′", () => {
     expect(l.MAIN).toEqual(statOf(main, (c) => net(c.money), mainEdge));
@@ -345,20 +391,23 @@ describe("every line's figures (C7, C13)", () => {
     );
     expect(l.RANK!.copies).toBe(8);
     // A J of exactly 3 is at most 3; above it, above.
-    const jumped = lineFiguresOf(kit, [
-      { ...copy(1), main: { ...copy(1).main!, jump: 3 } },
-      { ...copy(2), main: { ...copy(2).main!, jump: 3.0001 } },
-    ]);
+    const jumped = lineFiguresOf(
+      kit,
+      slim([
+        { ...copy(1), main: { ...copy(1).main!, jump: 3 } },
+        { ...copy(2), main: { ...copy(2).main!, jump: 3.0001 } },
+      ]),
+    );
     expect([jumped["JUMP<=3"]!.copies, jumped["JUMP>3"]!.copies]).toEqual([
       1, 1,
     ]);
   });
 
   it("splits MAIN by side, by the UTC month of t and by slice", () => {
-    const p = partsOf(kit, main);
+    const p = partsOf(kit, slim(main));
     expect(Object.keys(p.sides)).toEqual(["long", "short"]);
     // An entry of direction 0 is neither side.
-    const flat = partsOf(kit, [{ ...main[0]!, dir: 0 }, main[1]!]).sides;
+    const flat = partsOf(kit, slim([{ ...main[0]!, dir: 0 }, main[1]!])).sides;
     expect(Object.keys(flat)).toEqual(["long", "none"]);
     expect(p.sides.short).toEqual(
       statOf(
@@ -405,7 +454,7 @@ describe("concentration and the report's other prints (C13)", () => {
       dir: -1,
       tIn: t6 + 5_000,
     });
-    const c = concentrationOf(cs);
+    const c = concentrationOf(slim(cs));
     // Day sums: 86, −10, 20: the best two 86 and 20 of a total 96.
     expect(c.bestDaysShare).toBe(106 / 96);
     expect(c.meanWithoutBestDays).toBe(-10);
@@ -436,10 +485,10 @@ describe("concentration and the report's other prints (C13)", () => {
       end: END,
       endS: END_S,
     };
-    const r = reportOf(kit, voted, o);
-    const mainEdge = (c: PrintCopy) => c.judged.MAIN?.edge ?? null;
-    const own = (c: PrintCopy) => net(c.money);
-    expect(r.r14).toEqual(r14Of(kit, voted, o));
+    const r = reportOf(kit, slim(voted), o);
+    const mainEdge = (c: Whole) => c.judged.MAIN?.edge ?? null;
+    const own = (c: Whole) => net(c.money);
+    expect(r.r14).toEqual(r14Of(kit, slim(voted), o));
     expect(r.venues).toEqual({
       hyperliquidBase: statOf(voted, own, mainEdge),
       binance: statOf(voted, (c) => net(c.main!.binance), mainEdge),
@@ -506,33 +555,124 @@ describe("concentration and the report's other prints (C13)", () => {
     );
   });
 
-  it("keeps of a position what the prints read: its follow instant, flags and readings, not its exits, legs or covariates", () => {
-    const c = copy(1);
-    const p = {
-      ...c,
-      id: "x",
-      type: "OPEN",
-      D: 5_000,
-      M: START,
-      exits: [],
-      plan: { legs: [], flag: "crossing", lastExitT: null, settled: true },
-      voted: true,
-      covariates: {
-        closedCycles: 3,
-        medianHoldHours: 7,
-        longShare: 0.5,
-        entries: 4,
-        coin: 2,
-        sizeUsd: 10,
-        priorCopies: 0,
-      },
-    } as Position;
+  it("keeps of a position what the prints read, flat: the copy as BROAD's statistic reads it, its lines, and a MAIN copy's readings with the net alone of its every other money; not its exits, legs or covariates", () => {
+    // In MAIN, BROAD and TEN.
+    const c = copy(2);
+    const m = c.main!;
+    const own = c.money as Extract<Money, { net: number }>;
+    const p = positionOf({ ...c, flag: "crossing", settled: true });
     expect(printCopyOf(p, true)).toEqual({
-      ...c,
+      addr: c.addr,
       tIn: c.t + 5_000,
-      flag: "crossing",
-      settled: true,
-      rank: true,
+      x: own.net,
+      edge: c.judged.BROAD!.edge,
+      thin: false,
+      lines: ["MAIN", "BROAD", "TEN"],
+      main: {
+        iid: c.iid,
+        dir: c.dir,
+        t: c.t,
+        gap: false,
+        flag: "crossing",
+        settled: true,
+        rank: true,
+        reason: null,
+        gross: own.gross,
+        fees: own.fees,
+        funding: own.funding,
+        holdMs: own.holdMs,
+        mainEdge: c.judged.MAIN!.edge,
+        tenEdge: c.judged.TEN!.edge,
+        dayEdge: null,
+        d: c.judged.MAIN!.d,
+        nullGross: (c.judged.MAIN as { nullGross: number }).nullGross,
+        dReason: null,
+        stop2: net(m.stop.STOP2),
+        stop5: net(m.stop.STOP5),
+        days7: net(m.days7),
+        jump: m.jump,
+        moved: Object.fromEntries(
+          MOVED.map((v) => [v.line, net(m.moved[v.line].money)]),
+        ),
+        movedEdge: Object.fromEntries(
+          MOVED.map((v) => [v.line, m.moved[v.line].judged.edge]),
+        ),
+        cascade: net(m.cascade.money),
+        cascadeEdge: m.cascade.edge,
+        binance: net(m.binance),
+      },
     });
+  });
+
+  it("keeps a BROAD copy's reading alone, an unpriced copy's reason, d's reason or none, and refuses a TEN or DAY copy outside MAIN and a MAIN copy without its readings", () => {
+    const b = copy(3);
+    expect(
+      printCopyOf(positionOf({ ...b, lines: ["BROAD"], main: null }), false),
+    ).toEqual({
+      addr: b.addr,
+      tIn: b.tIn,
+      x: net(b.money),
+      edge: b.judged.BROAD!.edge,
+      thin: false,
+      lines: ["BROAD"],
+      main: null,
+    });
+    const unpriced = printCopyOf(
+      positionOf({
+        ...copy(4),
+        money: { reason: "no mark at the follow instant" },
+        judged: { ...copy(4).judged, MAIN: judged(null, null) },
+      }),
+      false,
+    );
+    expect(unpriced.x).toBeNull();
+    expect(unpriced.main).toMatchObject({
+      reason: "no mark at the follow instant",
+      gross: null,
+      fees: null,
+      funding: null,
+      holdMs: null,
+      mainEdge: null,
+      d: null,
+      nullGross: null,
+      dReason: "no trades in the hour",
+    });
+    // MAIN judged nothing: no d, no reason, which R14's list counts as "none".
+    const unjudged = { ...copy(5), judged: { BROAD: judged(1, 2) } };
+    expect(printCopyOf(positionOf(unjudged), false).main).toMatchObject({
+      mainEdge: null,
+      tenEdge: null,
+      d: null,
+      nullGross: null,
+      dReason: null,
+    });
+    const o = {
+      z: 2.81,
+      look: 1 as const,
+      start: START,
+      end: END,
+      endS: END_S,
+    };
+    expect(r14Of(kit, slim([unjudged, copy(6)]), o).dReasons).toEqual({
+      none: 1,
+    });
+    for (const line of ["TEN", "DAY"] as const)
+      expect(() =>
+        printCopyOf(positionOf({ ...copy(7), lines: ["BROAD", line] }), false),
+      ).toThrow("x: a TEN or DAY copy outside MAIN (C7)");
+    expect(() =>
+      printCopyOf(positionOf({ ...copy(8), main: null }), false),
+    ).toThrow("x: a MAIN copy without its readings");
+  });
+
+  it("gives a look's copies one list a set of lines", () => {
+    const intern = interner();
+    // copy(1) and copy(5) in MAIN and BROAD, copy(2) in TEN too.
+    const [a, b, c] = [copy(1), copy(5), copy(2)].map((w) =>
+      printCopyOf(positionOf(w), false, intern),
+    );
+    expect(a!.lines).toBe(b!.lines);
+    expect(a!.lines).not.toBe(c!.lines);
+    expect(c!.lines).toEqual(["MAIN", "BROAD", "TEN"]);
   });
 });

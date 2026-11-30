@@ -21,7 +21,7 @@ import { END_S } from "./design.js";
 import type { PartFunction, PartSpec, PhaseRecord } from "./engine.js";
 import { partBytes, recordAt } from "./engine.js";
 import { StatisticLine, positionLines } from "./phase-result.js";
-import { printCopyOf, reportOf, type PrintCopy } from "./prints.js";
+import { interner, printCopyOf, reportOf, type PrintCopy } from "./prints.js";
 import { StoreError } from "./run.js";
 import { Try, TryLine, inTry, tryCopyOf } from "./tries.js";
 import { statisticOf, type JudgedCopy } from "./verdict.js";
@@ -70,13 +70,14 @@ export const confirmPart: PartFunction = (inputs, ctx) => {
   const c = ConfirmContext.parse(ctx.context);
   const sets = i.tries.map((): JudgedCopy[] => []);
   const onS: PrintCopy[] = [];
+  const intern = interner();
   for (const { p, line, rank } of positionLines({
     prices: { dir: c.prices, record: recordAt(c.prices, i.prices) },
     rank: { dir: c.rank, record: recordAt(c.rank, i.rank) },
     mondays: i.mondays,
   })) {
     if (p.t < i.from || p.t >= i.to) continue;
-    if (p.voted) onS.push(printCopyOf(p, rank));
+    if (p.voted) onS.push(printCopyOf(p, rank, intern));
     const tl = TryLine.parse(JSON.parse(line));
     i.tries.forEach((t, k) => {
       if (inTry(tl, t)) sets[k]!.push(tryCopyOf(tl, t.line));

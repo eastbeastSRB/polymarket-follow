@@ -26,7 +26,7 @@ import type { PartFunction, PartSpec, PhaseRecord } from "./engine.js";
 import { partBytes, recordAt } from "./engine.js";
 import { fresh2Report, sealedOf } from "./fresh2.js";
 import { StatisticLine, positionLines } from "./phase-result.js";
-import { printCopyOf, reportOf, type PrintCopy } from "./prints.js";
+import { interner, printCopyOf, reportOf, type PrintCopy } from "./prints.js";
 import { StoreError } from "./run.js";
 import { Condition, TryLine, inTry, tryCopyOf } from "./tries.js";
 import { statisticOf, type JudgedCopy } from "./verdict.js";
@@ -82,6 +82,7 @@ export const sealedPart: PartFunction = (inputs, ctx) => {
   const main = i.sets.find((s) => s.kind === "MAIN");
   // FRESH-2's voted copies, kept for MAIN's prints only when MAIN is judged.
   const onFresh2: PrintCopy[] = [];
+  const intern = interner();
   for (const { p, line, rank } of positionLines({
     prices: { dir: c.prices, record: recordAt(c.prices, i.prices) },
     rank: { dir: c.rank, record: recordAt(c.rank, i.rank) },
@@ -90,7 +91,8 @@ export const sealedPart: PartFunction = (inputs, ctx) => {
     hash.update(`${line}\n`);
     lines += 1;
     if (p.t < i.from || p.t >= i.to) continue;
-    if (main !== undefined && p.voted) onFresh2.push(printCopyOf(p, rank));
+    if (main !== undefined && p.voted)
+      onFresh2.push(printCopyOf(p, rank, intern));
     const tl = TryLine.parse(JSON.parse(line));
     i.sets.forEach((s, k) => {
       if (inTry(tl, s)) sets[k]!.push(tryCopyOf(tl, s.line));

@@ -32,46 +32,155 @@ import { dailyEValue, twoWay, type Item } from "../paper/stats.js";
 import { DAY_MS } from "../schedule.js";
 import { CONCENTRATION, JUMP, SMALLEST_EDGE } from "./design.js";
 import { dayOf, weekOf } from "./instants.js";
-import { LINES, MOVED, sliceOf } from "./lines.js";
+import { LINES, MOVED, sliceOf, type Line } from "./lines.js";
 import type { Position } from "./phase-prices.js";
 import { statisticOf, type JudgedCopy, type Statistic } from "./verdict.js";
 
-/** What the prints read of a voted copy: its position less its exits, legs and covariates. */
-export type PrintCopy = Pick<
-  Position,
-  | "addr"
-  | "iid"
-  | "dir"
-  | "t"
-  | "lines"
-  | "gap"
-  | "thin"
-  | "money"
-  | "judged"
-  | "main"
-> & {
-  readonly tIn: number;
+type MovedLine = (typeof MOVED)[number]["line"];
+
+/** A MAIN copy's readings as MAIN's prints read them (C7, C13): of every money but its own, the net alone. */
+export type MainPrint = {
+  readonly iid: number;
+  readonly dir: number;
+  readonly t: number;
+  readonly gap: boolean;
   readonly flag: Position["plan"]["flag"];
   readonly settled: boolean;
   readonly rank: boolean;
+  /** Its own money's reason when unpriced (x null), and its parts but the net when priced; each null otherwise. */
+  readonly reason: string | null;
+  readonly gross: number | null;
+  readonly fees: number | null;
+  readonly funding: number | null;
+  readonly holdMs: number | null;
+  /** x′ in MAIN (C12's), in TEN and in DAY; null without a d. */
+  readonly mainEdge: number | null;
+  readonly tenEdge: number | null;
+  readonly dayEdge: number | null;
+  /** MAIN's d; the null's mean gross, null exactly when d is; d's reason when MAIN gave one. */
+  readonly d: number | null;
+  readonly nullGross: number | null;
+  readonly dReason: string | null;
+  /** Its own lines (C7): STOP2's, STOP5's and DAYS7's nets, JUMP's J, each moved line's net and x′. */
+  readonly stop2: number | null;
+  readonly stop5: number | null;
+  readonly days7: number | null;
+  readonly jump: number | null;
+  readonly moved: Readonly<Record<MovedLine, number | null>>;
+  readonly movedEdge: Readonly<Record<MovedLine, number | null>>;
+  /** The cascade print's net and x′, and Binance's venue print's net (C13). */
+  readonly cascade: number | null;
+  readonly cascadeEdge: number | null;
+  readonly binance: number | null;
 };
 
-export const printCopyOf = (p: Position, rank: boolean): PrintCopy => ({
-  addr: p.addr,
-  iid: p.iid,
-  dir: p.dir,
-  t: p.t,
-  tIn: p.t + p.D,
-  lines: p.lines,
-  gap: p.gap,
-  thin: p.thin,
-  money: p.money,
-  judged: p.judged,
-  main: p.main,
-  flag: p.plan.flag,
-  settled: p.plan.settled,
-  rank,
-});
+/**
+ * What the prints read of a voted copy, and nothing more: a look holds
+ * millions (10.4 million on S's made-up world, COPYH-VALUES-2, 2026-11-29).
+ * - The copy as BROAD's statistic reads it (x its net, x′ its BROAD edge):
+ *   BROAD is every P1 account's entries (C7), so its figure reads the copies
+ *   themselves.
+ * - Its lines, and a MAIN copy's readings, null for any other copy (TEN and
+ *   DAY hold MAIN's accounts, C7, so their x′ are among them).
+ * - Its address and its lines are a string and a list its look's copies
+ *   share (`interner`).
+ */
+export type PrintCopy = JudgedCopy & {
+  readonly lines: readonly Line[];
+  readonly main: MainPrint | null;
+};
+
+/** One string an address and one list a set of lines for a look's copies: an account's copies share its address, and every copy one of a few lists. */
+export function interner() {
+  const texts = new Map<string, string>();
+  const lists = new Map<string, readonly Line[]>();
+  return {
+    text(s: string): string {
+      const known = texts.get(s);
+      if (known !== undefined) return known;
+      texts.set(s, s);
+      return s;
+    },
+    lines(ls: readonly Line[]): readonly Line[] {
+      const key = ls.join();
+      const known = lists.get(key);
+      if (known !== undefined) return known;
+      lists.set(key, ls);
+      return ls;
+    },
+  };
+}
+export type Interner = ReturnType<typeof interner>;
+
+/** A money's net; null when unpriced. */
+const netOf = (m: Position["money"]): number | null =>
+  m.reason === undefined ? m.net : null;
+
+/** A voted copy's print; a TEN or DAY copy outside MAIN (C7), and a MAIN copy without its readings, refused. */
+export function printCopyOf(
+  p: Position,
+  rank: boolean,
+  intern: Interner = interner(),
+): PrintCopy {
+  const isMain = p.lines.includes("MAIN");
+  if (!isMain && (p.lines.includes("TEN") || p.lines.includes("DAY")))
+    throw new Error(`${p.id}: a TEN or DAY copy outside MAIN (C7)`);
+  const m = p.main;
+  if (isMain && m === null)
+    throw new Error(`${p.id}: a MAIN copy without its readings`);
+  const own = p.money.reason === undefined ? p.money : null;
+  const j = p.judged.MAIN;
+  return {
+    addr: intern.text(p.addr),
+    tIn: p.t + p.D,
+    x: netOf(p.money),
+    edge: p.judged.BROAD?.edge ?? null,
+    thin: p.thin,
+    lines: intern.lines(p.lines),
+    main:
+      !isMain || m === null
+        ? null
+        : {
+            iid: p.iid,
+            dir: p.dir,
+            t: p.t,
+            gap: p.gap,
+            flag: p.plan.flag,
+            settled: p.plan.settled,
+            rank,
+            reason: p.money.reason ?? null,
+            gross: own?.gross ?? null,
+            fees: own?.fees ?? null,
+            funding: own?.funding ?? null,
+            holdMs: own?.holdMs ?? null,
+            mainEdge: j?.edge ?? null,
+            tenEdge: p.judged.TEN?.edge ?? null,
+            dayEdge: p.judged.DAY?.edge ?? null,
+            d: j?.d ?? null,
+            nullGross: j?.d == null ? null : j.nullGross,
+            dReason: j?.reason ?? null,
+            stop2: netOf(m.stop.STOP2),
+            stop5: netOf(m.stop.STOP5),
+            days7: netOf(m.days7),
+            jump: m.jump,
+            moved: {
+              DELAY0: netOf(m.moved.DELAY0.money),
+              "DELAY+5": netOf(m.moved["DELAY+5"].money),
+              "DELAY+15": netOf(m.moved["DELAY+15"].money),
+              LAST: netOf(m.moved.LAST.money),
+            },
+            movedEdge: {
+              DELAY0: m.moved.DELAY0.judged.edge,
+              "DELAY+5": m.moved["DELAY+5"].judged.edge,
+              "DELAY+15": m.moved["DELAY+15"].judged.edge,
+              LAST: m.moved.LAST.judged.edge,
+            },
+            cascade: netOf(m.cascade.money),
+            cascadeEdge: m.cascade.edge,
+            binance: netOf(m.binance),
+          },
+  };
+}
 
 const mean = (xs: readonly number[]): number | null =>
   xs.length === 0 ? null : xs.reduce((s, x) => s + x, 0) / xs.length;
@@ -140,27 +249,32 @@ export function withoutMost(
 /** A line's copies as the statistic reads them: x a money's net, x′ a judgement's edge. */
 const judgedAs = (
   cs: readonly PrintCopy[],
-  money: (c: PrintCopy) => Position["money"],
+  x: (c: PrintCopy) => number | null,
   edge: (c: PrintCopy) => number | null,
 ): JudgedCopy[] =>
-  cs.map((c) => {
-    const m = money(c);
-    return {
-      addr: c.addr,
-      tIn: c.tIn,
-      x: m.reason === undefined ? m.net : null,
-      edge: edge(c),
-      thin: c.thin,
-    };
-  });
+  cs.map((c) => ({
+    addr: c.addr,
+    tIn: c.tIn,
+    x: x(c),
+    edge: edge(c),
+    thin: c.thin,
+  }));
 
-const mainEdge = (c: PrintCopy) => c.judged.MAIN?.edge ?? null;
-const own = (c: PrintCopy) => c.money;
-/** A MAIN copy's own lines' readings (C7). */
+/** A MAIN copy's readings (C7). */
 const mainOf = (c: PrintCopy) => {
   if (c.main === null)
     throw new Error(`${c.addr}: a MAIN copy without its lines`);
   return c.main;
+};
+const mainEdge = (c: PrintCopy) => mainOf(c).mainEdge;
+const own = (c: PrintCopy) => c.x;
+/** x′ in a line but BROAD (whose is the copy's own): a MAIN copy's readings, TEN and DAY holding MAIN's accounts (C7). */
+const EDGE_IN: Readonly<
+  Record<Exclude<Line, "BROAD">, (c: PrintCopy) => number | null>
+> = {
+  MAIN: mainEdge,
+  TEN: (c) => mainOf(c).tenEdge,
+  DAY: (c) => mainOf(c).dayEdge,
 };
 
 /** Items of priced copies, a value of each. */
@@ -173,28 +287,23 @@ const itemsOf = (
     return v === null ? [] : [{ addr: c.addr, tIn: c.tIn, x: v }];
   });
 
-const netOf = (c: PrintCopy) =>
-  c.money.reason === undefined ? c.money.net : null;
-
 /** R14's list on MAIN's set (C13's first print), at the look's z; the smallest edge at look 1 only. */
 export function r14Of(
   kit: Research,
   set: readonly PrintCopy[],
   o: { z: number; look: 1 | 2; start: number; end: number; endS: number },
 ) {
-  const priced = set.filter((c) => c.money.reason === undefined);
-  const x = itemsOf(priced, netOf);
+  const priced = set.filter((c) => c.x !== null);
+  const x = itemsOf(priced, own);
   const m = twoWay(kit, x);
-  const dd = itemsOf(set, (c) => c.judged.MAIN?.d ?? null);
+  const dd = itemsOf(set, (c) => mainOf(c).d);
   const d = twoWay(kit, dd);
   const gross = twoWay(
     kit,
-    itemsOf(priced, (c) =>
-      c.money.reason === undefined ? c.money.gross : null,
-    ),
+    itemsOf(priced, (c) => mainOf(c).gross),
   );
   const money = (f: "fees" | "funding" | "holdMs") =>
-    priced.map((c) => (c.money.reason === undefined ? c.money[f] : 0));
+    priced.map((c) => mainOf(c)[f] ?? 0);
   const byDay = new Map<string, number[]>();
   const byTrader = new Map<string, number[]>();
   for (const i of x) {
@@ -229,14 +338,14 @@ export function r14Of(
     traders: new Set(set.map((c) => c.addr)).size,
     days: new Set(set.map((c) => dayOf(c.tIn))).size,
     unpriced: countBy(
-      set.filter((c) => c.money.reason !== undefined),
-      (c) => c.money.reason ?? "",
+      set.filter((c) => c.x === null),
+      (c) => mainOf(c).reason ?? "",
     ),
     unpricedShare:
       set.length === 0 ? 0 : (set.length - priced.length) / set.length,
-    open: set.filter((c) => c.flag === "open").length,
-    crossing: set.filter((c) => c.flag === "crossing").length,
-    gap: set.filter((c) => c.gap).length,
+    open: set.filter((c) => mainOf(c).flag === "open").length,
+    crossing: set.filter((c) => mainOf(c).flag === "crossing").length,
+    gap: set.filter((c) => mainOf(c).gap).length,
     money: m,
     oneWayLower:
       m === null
@@ -252,8 +361,8 @@ export function r14Of(
           m.seDay,
     d,
     dReasons: countBy(
-      set.filter((c) => c.judged.MAIN?.d == null),
-      (c) => c.judged.MAIN?.reason ?? "none",
+      set.filter((c) => mainOf(c).d === null),
+      (c) => mainOf(c).dReason ?? "none",
     ),
     gross:
       gross === null
@@ -289,14 +398,14 @@ export function r14Of(
     closedOnly: twoWay(
       kit,
       itemsOf(
-        priced.filter((c) => c.flag === null),
-        netOf,
+        priced.filter((c) => mainOf(c).flag === null),
+        own,
       ),
     ),
     longShare:
       set.length === 0
         ? null
-        : set.filter((c) => c.dir > 0).length / set.length,
+        : set.filter((c) => mainOf(c).dir > 0).length / set.length,
     eValue:
       dd.length === 0
         ? null
@@ -316,22 +425,21 @@ export function lineFiguresOf(
 ): Record<string, Statistic> {
   const main = voted.filter((c) => c.lines.includes("MAIN"));
   const out: Record<string, Statistic> = {};
-  for (const line of LINES)
+  for (const line of LINES) {
+    const cs = voted.filter((c) => c.lines.includes(line));
+    // BROAD's copies are as its statistic reads them (`PrintCopy`), so they are not copied.
     out[line] = statisticOf(
       kit,
-      judgedAs(
-        voted.filter((c) => c.lines.includes(line)),
-        own,
-        (c) => c.judged[line]?.edge ?? null,
-      ),
+      line === "BROAD" ? cs : judgedAs(cs, own, EDGE_IN[line]),
     );
+  }
   out.STOP2 = statisticOf(
     kit,
-    judgedAs(main, (c) => mainOf(c).stop.STOP2, mainEdge),
+    judgedAs(main, (c) => mainOf(c).stop2, mainEdge),
   );
   out.STOP5 = statisticOf(
     kit,
-    judgedAs(main, (c) => mainOf(c).stop.STOP5, mainEdge),
+    judgedAs(main, (c) => mainOf(c).stop5, mainEdge),
   );
   out.DAYS7 = statisticOf(
     kit,
@@ -371,14 +479,14 @@ export function lineFiguresOf(
       kit,
       judgedAs(
         main,
-        (c) => mainOf(c).moved[v.line].money,
-        (c) => mainOf(c).moved[v.line].judged.edge,
+        (c) => mainOf(c).moved[v.line],
+        (c) => mainOf(c).movedEdge[v.line],
       ),
     );
   out.RANK = statisticOf(
     kit,
     judgedAs(
-      main.filter((c) => c.rank),
+      main.filter((c) => mainOf(c).rank),
       own,
       mainEdge,
     ),
@@ -402,15 +510,18 @@ export function partsOf(kit: Research, main: readonly PrintCopy[]) {
     );
   };
   return {
-    sides: by((c) => (c.dir > 0 ? "long" : c.dir < 0 ? "short" : "none")),
-    months: by((c) => new Date(c.t).toISOString().slice(0, 7)),
+    sides: by((c) => {
+      const dir = mainOf(c).dir;
+      return dir > 0 ? "long" : dir < 0 ? "short" : "none";
+    }),
+    months: by((c) => new Date(mainOf(c).t).toISOString().slice(0, 7)),
     slices: by((c) => String(sliceOf(c.addr))),
   };
 }
 
 /** Concentration (C13), on MAIN's priced copies. */
 export function concentrationOf(main: readonly PrintCopy[]) {
-  const x = itemsOf(main, netOf);
+  const x = itemsOf(main, own);
   const total = sum(x.map((i) => i.x));
   const sums = (key: (i: Item) => string) => {
     const s = new Map<string, number>();
@@ -430,9 +541,10 @@ export function concentrationOf(main: readonly PrintCopy[]) {
   // The event level: each (coin, side, UTC hour of t) once, at its copies' mean.
   const events = new Map<string, number[]>();
   for (const c of main) {
-    const n = netOf(c);
+    const n = c.x;
     if (n === null) continue;
-    const key = `${c.iid}|${Math.sign(c.dir)}|${Math.floor(c.t / 3_600_000)}`;
+    const m = mainOf(c);
+    const key = `${m.iid}|${Math.sign(m.dir)}|${Math.floor(m.t / 3_600_000)}`;
     const e = events.get(key);
     if (e === undefined) events.set(key, [n]);
     else e.push(n);
@@ -471,11 +583,11 @@ export function reportOf(
   o: { z: number; look: 1 | 2; start: number; end: number; endS: number },
 ) {
   const main = voted.filter((c) => c.lines.includes("MAIN"));
-  const stat = (cs: readonly PrintCopy[], money = own, edge = mainEdge) =>
-    statisticOf(kit, judgedAs(cs, money, edge));
-  const priced = main.filter((c) => c.money.reason === undefined);
-  const items = itemsOf(priced, netOf);
-  const settled = main.filter((c) => c.settled);
+  const stat = (cs: readonly PrintCopy[], x = own, edge = mainEdge) =>
+    statisticOf(kit, judgedAs(cs, x, edge));
+  const priced = main.filter((c) => c.x !== null);
+  const items = itemsOf(priced, own);
+  const settled = main.filter((c) => mainOf(c).settled);
   const thin = main.filter((c) => c.thin);
   return {
     r14: r14Of(kit, main, o),
@@ -488,13 +600,13 @@ export function reportOf(
     h1: {
       nullMeanGross: mean(
         main.flatMap((c) => {
-          const j = c.judged.MAIN;
-          return j?.d == null ? [] : [j.nullGross];
+          const g = mainOf(c).nullGross;
+          return g === null ? [] : [g];
         }),
       ),
       d: twoWay(
         kit,
-        itemsOf(main, (c) => c.judged.MAIN?.d ?? null),
+        itemsOf(main, (c) => mainOf(c).d),
       ),
       edge: stat(main).edge,
       moneyByWeek: twoWay(
@@ -515,9 +627,9 @@ export function reportOf(
     concentration: concentrationOf(main),
     settled: {
       copies: settled.length,
-      withoutD: settled.filter((c) => c.judged.MAIN?.d == null).length,
+      withoutD: settled.filter((c) => mainOf(c).d === null).length,
       main: stat(main),
-      withoutSettled: stat(main.filter((c) => !c.settled)),
+      withoutSettled: stat(main.filter((c) => !mainOf(c).settled)),
     },
     thin: {
       copies: thin.length,
@@ -525,13 +637,13 @@ export function reportOf(
       withoutThin: stat(main.filter((c) => !c.thin)),
     },
     gap: {
-      copies: main.filter((c) => c.gap).length,
-      withoutGap: stat(main.filter((c) => !c.gap)),
+      copies: main.filter((c) => mainOf(c).gap).length,
+      withoutGap: stat(main.filter((c) => !mainOf(c).gap)),
     },
     cascade: stat(
       main,
-      (c) => mainOf(c).cascade.money,
-      (c) => mainOf(c).cascade.edge,
+      (c) => mainOf(c).cascade,
+      (c) => mainOf(c).cascadeEdge,
     ),
   };
 }
