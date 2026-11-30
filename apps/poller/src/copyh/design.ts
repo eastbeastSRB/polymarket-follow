@@ -45,11 +45,14 @@ export const RESIDUE_BOUNDS = [1e-9, 1e-6] as const;
  * no line and no line's removal set; each named, counted and printed at
  * every look. An account above the normal lane's thresholds runs in the
  * large lane, alone at WORKER_HEAP_CAP_GB, its rows freed before the kit
- * runs [SET BEFORE THE FREEZE by the rehearsal's counts, by Monday on E, of
- * the accounts above the thresholds and the caps, never so as to leave out a
- * directional account; provisional until then: half of the 20 GB lane ÷ the
- * kit's measured market-maker peak a fill, 0.77 KB a capture fill and
- * 1.18 KB a history fill (COPYH-ENGINE, 2026-11-26)].
+ * runs. Set before the freeze (copyh/rehearsal.json, 2026-11-28): half of the
+ * 20 GB lane ÷ the kit's measured market-maker peak a fill, 0.77 KB a capture
+ * fill and 1.18 KB a history fill (COPYH-ENGINE, 2026-11-26). On E no history
+ * is above HISTORY_FILLS_MAX (the largest 4,219,260 fills) and one capture is
+ * above LABEL_FILLS_MAX: 0xecb63caa…2b00's at four Mondays (13,024,509 to
+ * 13,301,614 fills), each labelled "algorithm" by LABELS-L with the cap
+ * lifted (COPYH-VALUES, 2026-11-29), so neither cap leaves out a directional
+ * account.
  */
 export const LABEL_FILLS_MAX: number | null = 13_000_000;
 export const HISTORY_FILLS_MAX: number | null = 8_500_000;
@@ -87,8 +90,8 @@ export const BINANCE_FEE_A_SIDE = 0.0005;
 export const PAIR_MS = 2_000;
 export const SPREAD_MIN_MINUTES = 30;
 export const SPREAD_FALLBACK = 0.0025;
-/** The settlement's mark: 5 or 60 minutes [SET BEFORE THE FREEZE by C16's count on all of E; null until then] (C9). */
-export const SETTLEMENT_MARK_MINUTES: 5 | 60 | null = null;
+/** The settlement's mark: 5 or 60 minutes (C9), set before the freeze by C16's count on all of E: 1.545% of MAIN's copies projected unpriced under the 5-minute rule, above SETTLEMENT_MARK_SWITCH, against 0.048% under 60 (copyh/rehearsal.json, 2026-11-28); null read as unset. */
+export const SETTLEMENT_MARK_MINUTES: 5 | 60 | null = 60;
 export const SETTLEMENT_MARK_SWITCH = 0.005;
 /** A thin leg: under this notional in the minute and the five before it (C9; M6). */
 export const THIN_NOTIONAL = 1_000;
@@ -130,22 +133,25 @@ export const CLOSED_WINDOWS: readonly (readonly [number, number])[] = [
   [625, 675],
 ];
 /**
- * Each thread's old-generation ceiling, GB: every pass worker's and the
- * program's own (the merge, the integrity) [SET BEFORE THE FREEZE: twice the
- * rehearsal's largest measured peak; until the rehearsal, three times the
- * peaks measured on synthetic data at full size (C15; D10)]. A later step
- * may raise it by COPYH_HEAP_GB, never lower it (RH1 (c)). Measured
- * 2026-11-25 (COPYH-STORE-2, synthetic hours of 5.8–6 million records, 2.5
- * GB decoded, with a 14 MB line): a pass worker 1,899 MB of heap with 400,000
- * accounts in the file, 2,525 MB with 2.6 million; the merge of a
- * 12-million-row unit with 2,967,257 accounts in the dictionary 1,765 MB; an
- * integrity unit holding an 11.6-million-row partition 346 MB; the re-read of
- * a day of three such files 652 MB. Measured 2026-11-26 (COPYH-STORE-FIX,
- * synthetic): the merge of one bucket's 48-million-row unit (a bucket above
- * merge.ts's UNIT_ROWS runs whole) with 2,595,335 accounts 2,696 MB. Three
- * times the largest, 8,088 MB, rounded up to a whole GB.
+ * Each thread's old-generation ceiling, GB: every pass worker's, the
+ * program's own (the merge, the integrity) and each engine child's in the
+ * normal lanes (the large lanes run at WORKER_HEAP_CAP_GB). Set before the
+ * freeze (C15; the supervisor's rulings of 2026-11-28 23:31Z and 2026-11-30
+ * 09:20Z): twice the rehearsal's largest running peak of what runs under it,
+ * BUILD's 10,236 MB (b/b080; copyh/rehearsal.json, 2026-11-28), rounded up
+ * to a whole GB. A run file's peak is its long-lived child's running peak; a
+ * part alone in a fresh child needs less: LABELS b075-m016 8,585 MB, BUILD
+ * b080 2,902 MB (COPYH-VALUES-2, 2026-11-29). E's store builds peaked at
+ * 3,897 MB (the pass's process) and 3,671 MB (the merge). The phases never
+ * run on real data, measured on made-up data at step 2's and FRESH-2's
+ * projected sizes (test/copyh-measure.ts, 2026-11-29 and 2026-11-30):
+ * REMOVAL 15,142 and 16,816 MB, RANK 3,207 and 4,199 MB, PRICES 6,080 and
+ * 7,568 MB (2.7 times under the ceiling, accepted in place of D10's three
+ * times: decisions 2026-11-30), and RESULT after b679e62 13,032 MB at a
+ * 20 GB ceiling, completing under 7 GB (COPYH-ENGINE-12). A later step may
+ * raise it by COPYH_HEAP_GB, never lower it (RH1 (c)): at the cap, none can.
  */
-export const WORKER_HEAP_GB = 8;
+export const WORKER_HEAP_GB = 20;
 /** Above this the parts are cut smaller instead (C15). */
 export const WORKER_HEAP_CAP_GB = 20;
 

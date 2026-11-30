@@ -35,7 +35,11 @@ import {
   writeUnflushed,
   writeWhole,
 } from "../src/copyh/run.js";
-import { RUN_MINUTES, WORKER_HEAP_GB } from "../src/copyh/design.js";
+import {
+  RUN_MINUTES,
+  WORKER_HEAP_CAP_GB,
+  WORKER_HEAP_GB,
+} from "../src/copyh/design.js";
 import { SealedError } from "../src/copyh/seal.js";
 import { MINUTE_MS } from "../src/schedule.js";
 import { PACKAGE_ROOT as WAVEH_PACKAGE_ROOT } from "../src/waveh/gate.js";
@@ -116,10 +120,10 @@ describe("the settings", { timeout: 60_000 }, () => {
 });
 
 describe("the heap's setting", { timeout: 60_000 }, () => {
-  it("is design.ts's ceiling when unset, a larger whole number when set, and a refusal otherwise", () => {
+  it("is design.ts's ceiling when unset, a larger whole number up to the cap when set (none while the ceiling is the cap), and a refusal otherwise", () => {
     expect(heapOf(undefined)).toBe(WORKER_HEAP_GB);
-    expect(heapOf(String(WORKER_HEAP_GB + 1))).toBe(WORKER_HEAP_GB + 1);
-    expect(heapOf("20")).toBe(20);
+    for (let gb = WORKER_HEAP_GB + 1; gb <= WORKER_HEAP_CAP_GB; gb++)
+      expect(heapOf(String(gb)), String(gb)).toBe(gb);
     for (const v of [
       String(WORKER_HEAP_GB),
       String(WORKER_HEAP_GB - 1),

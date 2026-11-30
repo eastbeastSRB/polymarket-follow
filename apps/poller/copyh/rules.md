@@ -573,7 +573,8 @@ and 2):
     hold, runs there; a larger one runs after them in one large lane, alone
     on the machine, at C18's worker heap cap in place of the worker heap.
   - **A cap never leaves out a directional account the machine can hold.**
-    The two caps [SET BEFORE THE FREEZE: each the fills at which a market
+    The two caps [LABEL_FILLS_MAX 13,000,000 and HISTORY_FILLS_MAX
+    8,500,000, set before the freeze: each the fills at which a market
     maker's capture, or history, fits within half of the worker heap cap,
     by the kit's bytes a fill measured on made-up accounts (the decisions
     entry of 2026-11-26); and where the rehearsal finds above that an
@@ -800,7 +801,7 @@ are the one complete record.
   charged nothing and counted. At a step, a window file that fails the
   reader stops the step (exit 5) before any price; after the tool's check
   only a changed file can.
-- **The settlement's mark** [SET BEFORE THE FREEZE: by C16's count on all
+- **The settlement's mark** [60, set before the freeze: by C16's count on all
   of E (M2)]: if the projected unpriced share there is at most 0.5%, the kit's
   rule unchanged — each settlement at the mark at the end of the minute
   before its hour (`markAtMinuteEnd(mk, hour − 1)`, 5 minutes' staleness);
@@ -1229,7 +1230,7 @@ nothing:
 - **The program:** `node dist\copyh.js <command>`, by hand, from the
   repository's build (or its tag's build, C0), one command at a time, at
   idle priority (the program sets it), with the worker heap of `design.ts`
-  [SET BEFORE THE FREEZE: twice the rehearsal's largest measured peak,
+  [20 GB, set before the freeze: twice the rehearsal's largest measured peak,
   rounded up to a whole GB, the owner's rule; above 20 GB, the parts are cut
   smaller instead; until the rehearsal, three times the peaks measured on
   synthetic data at full size (D10)] and no heap flag. **The heap is a
@@ -1356,7 +1357,7 @@ nothing:
        exits, no price: copies a week by line;
     3. **C16's counts on all of E,** with the projected unpriced share of
        MAIN's set, which sets C9's settlement mark (M2)
-       [SET BEFORE THE FREEZE];
+       [60, set before the freeze];
     4. **the survival curve of MAIN copies' holds** (the share of an entry
        day's copies still open at each hour after entry, from entries and
        exits alone) **and MAIN's long share day by day** (H1 fix 7), from
@@ -1372,7 +1373,8 @@ nothing:
        decisions entry (RH1 (b)). For the kit's two caps (C4, C5): the
        accounts above the normal lanes' thresholds and above each cap,
        Monday by Monday, with their fills, and their labels from the large
-       lane, which set the caps [SET BEFORE THE FREEZE];
+       lane, which set the caps [LABEL_FILLS_MAX 13,000,000 and
+       HISTORY_FILLS_MAX 8,500,000, set before the freeze];
     6. the order events with 1e-9 ≤ |prev + net| < 1e-6 (L3: a float
        residue the kit's 1e-9 would read as a reduce or a flip);
     7. **the label bound's check** (M3): on one 1/32 address slice (the
@@ -1393,7 +1395,7 @@ nothing:
     8. the label step's measured CPU time in all and its cut into parts
        (M3);
     9. every part's run time and memory peak, which set the worker heap
-       [SET BEFORE THE FREEZE];
+       [20 GB, set before the freeze];
     10. **the priced copies of E's first two weeks** (entries with t in
         [2025-06-30, 2025-07-14), END 2025-07-14T00:00:00.000Z), by the code
         that prices at step 1, **computed in memory only: no file of priced
@@ -1633,10 +1635,10 @@ holds it to the code (`test/copyh-rules.test.ts`). The kit's own constants
 | hole seconds | 60 |
 | merge ms | 60000 |
 | EXITS_MAX | 20000000 |
-| HISTORY_FILLS_MAX | [SET BEFORE THE FREEZE] |
+| HISTORY_FILLS_MAX | 8500000 |
 | float residue bounds | 1e-9 1e-6 |
 | label capture days | 90 |
-| LABEL_FILLS_MAX | [SET BEFORE THE FREEZE] |
+| LABEL_FILLS_MAX | 13000000 |
 | main hold hours, closed cycles | 6 3 |
 | ten closed cycles | 10 |
 | day hold hours | 24 |
@@ -1651,7 +1653,7 @@ holds it to the code (`test/copyh-rules.test.ts`). The kit's own constants
 | pair max ms | 2000 |
 | spread min minutes | 30 |
 | spread fallback | 0.0025 |
-| settlement mark minutes | [SET BEFORE THE FREEZE: 5 or 60] |
+| settlement mark minutes | 60 |
 | settlement mark switch | 0.005 |
 | thin leg notional, minutes | 1000 6 |
 | d horizon hours | 24 |
@@ -1674,7 +1676,7 @@ holds it to the code (`test/copyh-rules.test.ts`). The kit's own constants
 | part minutes | 15 |
 | run minutes | 14 |
 | closed windows | 02:30-06:00Z 10:25-11:15Z |
-| worker heap | [SET BEFORE THE FREEZE] |
+| worker heap | 20 |
 | worker heap cap GB | 20 |
 | rehearsal window | 2025-06-30T00:00:00.000Z 2025-07-14T00:00:00.000Z |
 | label check Mondays | 2025-12-01 2026-02-02 2026-04-06 2026-05-25 |
