@@ -936,10 +936,13 @@ section 7 parts 1–2. Run by hand from the repository's build, one command
 at a time, at idle priority, as `node dist\copyh.js <command>` with no heap
 flag; it makes no network request. `copyh.ts` is a launcher: it runs the
 program (`copyh/main.ts`) in a worker thread whose old-generation ceiling
-is `design.ts`'s `WORKER_HEAP_GB` (8 GB, measured below), the same for
-every pass worker; `COPYH_HEAP_GB` raises it for a later step when a
-decisions entry names it (a whole number above `WORKER_HEAP_GB`, at most
-`WORKER_HEAP_CAP_GB` 20; else exit 2), and a heap flag on the command line
+is `design.ts`'s `WORKER_HEAP_GB` (20 GB since 2e6d9fb; its history
+below), the same for every pass worker; `COPYH_HEAP_GB` raises it for a
+later step when a decisions entry names it (a whole number above
+`WORKER_HEAP_GB`, at most `WORKER_HEAP_CAP_GB` 28; else exit 2); a phase
+run as one child alone (the large lanes, RESULT) runs at
+`LARGE_LANE_HEAP_GB` 20, or at the step's worker heap when larger
+(`steps.ts` `phaseOf`); and a heap flag on the command line
 or in NODE_OPTIONS is refused (exit 2). Settings (`run.ts` `Settings`), no
 defaults, each held to its folder's name and outside the others but the
 funding store inside COPYH_ROOT: `COPYH_ROOT` (`…\COPY-H`, written),
@@ -982,8 +985,8 @@ failed, 7 two builds differ. No part starts in 02:30–06:00Z or
   before any price in `E\rehearsal\engine` (LABELS to REMOVAL, then
   TRIPWIRE: MAIN's set under both settlement marks, no stop); its two
   checks (`phase-check.ts`), as parts: KIT, the kit alone on the built
-  account with the most exit rows under EXITS_MAX (one child at the heap
-  cap when BUILD-L built it; the freeze waits when a run of it passes one
+  account with the most exit rows under EXITS_MAX (one child at the large
+  lane's heap when BUILD-L built it; the freeze waits when a run of it passes one
   part's minutes or half its child's heap), and the label bound's check,
   LABELCHECK and LABELCHECK-L, on the eight buckets 0 mod 32 at the four
   check Mondays (each account's label and MAIN's conditions from C5's
@@ -1261,8 +1264,8 @@ rehearsal's fortnight and the tests' worlds. A module a rule:
   then renamed, so that a part in place is whole on disk; a part or a
   record of other inputs is refused (exit 5); the budget's stop is exit 3,
   resumed from whole parts; each copy's run (pid, seconds, peak RSS, heap)
-  beside it. A large lane's phase is the same runner, one child at the heap
-  cap. A closed part's lines are read a chunk at a time (`partLines`),
+  beside it. A large lane's phase is the same runner, one child at the large
+  lane's heap. A closed part's lines are read a chunk at a time (`partLines`),
   the file opened for each chunk, so that many parts are read side by side.
 - `phase-labels.ts` (C5, C2; the two lanes): LABELS, a part an account
   bucket and a block of 8 Mondays, each store's manifest and dirs.json held
@@ -1270,7 +1273,7 @@ rehearsal's fortnight and the tests' worlds. A module a rule:
   columns (none in the 14 days, above LABEL_FILLS_MAX, past the normal
   lane's threshold deferred), else the kit's label; the vault accounts
   named and never labelled; LABELS-L, the deferred captures one at a time
-  at the heap cap; P1 from both, which no lane changes.
+  at the large lane's heap; P1 from both, which no lane changes.
 - `phase-build.ts` (C2, C4–C8, C10's members, C11): BUILD, a part an
   account bucket: its P1 accounts' histories (above HISTORY_FILLS_MAX or
   EXITS_MAX named, past the lane's threshold deferred to BUILD-L), their
@@ -1326,7 +1329,8 @@ rehearsal's fortnight and the tests' worlds. A module a rule:
   ARCHIVE_START, MAIN's account-level conditions under each (the habits
   from its fills before M, `labels.ts` `habitsBefore`); a whole capture
   above LABEL_FILLS_MAX counted apart, one past the normal lane's
-  threshold deferred to LABELCHECK-L, one child at the heap cap. Pinned
+  threshold deferred to LABELCHECK-L, one child at the large lane's heap.
+  Pinned
   where the bound binds by `test/copyh-phase-check.test.ts` (a store past
   90 days, a cycle opened 100 days before M).
 - `phase-tripwire.ts` (C16): TRIPWIRE, before any price, a part a coin:
@@ -1387,8 +1391,8 @@ rehearsal's fortnight and the tests' worlds. A module a rule:
   thresholds its parameters, the thresholds 3,500,000 capture fills and
   2,500,000 history fills at every heap, so that a step resumed under a
   raised `COPYH_HEAP_GB` keeps its closed phases; a large lane, and
-  RESULT, which keeps every voted copy's readings, one child at the heap
-  cap), the
+  RESULT, which keeps every voted copy's readings, one child at the large
+  lane's heap), the
   step's counts (`stepCounts`: the labels by Monday, the vault accounts,
   BUILD's facts, the tripwire's projection, C3's counts, the holes, the
   left-out takers by cause and month, each phase's runs: its parts and
@@ -1490,13 +1494,14 @@ rehearsal's fortnight and the tests' worlds. A module a rule:
   try's set its statistic and reading only (the supervisor's ruling,
   2026-11-27).
 
-The caps are `design.ts`'s, provisional until the rehearsal: a label
-capture of more than 13,000,000 fills and a history of more than 8,500,000
-are not run through the kit, so that an account at a cap fits within half
-of the 20 GB large lane (the kit's measured 0.77 and 1.18 KB a fill). The
+The caps are `design.ts`'s, set 2026-11-29 by the rehearsal and
+COPYH-VALUES' one-off labelling: a label capture of more than 13,000,000
+fills and a history of more than 8,500,000 are not run through the kit, so
+that an account at a cap fits within half of the 20 GB large lane
+(`LARGE_LANE_HEAP_GB`; the kit's measured 0.77 and 1.18 KB a fill). The
 large lanes, LABELS-L and BUILD-L (above), are where the accounts above
-the normal lanes' thresholds run, after the normal parts, one child at the
-heap cap.
+the normal lanes' thresholds run, after the normal parts, one child at
+`LARGE_LANE_HEAP_GB`, or at the step's worker heap when larger.
 
 **Measured** (2026-11-25, COPYH-STORE-2, synthetic hours only: 5.8–6 million
 records, 2.5 GB decoded, a 14 MB line; each thread's heap polled every 100
@@ -1507,7 +1512,8 @@ GB); an integrity unit holding an 11.6-million-row partition 346 MB (1.3
 GB); the re-read of a day of three such files 652 MB (4.3 GB, 279 s).
 `WORKER_HEAP_GB` = 8, three times the largest, rounded up (D10); three pass
 workers at their measured peaks sum to about 12.5 GB of the PC's 31.9 GB,
-and the merge and the integrity run alone. The measurement found that
+and the merge and the integrity run alone. Since 2e6d9fb `WORKER_HEAP_GB`
+is 20 (twice the rehearsal's largest running peak, `design.ts`). The measurement found that
 Buffer.indexOf gives a wrong, negative offset for a match past 2^31 bytes
 (Node 24.13): the re-reader finds lines a 256 MB window at a time
 (`eachLine`); the pass decodes block by block. The scripts and results are

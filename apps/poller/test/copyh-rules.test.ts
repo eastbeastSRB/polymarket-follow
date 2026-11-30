@@ -84,6 +84,7 @@ const ROWS: Record<string, readonly (number | string)[] | null> = {
   "closed windows": D.CLOSED_WINDOWS.map(([a, b]) => `${hhmm(a)}-${hhmm(b)}Z`),
   "worker heap": [D.WORKER_HEAP_GB],
   "worker heap cap GB": [D.WORKER_HEAP_CAP_GB],
+  "large lane heap GB": [D.LARGE_LANE_HEAP_GB],
   "rehearsal window": D.REHEARSAL_WINDOW.map(iso),
   "label check Mondays": D.LABEL_CHECK_MONDAYS,
   "label check slice": D.LABEL_CHECK_SLICE,
@@ -139,9 +140,10 @@ describe("C18, the numbers", () => {
     expect(rows.get("settlement mark minutes")!.startsWith(MARKER)).toBe(
       D.SETTLEMENT_MARK_MINUTES === null,
     );
-    // Until the rehearsal, three times the synthetic peaks (D10): a whole number under the cap.
+    // The worker heap set before the freeze (C15): a whole number of GB, at most the large lane's heap, itself at most the cap a step's setting may reach.
     expect(Number.isInteger(D.WORKER_HEAP_GB)).toBe(true);
     expect(D.WORKER_HEAP_GB).toBeGreaterThan(0);
-    expect(D.WORKER_HEAP_GB).toBeLessThanOrEqual(D.WORKER_HEAP_CAP_GB);
+    expect(D.WORKER_HEAP_GB).toBeLessThanOrEqual(D.LARGE_LANE_HEAP_GB);
+    expect(D.LARGE_LANE_HEAP_GB).toBeLessThanOrEqual(D.WORKER_HEAP_CAP_GB);
   });
 });

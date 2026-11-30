@@ -536,7 +536,7 @@ describe(
       });
     });
 
-    it("changes nothing by its lanes in the checks: every threshold 0, the kit runs at the heap cap and the label bound's check in its large lane, one child at the cap, its result the normal lanes'", async () => {
+    it("changes nothing by its lanes in the checks: every threshold 0, the kit runs at the large lane's heap and the label bound's check in its large lane, one child at that heap, its result the normal lanes'", async () => {
       const run: EngineRun = {
         ...runAt(
           path.join(

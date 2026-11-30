@@ -218,6 +218,7 @@ const CLASSES: Record<string, "store" | "run-only" | "engine"> = {
   CLOSED_WINDOWS: "run-only",
   WORKER_HEAP_GB: "run-only",
   WORKER_HEAP_CAP_GB: "run-only",
+  LARGE_LANE_HEAP_GB: "run-only",
   REHEARSAL_WINDOW: "engine",
   LABEL_CHECK_MONDAYS: "engine",
   LABEL_CHECK_SLICE: "engine",

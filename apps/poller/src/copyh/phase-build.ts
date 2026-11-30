@@ -19,7 +19,7 @@
  *   it is in a line, its market trades' keys in the week of M cut at END,
  *   with the lines as a mask, for REMOVAL (C10).
  * - A BUILD-L part: the deferred accounts of one BUILD part, one at a time,
- *   alone on the machine at the heap cap.
+ *   alone on the machine at the large lane's heap.
  * - Counted beside (no price): the ids that two of the stage's entries of a
  *   built account share (the kit's id is account, coin, time and type: both
  *   entries are copies, never keyed by the id alone, the kit's order

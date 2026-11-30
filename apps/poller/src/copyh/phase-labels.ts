@@ -12,7 +12,7 @@
  *   label on C5's capture.
  * - A LABELS-L part: the deferred (account, Monday) pairs of one LABELS
  *   part, one capture in memory at a time, its rows dropped before the kit
- *   runs; the phase runs alone on the machine at the heap cap.
+ *   runs; the phase runs alone on the machine at the large lane's heap.
  * - A part's bytes: per Monday, the accounts by label, the P1 accounts
  *   (directional, the label window covered), those too large and those
  *   deferred, each with its capture's fills. The labels a later phase reads

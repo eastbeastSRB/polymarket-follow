@@ -571,11 +571,12 @@ and 2):
   - **Two lanes,** which change no output, as the heap changes none (C15):
     an account under the normal lanes' thresholds, what the worker heap can
     hold, runs there; a larger one runs after them in one large lane, alone
-    on the machine, at C18's worker heap cap in place of the worker heap.
+    on the machine, at C18's large lane heap (or the step's worker heap
+    when larger) in place of the worker heap.
   - **A cap never leaves out a directional account the machine can hold.**
     The two caps [LABEL_FILLS_MAX 13,000,000 and HISTORY_FILLS_MAX
     8,500,000, set before the freeze: each the fills at which a market
-    maker's capture, or history, fits within half of the worker heap cap,
+    maker's capture, or history, fits within half of the large lane heap,
     by the kit's bytes a fill measured on made-up accounts (the decisions
     entry of 2026-11-26); and where the rehearsal finds above that an
     account of E that would be directional at a Monday (for
@@ -1251,7 +1252,7 @@ nothing:
   stage `FRESH2_STORE` (read only, C14), for the reproduction `PAPER_SEED`
   (the paper's seed folder; the kit reads its own panel, C15 (a)), and,
   when a decisions entry names it, `COPYH_HEAP_GB` (a whole number above
-  `design.ts`'s value and at most C18's worker heap cap, 20 GB: a step that
+  `design.ts`'s value and at most C18's worker heap cap, 28 GB: a step that
   needs more cuts its parts smaller; any other value is exit 2; the store
   builder's questions, ruling 3, decisions 2026-11-25).
 - **Parts and runs** (the plan's question 8): every heavy command is a chain
@@ -1423,7 +1424,8 @@ nothing:
     this record's; `design.js`
     by the values of the names those files import from it, not by its
     bytes, less the names that change no output: C18's worker heap, worker
-    heap cap GB, closed windows, part minutes and run minutes), its manifest
+    heap cap GB, large lane heap GB, closed windows, part minutes and run
+    minutes), its manifest
     without its run fields, and every file's SHA-256. That store is the
     program to be frozen's when its store closure equals the frozen
     program's, whatever else changes after it (the engine, and the values
@@ -1677,7 +1679,8 @@ holds it to the code (`test/copyh-rules.test.ts`). The kit's own constants
 | run minutes | 14 |
 | closed windows | 02:30-06:00Z 10:25-11:15Z |
 | worker heap | 20 |
-| worker heap cap GB | 20 |
+| worker heap cap GB | 28 |
+| large lane heap GB | 20 |
 | rehearsal window | 2025-06-30T00:00:00.000Z 2025-07-14T00:00:00.000Z |
 | label check Mondays | 2025-12-01 2026-02-02 2026-04-06 2026-05-25 |
 | label check slice | 32 0 |

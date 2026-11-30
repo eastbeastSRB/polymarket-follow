@@ -22,8 +22,8 @@ import {
   END_E,
   END_F2,
   END_S,
+  LARGE_LANE_HEAP_GB,
   M0,
-  WORKER_HEAP_CAP_GB,
 } from "../src/copyh/design.js";
 import { PhaseRecord, partLines } from "../src/copyh/engine.js";
 import { coinCopies } from "../src/copyh/phase-build.js";
@@ -295,7 +295,7 @@ describe.runIf(MODE !== undefined)(
   "the full-size measurement",
   { timeout: 6 * 3600_000 },
   () => {
-    it("measures REMOVAL, RANK, RESULT (at S) and PRICES at the stage's size, one child at the heap cap each, into measure.json", async () => {
+    it("measures REMOVAL, RANK, RESULT (at S) and PRICES at the stage's size, one child at the large lane's heap each, into measure.json", async () => {
       expect(
         measureProblem({ mode: MODE, dir: DIR, source: REPO, now: Date.now() }),
       ).toBeNull();
@@ -306,7 +306,7 @@ describe.runIf(MODE !== undefined)(
         stage,
         scale: 1,
         dir: DIR,
-        heapGb: WORKER_HEAP_CAP_GB,
+        heapGb: LARGE_LANE_HEAP_GB,
         sizes: SIZES,
         kit,
       });
@@ -327,8 +327,8 @@ describe.runIf(MODE !== undefined)(
             x.runs.map((r) => [r.copy, r.heapGb]),
             name,
           ).toEqual([
-            ["a", WORKER_HEAP_CAP_GB],
-            ["b", WORKER_HEAP_CAP_GB],
+            ["a", LARGE_LANE_HEAP_GB],
+            ["b", LARGE_LANE_HEAP_GB],
           ]);
         }
     });

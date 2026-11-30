@@ -17,7 +17,7 @@
  *   days before M is "no fills in window" under both; a whole capture above
  *   LABEL_FILLS_MAX is counted apart, never as a difference of the bound;
  *   one past the normal lane's threshold is deferred to LABELCHECK-L, one
- *   child at the heap cap, a capture in memory at a time. Every difference of
+ *   child at the large lane's heap, a capture in memory at a time. Every difference of
  *   a label or of MAIN is listed.
  */
 import { z } from "zod";

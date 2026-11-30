@@ -27,8 +27,8 @@
  * - the values its counts set before the freeze (C17): C9's settlement mark
  *   (C16: 60 minutes when the 5-minute projection is above 0.5%; the freeze
  *   waits while the set mark's is above 1%) and C15's worker heap (twice the
- *   largest peak measured, rounded up to a whole GB; above the cap the parts
- *   are cut smaller instead); the caps' are read with their large lane's
+ *   largest peak measured, rounded up to a whole GB; above the large lane's
+ *   heap the parts are cut smaller instead); the caps' are read with their large lane's
  *   labels (C15 (c) 5: the captures and histories past the normal lanes'
  *   thresholds and above the caps, with their fills, by Monday);
  * - in memory, started only while `pricing` allows (the run's budget less
@@ -65,12 +65,12 @@ import {
   LABEL_CHECK_PASS,
   LABEL_CHECK_SLICE,
   LABEL_FILLS_MAX,
+  LARGE_LANE_HEAP_GB,
   PART_MINUTES,
   REHEARSAL_WINDOW,
   SAMPLE_DAYS,
   SETTLEMENT_MARK_SWITCH,
   TRIPWIRE_STOP,
-  WORKER_HEAP_CAP_GB,
 } from "./design.js";
 import { fileSha256, partBytes } from "./engine.js";
 import {
@@ -143,11 +143,11 @@ const WAVEH_LIST = path.join(PACKAGE_ROOT, "waveh", "data.sha256");
 const LISTS = IDENTITY_LISTS.filter(
   (f) => f !== CALIBRATION_FILE && f !== REHEARSAL_FILE,
 );
-/** The caps' base (decisions 2026-11-26, COPYH-ENGINE's measure on made-up market makers): the kit's peak a fill, a label capture's and a history's, and the share of the large lane's heap cap an account at a cap may fill. */
+/** The caps' base (decisions 2026-11-26, COPYH-ENGINE's measure on made-up market makers): the kit's peak a fill, a label capture's and a history's, and the share of the large lane's heap an account at a cap may fill. */
 export const CAPS_BASE = {
   labelKbAFill: 0.77,
   historyKbAFill: 1.18,
-  laneGb: WORKER_HEAP_CAP_GB,
+  laneGb: LARGE_LANE_HEAP_GB,
   share: 0.5,
 } as const;
 /** The largest merged order event above which the freeze waits for a ruling: the frozen kit spreads its fills' tids into a call (decisions 2026-11-26, the builders' technical calls). */
@@ -401,7 +401,7 @@ const StorePeaks = z.object({
   merge: z.object({ rss: z.number() }),
 });
 
-/** C15's worker heap from the rehearsal's peaks (C17): the largest RSS measured — each engine phase's (a child's peak after a part), each store build's pass threads and merge, and the rehearsal's own process (the work in memory) — twice, rounded up to a whole GB; above the cap, the parts are cut smaller instead. */
+/** C15's worker heap from the rehearsal's peaks (C17): the largest RSS measured — each engine phase's (a child's peak after a part), each store build's pass threads and merge, and the rehearsal's own process (the work in memory) — twice, rounded up to a whole GB; above the large lane's heap, the parts are cut smaller instead. */
 export function workerHeapOf(
   phases: Readonly<
     Record<string, { maxRssMb: number; peakAt: string | null } | null>
@@ -427,7 +427,7 @@ export function workerHeapOf(
     0,
   ] as [string, number]);
   const gb = Math.ceil((2 * largestMb) / 1024);
-  return { largestMb, at, gb, cutParts: gb > WORKER_HEAP_CAP_GB };
+  return { largestMb, at, gb, cutParts: gb > LARGE_LANE_HEAP_GB };
 }
 
 /** The label bound's check's buckets (C15 (c) 7): the addresses whose number is 0 mod 32, eight whole buckets of the 256. */
@@ -450,9 +450,9 @@ const KitRun = z.object({
 /**
  * The rehearsal's two checks (C15 (c) 5 and 7), as parts after the unpriced
  * phases, no price: KIT on the built account with the most exit rows under
- * EXITS_MAX (none when no account is built), one child at the heap cap when
- * BUILD-L built it; LABELCHECK on the check's buckets at its Mondays, its
- * large lane LABELCHECK-L one child at the cap. Their prints: the exit rows
+ * EXITS_MAX (none when no account is built), one child at the large lane's
+ * heap when BUILD-L built it; LABELCHECK on the check's buckets at its
+ * Mondays, its large lane LABELCHECK-L one child at that heap. Their prints: the exit rows
  * of the accounts above EXITS_MAX and of the largest under it, the kit's
  * history counts on that account and its two runs, the freeze waiting when
  * either passes one part's minutes or half its child's heap (RH1 (b)); the
@@ -585,7 +585,9 @@ export async function checksOn(
 }
 
 /**
- * Count 5's caps (C4, C5), which set them [SET BEFORE THE FREEZE]: Monday by
+ * Count 5's caps (C4, C5), which set them (LABEL_FILLS_MAX 13,000,000 and
+ * HISTORY_FILLS_MAX 8,500,000, set 2026-11-29 by the rehearsal and
+ * COPYH-VALUES' one-off labelling): Monday by
  * Monday the captures past the normal lane's threshold, with their fills and
  * their label from the large lane (directional: P1 there, every Monday of E
  * being covered), and those above LABEL_FILLS_MAX; the histories in BUILD-L

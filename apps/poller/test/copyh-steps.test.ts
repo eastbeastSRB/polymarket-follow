@@ -45,7 +45,8 @@
  *   record of an unbroken run; a run of other inputs over its closed phases
  *   is refused (exit 5); a step's engine run the same at any heap but for
  *   the heap itself (its lanes' thresholds never scaled), RESULT one child
- *   at the heap cap.
+ *   at the large lane's heap; every phase's heap at the default setting as
+ *   it was at 2e6d9fb.
  */
 import {
   existsSync,
@@ -92,6 +93,7 @@ import {
 } from "../src/copyh/run.js";
 import {
   END_S,
+  LARGE_LANE_HEAP_GB,
   WORKER_HEAP_CAP_GB,
   WORKER_HEAP_GB,
 } from "../src/copyh/design.js";
@@ -113,6 +115,7 @@ import {
   heldStores,
   readyForStep2,
   identityOf,
+  phaseOf,
   pricedPhases,
   readyForStep1,
   runEngine,
@@ -738,9 +741,9 @@ describe(
       expect(new Set(runsOf(e.labels.dir).map((r) => r.heapGb))).toEqual(
         new Set([1]),
       );
-      // RESULT keeps every voted copy's readings: one child at the heap cap (COPYH-ENGINE-REVIEW-2 M2).
+      // RESULT keeps every voted copy's readings: one child at the large lane's heap (COPYH-ENGINE-REVIEW-2 M2).
       expect(runsOf(e.result.dir).map((r) => r.heapGb)).toEqual([
-        WORKER_HEAP_CAP_GB,
+        LARGE_LANE_HEAP_GB,
       ]);
       const result = resultOf(e.result.dir, e.result.record);
       expect(result).toMatchObject({ look: 1, z: 2.81, verdict: "WITHHELD" });
@@ -807,7 +810,7 @@ describe(
       });
     });
 
-    it("changes nothing by its lanes: every capture and history past a threshold of 0, in the large lanes (one child at the heap cap), gives the same result, positions and counts", async () => {
+    it("changes nothing by its lanes: every capture and history past a threshold of 0, in the large lanes (one child at the large lane's heap), gives the same result, positions and counts", async () => {
       const e = await runEngine(
         runOf(engineDir(), {
           markMinutes: 5,
@@ -1374,36 +1377,53 @@ describe(
       expect(closed(e)).toEqual(before);
     });
 
+    const quiet = () => {};
+    /** A step's engine run on the phases' world in `dir` at a heap (it runs no phase). */
+    const engineAt = (dir: string, heapGb: number) =>
+      engineRunOf(
+        {
+          roots: world.context.roots,
+          funding: F.store,
+          seal: SEAL,
+          workers: 3,
+          heapGb,
+          budget: never,
+          log: quiet,
+        },
+        {
+          program: "made-up",
+          values: { labelFills: 1e9, historyFills: 2e9, markMinutes: 5 },
+          stores: [world.store],
+          dir,
+          end: END,
+          stage: [M1, END],
+          mondays: [M1, M2],
+          look: 1,
+          earlier: [],
+          tries: [],
+          pastTripwire: false,
+          engine: "look1",
+          fundingList: F.list,
+        },
+      );
+
+    it("gives every phase at the default setting the heap it had at 2e6d9fb, 20 GB, one child alone and the normal lanes alike; a larger setting to both", () => {
+      const dir = engineDir();
+      const heapOf = (heapGb: number, atCap: boolean) =>
+        phaseOf(engineAt(dir, heapGb), "X", "x.js", "f", [], {}, atCap).heapGb;
+      expect(WORKER_HEAP_GB).toBe(20);
+      expect([
+        heapOf(WORKER_HEAP_GB, true),
+        heapOf(WORKER_HEAP_GB, false),
+      ]).toEqual([20, 20]);
+      // The tests' worlds run their normal lanes at 1 GB: one child alone still at 20.
+      expect([heapOf(1, true), heapOf(1, false)]).toEqual([20, 1]);
+      expect([heapOf(24, true), heapOf(24, false)]).toEqual([24, 24]);
+    });
+
     it("makes a step's engine run the same at any heap but for the heap itself: the lanes' thresholds are never scaled by it (COPYH-ENGINE-REVIEW-2 M1)", () => {
       const dir = engineDir();
-      const log = () => {};
-      const at = (heapGb: number) =>
-        engineRunOf(
-          {
-            roots: world.context.roots,
-            funding: F.store,
-            seal: SEAL,
-            workers: 3,
-            heapGb,
-            budget: never,
-            log,
-          },
-          {
-            program: "made-up",
-            values: { labelFills: 1e9, historyFills: 2e9, markMinutes: 5 },
-            stores: [world.store],
-            dir,
-            end: END,
-            stage: [M1, END],
-            mondays: [M1, M2],
-            look: 1,
-            earlier: [],
-            tries: [],
-            pastTripwire: false,
-            engine: "look1",
-            fundingList: F.list,
-          },
-        );
+      const at = (heapGb: number) => engineAt(dir, heapGb);
       const base = at(WORKER_HEAP_GB);
       expect(base.lanes).toEqual({
         labelFills: LANE_LABEL_FILLS,

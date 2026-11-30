@@ -44,8 +44,8 @@ export const RESIDUE_BOUNDS = [1e-9, 1e-6] as const;
  * more than HISTORY_FILLS_MAX is not run through the kit at all, so it is in
  * no line and no line's removal set; each named, counted and printed at
  * every look. An account above the normal lane's thresholds runs in the
- * large lane, alone at WORKER_HEAP_CAP_GB, its rows freed before the kit
- * runs. Set before the freeze (copyh/rehearsal.json, 2026-11-28): half of the
+ * large lane, alone at LARGE_LANE_HEAP_GB (or a step's larger worker heap),
+ * its rows freed before the kit runs. Set before the freeze (copyh/rehearsal.json, 2026-11-28): half of the
  * 20 GB lane ÷ the kit's measured market-maker peak a fill, 0.77 KB a capture
  * fill and 1.18 KB a history fill (COPYH-ENGINE, 2026-11-26). On E no history
  * is above HISTORY_FILLS_MAX (the largest 4,219,260 fills) and one capture is
@@ -135,7 +135,7 @@ export const CLOSED_WINDOWS: readonly (readonly [number, number])[] = [
 /**
  * Each thread's old-generation ceiling, GB: every pass worker's, the
  * program's own (the merge, the integrity) and each engine child's in the
- * normal lanes (the large lanes run at WORKER_HEAP_CAP_GB). Set before the
+ * normal lanes (the large lanes run at LARGE_LANE_HEAP_GB). Set before the
  * freeze (C15; the supervisor's rulings of 2026-11-28 23:31Z and 2026-11-30
  * 09:20Z): twice the rehearsal's largest running peak of what runs under it,
  * BUILD's 10,236 MB (b/b080; copyh/rehearsal.json, 2026-11-28), rounded up
@@ -145,15 +145,20 @@ export const CLOSED_WINDOWS: readonly (readonly [number, number])[] = [
  * 3,897 MB (the pass's process) and 3,671 MB (the merge). The phases never
  * run on real data, measured on made-up data at step 2's and FRESH-2's
  * projected sizes (test/copyh-measure.ts, 2026-11-29 and 2026-11-30):
- * REMOVAL 15,142 and 16,816 MB, RANK 3,207 and 4,199 MB, PRICES 6,080 and
+ * REMOVAL after 7968993 completing at 9,900 and 9,060 MB ceilings, its
+ * peaks 6,665 and 6,562 MB (COPYH-ENGINE-13, 2026-11-30), RANK 3,207 and
+ * 4,199 MB, PRICES 6,080 and
  * 7,568 MB (2.7 times under the ceiling, accepted in place of D10's three
  * times: decisions 2026-11-30), and RESULT after b679e62 13,032 MB at a
  * 20 GB ceiling, completing under 7 GB (COPYH-ENGINE-12). A later step may
- * raise it by COPYH_HEAP_GB, never lower it (RH1 (c)): at the cap, none can.
+ * raise it by COPYH_HEAP_GB up to WORKER_HEAP_CAP_GB, never lower it
+ * (RH1 (c)).
  */
 export const WORKER_HEAP_GB = 20;
-/** Above this the parts are cut smaller instead (C15). */
-export const WORKER_HEAP_CAP_GB = 20;
+/** The most COPYH_HEAP_GB may give a step (C15; RH1 (c)): a step needing more cuts its parts smaller instead. 28 of this PC's 31.9 GB (the supervisor's ruling of 2026-11-30 13:42Z). */
+export const WORKER_HEAP_CAP_GB = 28;
+/** The heap of a phase run as one child alone (a large lane's, RESULT's: steps.ts `phaseOf`), or the step's worker heap when larger; the large lane the caps are measured against (C5) and the rehearsal's cut (C15). */
+export const LARGE_LANE_HEAP_GB = 20;
 
 /** The rehearsal's priced fortnight (C15 (c) 10). */
 export const REHEARSAL_WINDOW = [

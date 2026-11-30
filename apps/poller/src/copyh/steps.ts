@@ -66,10 +66,10 @@ import {
   EXITS_MAX,
   HISTORY_FILLS_MAX,
   LABEL_FILLS_MAX,
+  LARGE_LANE_HEAP_GB,
   M0,
   REHEARSAL_WINDOW,
   SETTLEMENT_MARK_MINUTES,
-  WORKER_HEAP_CAP_GB,
   Z_LOOKS,
   Z_SEAL,
 } from "./design.js";
@@ -483,7 +483,7 @@ export type PricedRecords = {
 /** A look's engine records: through RESULT. */
 export type EngineRecords = PricedRecords & { readonly result: Closed };
 
-/** A phase of the engine's run, in its folder (`<dir>\<name>`): a large lane's, and RESULT's, one child at the heap cap, alone. */
+/** A phase of the engine's run, in its folder (`<dir>\<name>`): a large lane's, and RESULT's, one child alone at the large lane's heap (LARGE_LANE_HEAP_GB, or the step's worker heap when larger). */
 export function phaseOf(
   o: EngineRun,
   name: string,
@@ -501,7 +501,7 @@ export function phaseOf(
     parts,
     context,
     workers: atCap ? 1 : o.workers,
-    heapGb: atCap ? WORKER_HEAP_CAP_GB : o.heapGb,
+    heapGb: atCap ? Math.max(LARGE_LANE_HEAP_GB, o.heapGb) : o.heapGb,
     seal: o.seal,
     budget: o.budget,
     log: o.log,
@@ -527,7 +527,7 @@ export type Unpriced = {
   readonly named: readonly (readonly [iid: number, name: string])[];
 };
 
-/** The labels and the build with their large lanes (one child at the heap cap, alone), then the removal: no price. */
+/** The labels and the build with their large lanes (one child alone at the large lane's heap), then the removal: no price. */
 export async function unpricedPhases(o: EngineRun): Promise<Unpriced> {
   const { inputs: reading, context: readingContext } = o.reading;
   const labelsSpec = labelsParts({
@@ -735,7 +735,7 @@ export async function pricedPhases(o: EngineRun): Promise<PricedRecords> {
   };
 }
 
-/** A look's engine: the phases through RANK, then RESULT (C12, MAIN's set at the look's z), one child at the heap cap: it keeps every voted copy's readings for the prints (COPYH-ENGINE-REVIEW-2 M2). */
+/** A look's engine: the phases through RANK, then RESULT (C12, MAIN's set at the look's z), one child alone at the large lane's heap: it keeps every voted copy's readings for the prints (COPYH-ENGINE-REVIEW-2 M2). */
 export async function runEngine(o: EngineRun): Promise<EngineRecords> {
   const look = o.look;
   if (look === null)

@@ -120,8 +120,9 @@ describe("the settings", { timeout: 60_000 }, () => {
 });
 
 describe("the heap's setting", { timeout: 60_000 }, () => {
-  it("is design.ts's ceiling when unset, a larger whole number up to the cap when set (none while the ceiling is the cap), and a refusal otherwise", () => {
+  it("is design.ts's ceiling when unset, a larger whole number up to the cap when set (21 to 28), and a refusal otherwise", () => {
     expect(heapOf(undefined)).toBe(WORKER_HEAP_GB);
+    expect([heapOf("21"), heapOf("28")]).toEqual([21, 28]);
     for (let gb = WORKER_HEAP_GB + 1; gb <= WORKER_HEAP_CAP_GB; gb++)
       expect(heapOf(String(gb)), String(gb)).toBe(gb);
     for (const v of [
@@ -134,10 +135,10 @@ describe("the heap's setting", { timeout: 60_000 }, () => {
       "-8",
       "8GB",
       " 8",
-      "21",
+      "29",
     ])
       expect(heapOf(v), v).toBe(
-        `COPYH_HEAP_GB=${v}: a whole number of GB above design.ts's ${WORKER_HEAP_GB} and at most 20, or none`,
+        `COPYH_HEAP_GB=${v}: a whole number of GB above design.ts's ${WORKER_HEAP_GB} and at most 28, or none`,
       );
   });
 });

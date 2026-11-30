@@ -30,10 +30,11 @@ export const STORE_ENTRIES = [
   "reread",
 ].map((f) => `dist/copyh/${f}.js`);
 const DESIGN = "dist/copyh/design.js";
-/** design.ts's names that time or size a run, never the store's content: the heap and its cap, the closed windows, the part's and the run's minutes. */
+/** design.ts's names that time or size a run, never the store's content: the heaps and the cap, the closed windows, the part's and the run's minutes. */
 export const RUN_ONLY: readonly string[] = [
   "WORKER_HEAP_GB",
   "WORKER_HEAP_CAP_GB",
+  "LARGE_LANE_HEAP_GB",
   "CLOSED_WINDOWS",
   "PART_MINUTES",
   "RUN_MINUTES",

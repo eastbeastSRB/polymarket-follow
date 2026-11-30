@@ -19,7 +19,7 @@
  *   program's idle priority inherited) computes the phase's missing a
  *   copies; then a new pool its missing b copies, so that a part's two
  *   copies never share a process. A large lane's phase runs with one child
- *   at the heap cap, alone on the machine (the supervisor's two-lane
+ *   at the large lane's heap, alone on the machine (the supervisor's two-lane
  *   ruling, 2026-11-26). The pools feed no part once the run's budget stops
  *   them; the parts in flight end; then exit 3, and the next run resumes
  *   from the whole parts. Children never log: the parent logs counts,
