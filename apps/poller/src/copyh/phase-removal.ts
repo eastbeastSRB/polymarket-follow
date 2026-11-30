@@ -2,8 +2,9 @@
  * The removal phase, REMOVAL (copyh/rules.md C10; the engine's plan,
  * section 6), on engine.ts: a part is one coin. Its keys from every BUILD and
  * BUILD-L part (each part's file held once a process to its record, then
- * its coin's lines read by the index), a Monday at a time and by line
- * (MAIN, TEN, BROAD and DAY by the mask), each group through judge.ts's
+ * its coin's lines read by the index), held by Monday in plain arrays
+ * (`MondayKeys`), then a Monday at a time and by line (MAIN, TEN, BROAD and
+ * DAY by the mask), each group through judge.ts's
  * `removalsOf`: the kit's `removalOf`, a trade between two members counted
  * once whichever bucket holds each record, read back at every minute that
  * holds one. The coin's removal tables are what PRICES reads for d's null.
@@ -43,27 +44,49 @@ export const RemovalPart = z.object({
 });
 export type RemovalPart = z.infer<typeof RemovalPart>;
 
+/** A Monday's keys, a key at one position in each array: about 59 B a key, where Zod's tuple copies held about 241 B and ran REMOVAL out of a 9.9 GB heap on step 2's made-up world and a 9.06 GB one on FRESH-2's (COPYH-CAPACITY, 2026-11-30). */
+export type MondayKeys = { mask: number[]; t: number[]; tid: string[] };
+
+/** Adds keys to their Mondays' arrays, by the Monday's index, in the order given. */
+export function addKeys(
+  byMonday: Map<number, MondayKeys>,
+  keys: Iterable<Key>,
+): void {
+  for (const [index, mask, t, tid] of keys) {
+    let m = byMonday.get(index);
+    if (m === undefined)
+      byMonday.set(index, (m = { mask: [], t: [], tid: [] }));
+    m.mask.push(mask);
+    m.t.push(t);
+    m.tid.push(tid);
+  }
+}
+
+/** A line's members' trade keys at a Monday: the keys whose mask holds the line's bit, in their order. */
+export function membersOf(
+  keys: MondayKeys,
+  line: Line,
+  iid: number,
+): TradeKey[] {
+  const members: TradeKey[] = [];
+  for (let k = 0; k < keys.mask.length; k++)
+    if ((keys.mask[k]! & MASK[line]) !== 0)
+      members.push({ t: keys.t[k]!, iid, tid: keys.tid[k]! });
+  return members;
+}
+
 /** REMOVAL's function (engine.ts `PartFunction`). */
 export const removalPart: PartFunction = (inputs, ctx) => {
   const i = RemovalInputs.parse(inputs);
   const c = RemovalContext.parse(ctx.context);
-  const byMonday = new Map<number, Key[]>();
-  const add = (keys: readonly Key[]) => {
-    for (const k of keys) {
-      const list = byMonday.get(k[0]);
-      if (list === undefined) byMonday.set(k[0], [k]);
-      else list.push(k);
-    }
-  };
-  add(coinKeys(c.build, recordAt(c.build, i.build[0]), i.iid));
+  const byMonday = new Map<number, MondayKeys>();
+  addKeys(byMonday, coinKeys(c.build, recordAt(c.build, i.build[0]), i.iid));
   if (i.build[1] !== null)
-    add(coinKeys(c.large, recordAt(c.large, i.build[1]), i.iid));
+    addKeys(byMonday, coinKeys(c.large, recordAt(c.large, i.build[1]), i.iid));
   const tables: RemovalPart["tables"] = [];
   for (const index of [...byMonday.keys()].sort((a, b) => a - b))
     for (const line of LINES) {
-      const members: TradeKey[] = [];
-      for (const [, mask, t, tid] of byMonday.get(index)!)
-        if ((mask & MASK[line]) !== 0) members.push({ t, iid: i.iid, tid });
+      const members = membersOf(byMonday.get(index)!, line, i.iid);
       if (members.length === 0) continue;
       const removal = removalsOf(ctx.kit, [members]).get(i.iid)!;
       tables.push([index, line, [...removal].sort((a, b) => a[0] - b[0])]);

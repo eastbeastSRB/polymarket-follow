@@ -349,7 +349,7 @@ export function buildOf(dir: string, record: PhaseRecord, id: string) {
         iid,
         {
           copies: coinCopies(dir, one, iid),
-          keys: coinKeys(dir, one, iid),
+          keys: [...coinKeys(dir, one, iid)],
         },
       ]),
     ),

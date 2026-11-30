@@ -631,17 +631,19 @@ export function coinCopies(
   return copies;
 }
 
-/** One coin's keys from every part of a closed BUILD or BUILD-L phase, each part read by its index alone. */
-export function coinKeys(dir: string, record: PhaseRecord, iid: number): Key[] {
-  const keys: Key[] = [];
+/** One coin's keys from every part of a closed BUILD or BUILD-L phase, each part read by its index alone when its keys are wanted, so that the reader holds them in its own form (REMOVAL's `MondayKeys`). */
+export function* coinKeys(
+  dir: string,
+  record: PhaseRecord,
+  iid: number,
+): Generator<Key> {
   for (const [id] of record.parts) {
     const part = indexOf(dir, record, id);
     const coin = part.index.coins.find(([c]) => c === iid);
     if (coin === undefined) continue;
     for (const chunk of linesOf(runOf(part, coin[2]), id))
-      for (const k of z.array(Key).parse(chunk)) keys.push(k);
+      yield* z.array(Key).parse(chunk);
   }
-  return keys;
 }
 
 /** The coins a closed BUILD or BUILD-L phase holds copies or keys of, rising. */
