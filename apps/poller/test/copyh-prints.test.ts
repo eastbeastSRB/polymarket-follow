@@ -676,3 +676,107 @@ describe("concentration and the report's other prints (C13)", () => {
     expect(c!.lines).toEqual(["MAIN", "BROAD", "TEN"]);
   });
 });
+
+// COPYH-ENGINE-12-CHECK's L1-L4: DAY's x′, two line lists of one length, null x′s in the cascade and a moved line, and a copy at a month's and an hour's last moments.
+describe("DAY's x′, the line lists, null x′s and the edges of a month and an hour", () => {
+  const o = { z: 2.81, look: 1 as const, start: START, end: END, endS: END_S };
+
+  it("reads DAY's copies on their own x′, never MAIN's", () => {
+    const voted = SET.map((c, k) =>
+      k % 3 === 0
+        ? {
+            ...c,
+            lines: [...c.lines, "DAY" as const],
+            judged: { ...c.judged, DAY: judged(1, ((k * k) % 11) - 5) },
+          }
+        : c,
+    );
+    const day = voted.filter((c) => c.lines.includes("DAY"));
+    expect(day).toHaveLength(8);
+    expect(lineFiguresOf(kit, slim(voted)).DAY).toEqual(
+      statOf(
+        day,
+        (c) => net(c.money),
+        (c) => c.judged.DAY?.edge ?? null,
+      ),
+    );
+    expect(slim(day).map((c) => c.main!.dayEdge)).toEqual(
+      day.map((c) => c.judged.DAY!.edge),
+    );
+  });
+
+  it("gives two sets of lines of one length their own lists", () => {
+    const intern = interner();
+    const dayLines: Position["lines"] = ["MAIN", "BROAD", "DAY"];
+    const [ten, day, ten2] = [
+      copy(2),
+      { ...copy(1), lines: dayLines },
+      copy(4),
+    ].map((w) => printCopyOf(positionOf(w), false, intern));
+    expect(ten!.lines).toEqual(["MAIN", "BROAD", "TEN"]);
+    expect(day!.lines).toEqual(["MAIN", "BROAD", "DAY"]);
+    expect(ten!.lines).not.toBe(day!.lines);
+    expect(ten2!.lines).toBe(ten!.lines);
+  });
+
+  it("leaves a copy whose cascade or moved x′ is null out of that print's edge, as the statistic does", () => {
+    const voted = SET.map((c, k) => {
+      if (k % 4 !== 1) return c;
+      const m = c.main!;
+      return {
+        ...c,
+        main: {
+          ...m,
+          moved: {
+            ...m.moved,
+            "DELAY+5": { ...m.moved["DELAY+5"], judged: judged(null, null) },
+          },
+          cascade: { ...m.cascade, edge: null },
+        },
+      };
+    });
+    const slimmed = slim(voted);
+    expect(slimmed.filter((c) => c.main!.cascadeEdge === null)).toHaveLength(6);
+    expect(
+      slimmed.filter((c) => c.main!.movedEdge["DELAY+5"] === null),
+    ).toHaveLength(6);
+    const r = reportOf(kit, slimmed, o);
+    expect(r.cascade).toEqual(
+      statOf(
+        voted,
+        (c) => net(c.main!.cascade.money),
+        (c) => c.main!.cascade.edge,
+      ),
+    );
+    expect(r.cascade.edge.byDay!.n).toBe(18);
+    expect(r.lines["DELAY+5"]).toEqual(
+      statOf(
+        voted,
+        (c) => net(c.main!.moved["DELAY+5"].money),
+        (c) => c.main!.moved["DELAY+5"].judged.edge,
+      ),
+    );
+    expect(r.lines["DELAY+5"]!.edge.byDay!.n).toBe(18);
+  });
+
+  it("puts a copy in the UTC month and hour of its t to the millisecond, at a month's last moments and the next one's first", () => {
+    const at = [
+      "2025-07-31T22:59:58.000Z",
+      "2025-07-31T23:00:00.000Z",
+      "2025-07-31T23:59:58.000Z",
+      "2025-07-31T23:59:59.999Z",
+      "2025-08-01T00:00:00.000Z",
+    ].map((iso) => Date.parse(iso));
+    // One coin and side, each followed 5 s after t: read at t + D, the first would join 23h and the last two of July would move into August and its 00h.
+    const cs = slim(
+      at.map((t, k) => ({ ...copy(k), t, tIn: t + 5_000, iid: 2, dir: 1 })),
+    );
+    const months = partsOf(kit, cs).months;
+    expect(Object.keys(months)).toEqual(["2025-07", "2025-08"]);
+    expect([months["2025-07"]!.copies, months["2025-08"]!.copies]).toEqual([
+      4, 1,
+    ]);
+    // The event level, one a (coin, side, UTC hour of t): 22h's one, 23h's three, 00h's one.
+    expect(concentrationOf(cs).eventLevel.events).toBe(3);
+  });
+});
