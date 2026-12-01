@@ -1,5 +1,94 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-01 (the supervisor — COPY-H FROZEN; STEP 1 RUNNING: E'S STORE
+EQUAL TO THE RECORD, ITS INTEGRITY PASSED; THE OWNER'S RESTART AND
+DELETIONS; THE NEXT IDEAS RECORDED): **NO OUTCOME OF E HAS BEEN SEEN YET.
+LOOK 1 IS DUE ABOUT 2026-12-02.**
+
+**The freeze** (2026-11-30 16:42Z; the owner's go of 08:25Z):
+- `node tools\copyh-freeze.cjs --final` from `f864d15` wrote
+  `copyh/FROZEN.sha256`: 128 files, SHA-256 `68e8cd9d…a313`.
+- The store closure is `31faeb25…3a27`, E's store's.
+- Committed as `b7f4617`, with the annotated tag `copyh-freeze-1`. The
+  owner pushed both.
+
+**Step 1** (COPYH-STEP1, Sonnet; rules.md C15):
+- runner5 is a `git archive` of the tag, with its own tsc build: program
+  `50a6724f…bfb65`, closure `31faeb25…3a27`.
+- The first start stopped at the gate (exit 4, nothing read or written):
+  the gate runs `git show copyh-freeze-1:./copyh/FROZEN.sha256`, and an
+  archive has no `.git`. runner5 was given its own `.git` (a depth-1 fetch
+  of the tag from the repository, read only), with no program file
+  changed. **Every later runner (the rounds, step 2) needs the same.**
+- **Before step 1, as C15 (c) requires** (the supervisor's call): the
+  rehearsal's sealed store `E\store` (72,866 files, 123,092,763,579 B) and
+  its twin `E\twin` (81,711 files, 244,126,870,940 B) were moved aside, by
+  rename on F:, to `COPY-H-aside-20261130\E\`, counts equal after. Nothing
+  was deleted.
+- `reproduce` was run by the frozen program: repro.json `aadc20ee…c358`,
+  passed, 17 of 17 answers.
+- **E's store, built once more by the frozen program,** ran 2026-11-30
+  17:00Z → 2026-12-01 01:09:37Z. It equals the rehearsal's record:
+  `look1\builds.json` gives record `{equal: true, differences: []}` and
+  twin null (`e7817bee…45e6`). The supervisor's check of the manifest
+  against `copyh/rehearsal.json`: files 8,845; kept 1,932,059,087; spot
+  271,309,193; builder 453,099,730; outcome 2,453,238; failed 268.
+- **Its integrity passed** at 06:15:23Z (integrity.json `1aa31270…5030`):
+  K0 0 problems; K1 0 edges, the 7 unpaired records listed, none
+  unexpected; K2 15 sample days re-read, 339 files, 0 problems; K3 89
+  holes, as the rehearsal found.
+- The engine started at once; it runs.
+
+**The owner's restart** (2026-11-30 17:34Z, after 3.7 days up; the
+owner's suggestion):
+- Step 1 was stopped cleanly between runs at 1,203 of 8,845 pass parts.
+  The pass keeps a whole part whose header, size, key, hash, program and
+  lists match (pass.ts:330–351).
+- Step 1 resumed at 17:38:47Z and skipped exactly those parts.
+- The commit before step 1 fell from 28.0 to 14.1 GB.
+
+**Deletions, on the owner's yes** (2026-11-30: "yeah, you can do that,
+delete everything which is old, not usable anymore and similar … but please
+keep things which are important, which can be checked again, re-tested,
+etc. … also one clearing should be once we complete our work"). Done while
+no COPY-H process ran; each target was checked for reparse points first.
+The record is in the supervisor's `verify\COPYH-STEP1\deletions-20261130.txt`.
+- `COPY-H-aside-20261127\E-twin\store` (72,866 files, 123,092,763,581 B):
+  E's twin as first built, superseded by its rebuild. Its faulty part
+  `6893.part` and `manifest.json`, the fault's evidence, are kept.
+- `COPY-H\E\parts` (8,845 files, 121,034,107,360 B): the rehearsal store's
+  pass parts. The store they built is kept aside, with its twin.
+- F: free space went from 395.3 to 622.9 GiB, so a twin of step 1's store
+  would fit.
+- **The wider clearing is the owner's call at the project's end**, from an
+  exact list. F: had ~1.5 TB free at the start; its data is mostly WAVE-H's
+  and FRESH's stores and COPY-H's builds.
+
+**Memory during the engine** (the supervisor's rulings; the commit limit
+fell to 35.7 GB at the boot, as the system-managed page file shrank):
+- The pass and merge ran at 3 workers and peaked at 22.5 GB.
+- LABELS at 3 workers reached 33.96 GB (07:10Z): the children keep their
+  grown heaps under a 20 GB ceiling, and the owner's apps were back. No
+  allocation failed and no part was lost.
+- From then on every normal-lane phase is capped at 2 workers. The next
+  run takes 1 when the last run peaked above 30 GB.
+- A guard runs 1 worker through the clusters of heavy parts
+  (LABELS' b058, b075 and b226; BUILD's b057–b059 and b074–b076).
+- The worker messages above 32 GB.
+- Why: a commit failure would risk the owner's live collector, not only a
+  rerun. The cost is hours, never a result.
+- The owner closed VS Code and a Chrome window at ~10:30Z (19.0 GB with
+  no COPY-H process).
+
+**The next ideas** (recorded in the plan page's backlog, "After COPY-H:
+the next ideas"; nothing is built until COPY-H is complete, the owner):
+- The five: new coins; one coin taken apart; market makers as a signal;
+  several good traders at once; the crowd at an extreme.
+- The owner: "i like every of them".
+- **NEXT-IDEAS** (Sonnet, research only, no data read on F: while step 1
+  runs) checks each idea independently against the literature and our own
+  record, adds at most three better ones, and ranks them by the plan gate.
+
 2026-11-30 (the supervisor — COPY-H's REHEARSAL PASSED; ITS VALUES SET;
 EVERY PHASE FITS AT S's AND FRESH-2's SIZE AFTER TWO MEMORY FIXES WITH
 OUTPUTS UNCHANGED; READY TO FREEZE): **EVERY PRE-FREEZE CHECK PASSED. NO

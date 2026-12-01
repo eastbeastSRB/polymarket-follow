@@ -927,7 +927,7 @@ design and ranges are patched to it and whose synthetic list a tag holds,
 passed (2026-11-20, POLISH-FIX; its scripts outside the repository,
 decisions 2026-11-20, the code review's fix round).
 
-## COPY-H (parts 1–2 built 2026-11-25 by COPYH-STORE and COPYH-STORE-2: the store, its readers, seals and gate; part 3, the engine, built 2026-11-26/27 by COPYH-ENGINE to COPYH-ENGINE-10 and reviewed twice; E counted, its store built twice and its integrity passed 2026-11-28; rehearsed on E 2026-11-28; ready to freeze 2026-11-30; no copy of a real month priced)
+## COPY-H (parts 1–2 built 2026-11-25 by COPYH-STORE and COPYH-STORE-2: the store, its readers, seals and gate; part 3, the engine, built 2026-11-26/27 by COPYH-ENGINE to COPYH-ENGINE-10 and reviewed twice; E counted, its store built twice and its integrity passed 2026-11-28; rehearsed on E 2026-11-28; frozen 2026-11-30 (tag copyh-freeze-1); step 1 from 2026-11-30)
 
 **What it is.** A sixth entry point of the same package, `dist/copyh.js`
 (`src/copyh.ts`, `src/copyh/`): COPY-H's rules, `apps/poller/copyh/rules.md`

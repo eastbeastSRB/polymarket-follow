@@ -7,9 +7,9 @@ experiment (2026-11-12, tag `paper-freeze-1`) and MARKET-1 (2026-11-13,
 tag `market1-freeze-1`; 10:30Z). WAVE-H's one look said NOT SETTLED
 (2026-11-17). The polishing's exam is frozen (tag `polish-freeze-1`); its
 look 1 on FRESH was WITHHELD (2026-11-25), and look 2 is not built. COPY-H,
-copying the traders a frozen filter picks on Hyperliquid's history, has
-passed every pre-freeze check (decisions 2026-11-28 and 2026-11-30); its
-freeze and step 1 come next.** The plan is the plan page
+copying the traders a frozen filter picks on Hyperliquid's history, is
+frozen (2026-11-30, tag `copyh-freeze-1`) and its step 1 runs: look 1 is
+due about 2026-12-02 (decisions 2026-12-01).** The plan is the plan page
 (docs/claude-master-plan.md); what exists is architecture.
 
 The supervisor is one long-lived chat whose state and method live in its own
@@ -52,7 +52,13 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
     owner's 2× margin (COPYH-CAPACITY), after two memory fixes that leave
     every output byte-identical: RESULT's prints (`b679e62`) and REMOVAL's
     keys (`7968993`); `COPYH_HEAP_GB` can raise a later step's heap to 28
-    GB (`1409e1a`).
+    GB (`1409e1a`);
+  - **frozen:** `copyh/FROZEN.sha256`, 128 files, `68e8cd9d…a313`, commit
+    `b7f4617`, tag `copyh-freeze-1`;
+  - **step 1 runs** (since 2026-11-30 17:00Z): E's store built once more
+    equals the rehearsal's record, its integrity passed, the engine runs;
+    its runs, memory and holds are in the supervisor's HANDOVER and
+    `workers\COPYH-STEP1\progress.md`.
 - **The operating budget is 250 weighted tokens a minute, all callers
   together, never more than 30 in a burst** (decisions 2026-11-07). The
   research programs read only local files.
@@ -61,19 +67,20 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
 
 ## Next up — IN ORDER
 
-1. **COPY-H's freeze** (the owner's go, 2026-11-30): `node
-   tools\copyh-freeze.cjs --final`, then `copyh/FROZEN.sha256` committed
-   and tagged `copyh-freeze-1`.
-2. **COPY-H's step 1** (rules.md C15): `node dist\copyh.js step1` from a
-   `git archive` of the tag. It builds E's store once more, holds it to the
-   rehearsal's record, then runs the engine on E. Its output is **look 1**:
-   MAIN's verdict on E. Many hours; **no build, test or other heavy run on
-   the machine during a step**; nothing starts in 02:30–06:00Z or
-   10:25–11:15Z. The owner reads the verdict first.
-3. **The owner's filter rounds on E** (`tries`, `choice`), then **step 2 on
+1. **COPY-H's step 1, running** (rules.md C15): `node dist\copyh.js step1`
+   from a `git archive` of the tag (with the tag fetched into its own
+   `.git`: the gate reads the list at the tag). Its output is **look 1**:
+   MAIN's verdict on E, due about 2026-12-02. **No build, test or other
+   heavy run on the machine during a step**; nothing starts in
+   02:30–06:00Z or 10:25–11:15Z. The owner reads the verdict first; then
+   it is recorded (decisions, this file, the plan page).
+2. **The owner's filter rounds on E** (`tries`, `choice`), then **step 2 on
    S** (December 2026), then **FRESH-2** after 2027-05-17. After step 2 no
    new research is built unless a frozen test has said a clear yes (the
    stop rule, WORKFLOW).
+3. **What comes after COPY-H:** the five ideas in the plan page's backlog
+   ("After COPY-H: the next ideas"); NEXT-IDEAS ranks them, reading only,
+   about 2026-12-02. Nothing is built until COPY-H is complete (the owner).
 4. **The paper experiment's refused market-days** (FABLE-REVIEW H1):
    count the copies the two stock-split days touch, and prepare a fix by
    R0's route. Applied only on the owner's yes, before the look of
