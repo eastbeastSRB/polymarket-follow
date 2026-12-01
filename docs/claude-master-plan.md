@@ -345,10 +345,18 @@ review, the supervisor re-computing on its own path what decides.
   built until COPY-H is complete (the owner). Each would explore on months
   already seen and be confirmed once on unseen ones, under the plan gate
   and the stop rule (WORKFLOW). They reuse COPY-H's store of every
-  Hyperliquid fill (the owner's idea 3 of 2026-11-17, now built). Trigger:
-  NEXT-IDEAS' report, an independent check and ranking of the five (and
-  of at most three better ones it finds), due about 2026-12-02; then the
-  owner chooses.
+  Hyperliquid fill (the owner's idea 3 of 2026-11-17, now built). **The
+  independent ranking is in** (NEXT-IDEAS,
+  `docs/reviews/next-ideas-2026-12-01.md`):
+  - new coins rank first;
+  - one coin taken apart is second, as understanding, not a verdict;
+  - by its placeholder counts, none passes the plan gate on seen months;
+  - so a counting step comes first;
+  - the archive holds 24 months no test has opened (prices, funding and
+    open interest, 2023-05 → 2025-05);
+  - consensus collides with COPY-H's C14.
+
+  Trigger: COPY-H complete; then the owner chooses.
   1. **New coins:** a pattern in a newly listed coin's first days or
      weeks (a pump then a dump, a drift) that a follower could catch after
      a delay and costs.
