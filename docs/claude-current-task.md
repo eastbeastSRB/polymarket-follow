@@ -72,15 +72,19 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
    `.git`: the gate reads the list at the tag). Its output is **look 1**:
    MAIN's verdict on E, due about 2026-12-02. **No build, test or other
    heavy run on the machine during a step**; nothing starts in
-   02:30–06:00Z or 10:25–11:15Z. The owner reads the verdict first; then
-   it is recorded (decisions, this file, the plan page).
+   02:30–06:00Z or 10:25–11:15Z. **Then look 1's report and its Final
+   review with independent code, before the owner reads the verdict**
+   (rules.md C15); then it is recorded (decisions, this file, the plan
+   page).
 2. **The owner's filter rounds on E** (`tries`, `choice`), then **step 2 on
    S** (December 2026), then **FRESH-2** after 2027-05-17. After step 2 no
    new research is built unless a frozen test has said a clear yes (the
    stop rule, WORKFLOW).
-3. **What comes after COPY-H:** the five ideas in the plan page's backlog
-   ("After COPY-H: the next ideas"); NEXT-IDEAS ranks them, reading only,
-   about 2026-12-02. Nothing is built until COPY-H is complete (the owner).
+3. **What comes after COPY-H** (decisions 2026-12-01, the owner's
+   agreement): nothing new is downloaded or built until step 2 is done.
+   Then the counting step, then new coins if the counts allow. The
+   archive's unopened 2023–25 months are downloaded when an idea needs
+   them. The ranking is `docs/reviews/next-ideas-2026-12-01.md`.
 4. **The paper experiment's refused market-days** (FABLE-REVIEW H1):
    count the copies the two stock-split days touch, and prepare a fix by
    R0's route. Applied only on the owner's yes, before the look of

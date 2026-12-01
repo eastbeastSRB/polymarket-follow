@@ -356,7 +356,16 @@ review, the supervisor re-computing on its own path what decides.
     open interest, 2023-05 → 2025-05);
   - consensus collides with COPY-H's C14.
 
-  Trigger: COPY-H complete; then the owner chooses.
+  **Agreed with the owner** (decisions 2026-12-01, the owner's agreement):
+  - nothing new is downloaded or built until COPY-H's December work is
+    complete (look 1 with its Final review, the rounds, step 2);
+  - then the counting step;
+  - then new coins as the first frozen test, if the counts allow;
+  - the archive's unopened months are downloaded when an idea needs them
+    (the owner's yes in principle);
+  - consensus waits for months after 2027-05-17, unless COPY-H says yes.
+
+  Trigger: COPY-H's step 2 done; then the owner chooses.
   1. **New coins:** a pattern in a newly listed coin's first days or
      weeks (a pump then a dump, a drift) that a follower could catch after
      a delay and costs.

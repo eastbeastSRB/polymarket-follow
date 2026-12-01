@@ -1,5 +1,51 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-01 (the owner's agreement on what comes after COPY-H, after
+NEXT-IDEAS): **NOTHING NEW IS DOWNLOADED OR BUILT UNTIL COPY-H's DECEMBER
+WORK IS COMPLETE; THEN THE COUNTING STEP, AND THE ARCHIVE'S UNOPENED MONTHS
+WHEN AN IDEA NEEDS THEM.**
+
+**What the owner agreed** (2026-12-01, after the supervisor's summary of
+`docs/reviews/next-ideas-2026-12-01.md`): "i understand, and agree about
+the everything"; on the download, "yeah we can download it, if we need
+them, then we must download it". Earlier the same day: "we will complete
+this what we started, once that done, we will [see] what later".
+
+1. **COPY-H first.** Its December work is complete when:
+   - look 1 is reported and given its Final review (C15);
+   - the owner's rounds run on E, with their freeze;
+   - step 2 runs on S.
+
+   FRESH-2 runs on its own after 2027-05-17. Until December's work is
+   complete, nothing new is downloaded or built.
+2. **Then, in this order** (the owner chooses at that point; the stop rule
+   stands until the owner rules on it):
+   - **the counting step:** counts only, no price outcome. It covers the
+     main-dex listings and delistings with their dates, the independent
+     events each idea would have, the early archive files' coverage, and
+     idea 2's description ("one coin taken apart"). It makes NEXT-IDEAS'
+     placeholder odds exact;
+   - **new coins** as the first frozen test, at a "large effect, or too
+     few to tell" bar, if the counts give it a clear answer more likely
+     than not, or the owner accepts that bar.
+3. **The archive's unopened months:** Hyperliquid's `asset_ctxs` for
+   2023-05-20 → 2025-05-24. This is one row per coin per minute (price,
+   funding, open interest, volume), public and keyless, a few GB of the
+   10.3 GB series, and no test has opened it.
+   - **The owner's yes in principle** to download it when an idea needs it.
+   - It is the confirmation sample for ideas built on prices, funding and
+     open interest (new coins, the crowd at an extreme).
+   - It holds no fills, so it says nothing about who traded.
+   - The download follows WAVE-H's tool, budget and checks, and gets its
+     own decisions entry when it is planned.
+4. **Consensus (several good traders at once)** waits. COPY-H's C14
+   reserves E, S and FRESH-2 for the rounds' two tries. It is explored only
+   on months after 2027-05-17, or first if COPY-H says a clear yes. If
+   COPY-H says DROP, copying MAIN's way is closed (C14), and the
+   market-structure ideas stay open.
+5. **HIP-3's builder markets** (17.04% of E's read records, not in the
+   store) are a later, separate question with its own program and freeze.
+
 2026-12-01 (the supervisor — COPY-H FROZEN; STEP 1 RUNNING: E'S STORE
 EQUAL TO THE RECORD, ITS INTEGRITY PASSED; THE OWNER'S RESTART AND
 DELETIONS; THE NEXT IDEAS RECORDED): **NO OUTCOME OF E HAS BEEN SEEN YET.
