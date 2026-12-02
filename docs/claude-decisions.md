@@ -1,5 +1,28 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-02 (the owner's rulings — THE STOP RULE RETIRED; THE HEDGED
+FUNDING CARRY GOES TO A FROZEN TEST, CARRY-H; NEW COINS DROPPED):
+**"yeah, i had that rule when we worked with COPY-H, but we closed it and
+decided it is NO, so this rule not have sense anymore, we move on." … "ok,
+let's start with it, whatever let's 'fire' all our ideas and come to the
+end".**
+
+1. **The stop rule is retired** (the owner's of 2026-11-25, which bound
+   after COPY-H). New research follows the plan gate (WORKFLOW) and the
+   owner's yes for each test, as before the rule.
+2. **CARRY-H, the hedged funding carry ("get paid to wait"), is to be
+   planned as a frozen test.**
+   - On the counting step's samples: E to explore; 2023–05-20 →
+     2025-05-24 to decide; S as the second check.
+   - Pushed hard, with work in parallel where it is independent.
+   - The usual road: a plan whose first page meets the gate, a fresh plan
+     review, the owner's yes, rules, the build, reviews and breaks, the
+     freeze, the run, and a Final review with independent code before the
+     owner reads the verdict.
+3. **New coins are dropped:** a frozen test would answer about 2% of the
+   time (decisions 2026-12-02, the counting step's result).
+4. WORKFLOW's text on the stop rule is the supervisor's to update.
+
 2026-12-02 (the supervisor — THE COUNTING STEP'S RESULT): **NEW COINS: A
 FROZEN TEST CANNOT ANSWER, SO IT IS CLOSED. THE HEDGED FUNDING CARRY ("GET
 PAID TO WAIT"): A FROZEN TEST ON 2023–25 ANSWERS CLEARLY 88–99% OF THE
