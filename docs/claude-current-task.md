@@ -10,7 +10,12 @@ look 1 on FRESH was WITHHELD (2026-11-25), and look 2 is not built. COPY-H,
 copying the traders a frozen filter picks on Hyperliquid's history (frozen
 2026-11-30, tag `copyh-freeze-1`), gave look 1 on E: DROP (2026-12-02), its
 Final review says the verdict stands, and it is closed: NO (the owner,
-2026-12-02).** The plan is the plan page
+2026-12-02). The research then turned to the owner's own directional
+trading at a prop firm. Two cheap screens on E passed one line, D, the
+owner's compression breakout. Its frozen test, COMP-H (tag
+`comph-freeze-1`), ran once on 1,469 unopened trades from 2017–26: DROP
+(2026-12-02), and its Final review says the verdict stands.** The plan is
+the plan page
 (docs/claude-master-plan.md); what exists is architecture.
 
 The supervisor is one long-lived chat whose state and method live in its own
@@ -68,6 +73,23 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
     - the rounds, step 2 and FRESH-2 are not run, as no group of E's copies
       beat the market (30 groups, by every covariate a try may name);
     - S's and FRESH-2's months stay unopened.
+- **After COPY-H** (decisions 2026-12-01/02):
+  - new coins are closed;
+  - the hedged carry, CARRY-H, is shelved (its plan and review are kept);
+  - EDGE-RESEARCH ranked directional ideas for a hand trader.
+  - **SCREEN-1:** SWEEP and FLUSH fail; COMPRESSION's D passes narrowly
+    (+0.12 R, 178 trades).
+  - **SCREEN-2:** none of the owner's guide rules improves D; the whole
+    checklists almost never fire.
+- **COMP-H** (architecture, "COMP-H"; `apps/poller/comph/rules.md`):
+  - D's frozen test, on Binance 2017-11 → 2023-05, Hyperliquid's EARLY
+    → 2025-05 and S → 2026-09;
+  - frozen at `ec3420e`, with an independent checker;
+  - **the one run gave DROP:** m −0.022 ± 0.038 R, 2020 onward −0.071;
+  - **the Final review: stands** (`docs/reviews/comp-h-run-2026-12-02.md`,
+    `comp-h-final-review-2026-12-02.md`).
+  - Binance's 140 kline zips are kept read-only in
+    `F:\polymarket-follow-research\BINANCE\`.
 - **The operating budget is 250 weighted tokens a minute, all callers
   together, never more than 30 in a burst** (decisions 2026-11-07). The
   research programs read only local files.
@@ -79,15 +101,14 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
 1. **The looks of 2026-12-19:** the paper experiment's and MARKET-1's first
    look. Their daily runs continue as frozen; COPY-H decides nothing for
    them.
-2. **The stop rule binds from now** (COPY-H closed without step 2): no new
-   research is built unless a frozen test has said a clear yes. After the
-   looks of 2026-12-19 the owner rules on it, on the next ideas, and on the
-   project. The ideas are in the plan page's backlog, "After COPY-H: the
-   next ideas"; their ranking is `docs/reviews/next-ideas-2026-12-01.md`.
-3. **The hedged funding carry ("get paid to wait")** (decisions
-   2026-12-02, the counting step's result): a frozen test on 2023–25 would
-   answer clearly 88–99% of the time. New coins are closed. Planning the
-   carry test is the owner's call, since the stop rule binds.
+2. **The owner's next direction**, after COMP-H's DROP. The stop rule is
+   retired (the owner, 2026-12-02), and cheap screens come first (memory:
+   owner-cheap-screens-first). The open ideas:
+   - EDGE-RESEARCH's ranking (`docs/reviews/edge-research-2026-12-02.md`):
+     TREND-D can now use the Binance years for a later test;
+   - the forward journal of the owner's own calls, liked but "not now".
+3. **CARRY-H is shelved** (decisions 2026-12-02); its plan and review are
+   kept as evidence.
 4. **Clearing F:** what COPY-H no longer needs goes now, from an exact
    list on the owner's yes. The rest goes when the owner rules that no
    more Hyperliquid work follows (the owner, 2026-12-02).
@@ -106,19 +127,19 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
 9. **The v1 plan** (the plan page), when a test finds something a follower
    can use.
 
-## Last session (2026-11-25 → 11-30, the supervisor)
+## Last session (2026-11-30 → 12-02, the supervisor)
 
-COPY-H was built, rehearsed and brought to its freeze.
+COPY-H's look 1 gave DROP and it was closed. The research turned to the
+owner's own trading.
 
-- **E's store:** built twice; the twin's silent fault caught and its part
-  recomputed; the integrity passed.
-- **The rehearsal** passed in 56 runs (one 0xC0000005 rerun).
-- **The values** were set from the rehearsal; the one capture above the
-  label cap was labelled once with the cap lifted ("algorithm", not P1).
-- **The breaks:** 271 run, 40 survivors read, no bug; the gaps got tests
-  (`83b749c`).
-- **Memory:** a full-size measurement found RESULT and REMOVAL short of
-  the owner's margin; both were fixed with byte-identical outputs and
-  re-checked by fresh reviewers (COPYH-ENGINE-12-CHECK, COPYH-CHECK-2).
+- **Ideas:** NEXT-IDEAS, NEXT-COUNT and CARRY-H's plan and review (the
+  carry shelved), then EDGE-RESEARCH.
+- **Screens:** SCREEN-1 and SCREEN-2, the second from the owner's own
+  guides.
+- **Binance's data:** the 2017-08 → 2023-05 klines approved, fetched and
+  checked.
+- **COMP-H:** planned, built with an independent checker, frozen and run
+  once: DROP, which the Final review says stands.
 
-Recorded: decisions 2026-11-28 and 2026-11-30; the plan page; code-rules.
+Recorded: decisions 2026-12-01/02; docs/reviews; architecture, "COMP-H";
+external-apis, "Binance's public data files".

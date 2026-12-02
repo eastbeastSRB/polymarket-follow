@@ -1,5 +1,76 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-02 (the supervisor — COMP-H's ONE RUN: DROP; THE FINAL REVIEW SAYS
+IT STANDS): **THE OWNER'S COMPRESSION BREAKOUT, LINE D, HAS NO EDGE ON BTC
+AND ETH OVER 1,469 UNOPENED TRADES (2017-11 → 2026-09).**
+
+**The run.** One run of each program, at the freeze:
+- the build: `comph.mjs --decide`, 20:41:55–20:46:35Z,
+  `F:\polymarket-follow-research\COMP-H\decide-2026-12-02T20-46-35-165Z\`;
+- the checker: `check/check.mjs --decide`, 20:46:35–20:49:11Z,
+  `COMP-H\check\check-decide.json`.
+
+Every trade of D, V1, V2 and EXIT-BACK-IN is equal in both, and so are m,
+SE and the verdict. The supervisor's own comparison agrees
+(`verify\COMP-H\compare.out`).
+
+**The verdict (R8): DROP.**
+- n 1,469; m −0.0219 R a trade, net of 20 bps and funding; SE 0.0382
+  (R7, 562 clusters).
+- m − 2.58·SE = −0.120 and m + 2.58·SE = +0.077, below +0.15.
+
+The run's report is `docs/reviews/comp-h-run-2026-12-02.md`.
+
+**Beside, deciding nothing:**
+
+| Line | n | m ± SE |
+|---|---|---|
+| **2020 onward** | 1,040 | **−0.071 ± 0.046** |
+| **2017–19** | 429 | +0.097 ± 0.069 |
+| 10 bps | 1,469 | +0.021 ± 0.038 |
+| gross (no cost) | 1,469 | +0.063 ± 0.038 |
+| 1:3 | 1,469 | +0.024 ± 0.044 |
+| V1 TREND | 397 | +0.042 ± 0.074 |
+| V2 CANDLE (Binance only) | 535 | −0.025 ± 0.058 |
+| EXIT-BACK-IN | 1,469 | −0.060 ± 0.021 |
+| awake 07–22 / night | 968 / 501 | −0.005 / −0.054 |
+| BTC / ETH | 749 / 720 | −0.078 / +0.036 |
+
+- **By year:**
+  - 2017 +0.62 (10 trades), 2018 +0.16 (214), 2019 +0.00 (205);
+  - 2020 −0.01, 2021 −0.06, 2022 −0.12, 2023 −0.12, 2024 −0.09;
+  - 2025 −0.04, 2026 +0.04 (55).
+
+  The first half of the trades gave +0.057 and the second −0.101.
+- **At the owner's own costs**, 11–13 bps with no venue funding (from the
+  Final review), m is +0.016 / +0.007: still DROP.
+- **E's +0.12 did not repeat.** It was the best of three screened ideas,
+  found on 11 months, and the frozen test was the guard against exactly
+  that.
+
+**The Final review** (COMPH-FINAL, Opus 5.5, max, 20:49–21:15Z;
+`docs/reviews/comp-h-final-review-2026-12-02.md`): **"stands", with one
+presentation correction.**
+- Its own readers and code rebuilt all 1,469 trades from the raw files,
+  every one equal to the run; 61 were re-priced in full detail.
+- **The freeze held:** the tag at HEAD through both runs, every hash
+  matching, and the folder clean.
+- **No leak was found.** DROP holds:
+  - at any cost above 2.7 bps;
+  - under every clustering tried;
+  - without the gap trades;
+  - without the first 90 days after the source join;
+  - with gap losses filled at the stop.
+- **C1, presentation only:** page 1 omits the owner's year lines (R11).
+  They are in the table below it and in `run.json`, and correct. The
+  report stays as run (R14); the year lines are shown to the owner beside
+  it.
+
+**What this closes:**
+- COMPRESSION as a mechanical BTC/ETH breakout (D) is DROP.
+- Its lines beside do not open a new test.
+- The screens' other lines are closed as SCREEN-2 left them.
+
 2026-12-02 (the supervisor — COMP-H FROZEN, tag `comph-freeze-1`): **THE
 PROGRAM, ITS INDEPENDENT CHECKER AND THEIR DATA ARE FIXED BY HASH; THE ONE
 RUN FOLLOWS.**
