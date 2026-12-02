@@ -1,5 +1,49 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-02 (the supervisor — F: CLEARED OF WHAT COPY-H NO LONGER NEEDS; THE
+OWNER'S RESTART): **635 GiB DELETED ON THE OWNER'S YES TO AN EXACT LIST;
+F: HAS 999 GiB FREE. THE RAW DATA AND E's VERIFIED STORE ARE KEPT.**
+
+**The owner's yes** (2026-12-02, to the list in the supervisor's
+`verify\CLEANUP\proposal-20261202.txt`): "yeah, please do that, let's free
+our memory and delete things which are not needed anymore".
+- The deletions ran 10:22–10:23:34Z. No COPY-H process was running, and
+  there is no reparse point under `F:\polymarket-follow-research`.
+- Each target was confirmed gone after. The record is
+  `verify\CLEANUP\deletions-20261202.txt`.
+
+**Deleted** (in `F:\polymarket-follow-research\`):
+
+| Folder | Size | Files | What it was |
+|---|---|---|---|
+| `COPY-H-aside-20261130` | 342.0 GiB | 154,578 | the rehearsal's E store and twin, equal to look 1's store |
+| `COPY-H\look1\parts` | 112.7 GiB | | step 1's pass parts |
+| `COPYH-VALUES-measure` | 75.4 GiB | | the memory measures' made-up worlds |
+| `COPY-H\burnin` | 42.3 GiB | | the store's burn-in build |
+| `COPY-H\look1\engine\build` and `\prices` | 41.9 GiB | | engine parts behind look 1 |
+| `COPY-H\E\rehearsal` | 20.6 GiB | | the rehearsal's engine parts; its record is in the repository |
+
+F: free went from 363.9 to 999.3 GiB.
+
+**Kept:**
+- **Until the owner rules that no more Hyperliquid work follows:**
+  - the raw archive, `WAVE-H\store` (210.2 GiB) and `FRESH\store` (151.2);
+  - E's verified store, `COPY-H\look1\store` (114.6);
+  - the polishing's stores, `ANALYZER` (60.1).
+- **Always:**
+  - look 1's files;
+  - the live collector, paper and MARKET-1 folders;
+  - the small research folders;
+  - the fault evidence (`COPY-H-aside-20261127\E-twin\6893.part` and its
+    manifest; `COPY-H-torn-20261126`).
+
+**The owner restarted the PC after MARKET-1's 10:30Z run** (booted
+10:50Z). The supervisor's checks after:
+- the commit is 12.9 of 34.3 GB;
+- MongoDB and the poller task are running, with its check at 0;
+- the recordings were written at 11:00Z;
+- MARKET-1's and the paper's runs of the day ended 0.
+
 2026-12-02 (the owner's ruling — COPY-H CLOSED: NO): **"ok, skip it and
 close COPY-H as NO." THE ROUNDS, STEP 2 AND FRESH-2 ARE NOT RUN. COPY-H's
 ANSWER IS LOOK 1's DROP: COPYING MAIN's WAY IS CLOSED ON BOTH VENUES.**
