@@ -1,5 +1,69 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-02 (the owner's ruling — THE COUNTING STEP FOR TWO IDEAS, ITS
+DEFINITIONS FIXED BEFORE ANY DATA IS READ): **"yeah, let's go then as you
+suggested with the counting step for both ideas, then we will see chances
+and is make sense to work further or not."**
+
+**What the owner allowed:**
+- One counting step, for **new coins** (the plan page's backlog, idea 1)
+  and **"get paid to wait"**: funding carry, the hedged form of idea 5. The
+  supervisor's framing of 2026-12-02 for the carry is: when funding is
+  extreme, a hand-opened position, long the coin and short its perpetual,
+  collects the hourly funding while price moves cancel.
+- The stop rule otherwise stands. Counting builds no test and reads no
+  outcome on a confirmation sample. Whether to plan a test is the owner's
+  call after the counts.
+
+**The samples:**
+- the explore set: E, 2025-06-30 → 2026-05-29;
+- the confirmation samples, both unopened by any outcome: S, 2026-05-29 →
+  2026-11-16, and the archive's early months, 2023-05-20 → 2025-05-24.
+
+**Fixed now, before anything is read:**
+1. **A listing** is a main-dex coin's first row in the archive's
+   `asset_ctxs` (2023–25) or its first kept trade (E, S). Coins present on
+   a sample's first day are not listings of that sample.
+2. **A delisting** is a coin's Settlement record (E, S), or for 2023–25 its
+   last `asset_ctxs` row before the archive's end.
+3. HIP-3's builder-dex coins (`dex:COIN`) are counted apart, in E and S.
+4. **Funding:** the hourly rate r, annualized as A = r × 24 × 365. The
+   sources are COPY-H's settled funding store for E and S, and
+   `asset_ctxs`'s funding at each hour for 2023–25; the two sources are
+   said apart. An extreme is the 8-hour mean of A at |A| ≥ 50% and
+   at |A| ≥ 100%.
+   - **An episode** starts at the first hour that mean crosses the
+     threshold.
+   - It ends when the mean falls below half the threshold.
+   - A coin's next episode of the same sign counts only after 72 hours
+     below.
+   - Positive episodes (longs pay) and negative ones (shorts pay) are
+     counted apart.
+5. **What the counts report on the confirmation samples:**
+   - the number of listings, delistings and episodes, the distinct coins,
+     and the data's coverage (per day: rows and coins);
+   - for each listing in 2023–25, whether its first 7 days are complete.
+
+   **Never** a price after a listing, a funding rate after an episode's
+   start, or an episode's length.
+6. **The explore set E** may be read in full, as exploration: the spread
+   of a listing's 1-day and 7-day returns against the market, and the
+   spread of a hedged carry episode's result. That gives the plan gate the
+   errors it needs. E's means are printed as exploration, deciding
+   nothing.
+7. **The output** is the plan gate (WORKFLOW) for each idea: the most
+   likely result, and the chance of a clear yes and of a clear no, from
+   the counts and E's spreads, on each confirmation sample.
+
+**Data:** the early months' `asset_ctxs` (2023-05-20 → 2025-05-24, part of
+1,272 files of about 10.3 GB in all) need a download. It uses the
+project's own tool and its guards, from the archive's public bucket,
+keyless (the owner's yes in principle, decisions 2026-12-01). Nothing else
+is downloaded.
+
+**Who:** NEXT-COUNT, a worker. Its plan comes first, for the supervisor's
+yes.
+
 2026-12-02 (the supervisor — F: CLEARED OF WHAT COPY-H NO LONGER NEEDS; THE
 OWNER'S RESTART): **635 GiB DELETED ON THE OWNER'S YES TO AN EXACT LIST;
 F: HAS 999 GiB FREE. THE RAW DATA AND E's VERIFIED STORE ARE KEPT.**
