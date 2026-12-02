@@ -740,3 +740,21 @@ DOWNLOAD GOES AHEAD"). Static files, keyless, read only; plain `curl`.
   - **30 gaps over 5 min: the same 15 maintenance windows in both
     symbols**, from 61 to 355 min. The longest begins 2020-02-19 11:35Z.
     The last is 2023-03-24 12:39Z (81 min).
+- **2017-08 → 2019-12, fetched 2026-12-02 19:21–19:24Z** (decisions
+  2026-12-02, "COMP-H's PLAN APPROVED, WITH BINANCE FROM 2017-08"). 58 more
+  zips; every SHA-256 equal; 140 zips in all, 276 MB. The manifest was
+  rewritten over all 140: sha256 `94e0934f…311c`, 141 lines. Integrity
+  (`check-all.out`):
+  - **Start:** BTCUSDT and ETHUSDT begin 2017-08-17 (21,360 rows that
+    month).
+  - **Off-minute open times, in both symbols:** the rows are real trading,
+    with only their stamps offset.
+    - 2017-12-04 06:00:20.799 → 2017-12-18 10:00:20.799Z: +20,799 ms,
+      20,401 rows;
+    - 2018-02-09 09:59:14.789 → 2018-02-10 05:59:14.789Z: +14,789 ms,
+      1,201 rows.
+    - Floored to the minute, they collide once: 2017-12-04 06:00, an
+      on-minute row with 4 trades against a 0-volume row at +20.8 s.
+  - **Gaps:** 63,683 minutes are missing in 2017-08 → 2023-05, against
+    4,651 in 2020–23. The longest is 2018-02-08 00:28Z + 2,011 min (the
+    exchange's outage); 601 min on 2018-06-26 and on 2019-05-15.
