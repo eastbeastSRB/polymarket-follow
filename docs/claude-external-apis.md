@@ -758,3 +758,23 @@ DOWNLOAD GOES AHEAD"). Static files, keyless, read only; plain `curl`.
   - **Gaps:** 63,683 minutes are missing in 2017-08 → 2023-05, against
     4,651 in 2020–23. The longest is 2018-02-08 00:28Z + 2,011 min (the
     exchange's outage); 601 min on 2018-06-26 and on 2019-05-15.
+- **Hourly klines for SCREEN-3's 17 USDT pairs, fetched 2026-12-02
+  21:27–22:44Z** (decisions 2026-12-02, "TREND-D ... BINANCE'S HOURLY KLINES
+  APPROVED"):
+  - **The files:** path `/data/spot/monthly/klines/<SYMBOL>/1h/<SYMBOL>-1h-<YYYY>-<MM>.zip`,
+    about 40 KB a month. 1,623 zips (61 MB), every SHA-256 equal, held
+    read-only in `F:\polymarket-follow-research\BINANCE\h1\`;
+    `manifest-h1.tsv` (1,624 lines) has sha256 `aa45c3b9…4704`.
+  - **First months:** BTC and ETH 2017-08, BNB 2017-11, LTC 2017-12, XRP
+    2018-05, TRX, ETC and ONT 2018-06, LINK 2019-01, XMR, ZEC, DASH, BAT
+    and IOST 2019-03, ALGO 2019-06, CHZ 2019-09, BCH 2019-11.
+  - **Ends:** XMR in 2024-02 (Binance delisted it; 404 from 2024-03). 2026-11
+    was not yet published on 2026-12-02; monthly files appear some days
+    after the month ends.
+  - **Open times from 2025-01 are in microseconds** (16 digits), not ms:
+    256,896 rows (`check-h1.cjs` scales them).
+  - **Integrity (`verify\BINANCE\check-h1.out`):** 0 bad OHLC rows,
+    duplicates or out-of-order rows. Missing hours per pair 31–127 (XMR 290
+    to its end). 2018-02 in BTC, ETH, BNB and LTC holds 32 missing hours
+    (the outage) and 43 off-hour stamps, the same stretch as in the
+    one-minute files.
