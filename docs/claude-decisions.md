@@ -1,5 +1,67 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-02 (the supervisor — COMP-H's PLAN FILED; FINOTIVE'S RULES
+CORRECTED FROM THEIR SOURCE): **D's frozen test is planned: about 1,015
+unopened trades, a clear answer 46% likely if E is right (67% with
+Binance's 2017–19 files), and a build of about 6½ hours. Nothing is built
+before the owner's answers.**
+
+COMP-H-PLAN (Opus 5.5, max, 18:36–19:12Z;
+`docs/reviews/comp-h-plan-2026-12-02.md`, commit `8d7e65b`).
+- **The decide sample:**
+  - Binance 2020-04 → 2023-05-19 (636 signals);
+  - Hyperliquid's EARLY mids to 2025-05-24 (324);
+  - S to 2026-09-12 (55).
+
+  The signals were counted with D's own code and no outcome read. E is
+  out of the sample; it is the reproduction check only.
+- **Binance's bars:** one price a minute, the kline's close, placed at its
+  minute's end (T + 1 min). The May 2023 overlap confirms it: minute moves
+  correlate 0.96–0.97 at lag 0 and about 0 at ±1. The sources differ by a
+  steady ~4 bps, and the box widths agree within 1%.
+- **The gate as decided** (z 2.58, B +0.15). The SE is clustered by entry
+  day joined with overlapping trades (0.1166 on E against 0.1145).
+
+| If the truth is… | KEEP | DROP |
+|---|---|---|
+| E's +0.12 | 46% (67% with 2017–19) | 2% |
+| +0.06 | 9% | 23% |
+| zero | 0.5% | 69% (88% with 2017–19) |
+
+- **The checks:**
+  - the counts, outcome-free;
+  - D reproducing E's 178 trades row by row;
+  - an independent checker from `rules.md` alone;
+  - a random-walk placebo.
+
+  The code lives in `apps/poller/comph/`, tagged `comph-freeze-1`.
+
+**Finotive, read from its rules page** (finotivefunding.com, 2026-12-02
+18:42–18:45Z, by COMP-H-PLAN). This replaces the earlier summaries in this
+log.
+- **21:00–22:59 UTC:** less than 20% of the profit may come from trades
+  opened **and** closed in that window. Holding across it is allowed; D did
+  it 0 times of 178 on E.
+- **Short trades:** less than 20% of the profit may come from trades held
+  under 2 minutes.
+- **Floating loss** a symbol: −2% of the initial balance (Challenge), −1.5%
+  (Instant). **Daily drawdown** 4.5%, **maximum** 9%.
+- **News:** the page shows no news rule.
+- **Costs:** crypto commission 0.06% (0.045% Pro). The spread snapshot was
+  4.9 bps on BTCUSD and 6.4 bps on ETHUSD. A round trip is about 11–18
+  bps, so 20 bps holds.
+- **Swap:** no published figure; it is shown in MT5's symbol
+  specification. Each trade holds through about 1.2 rollovers, so a swap
+  of 20% a year costs about 0.035 R a trade. It is printed beside the
+  verdict.
+
+**The owner's questions:**
+1. Binance's files back to 2017-08 (about 58 zips)?
+2. S in the sample?
+3. Keep z 2.58 and B +0.15?
+4. The MT5 swap fields for BTCUSD and ETHUSD?
+5. Which account: Challenge, Instant or Pro?
+
 2026-12-02 (the owner's rulings — THE BINANCE DOWNLOAD GOES AHEAD; THE
 FROZEN TEST'S TWO BESIDE LINES): **"yeah, let's download it, i agree with
 both your recommendation, so let's proceed like that and see what we will
