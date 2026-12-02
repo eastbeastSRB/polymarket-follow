@@ -381,6 +381,15 @@ review, the supervisor re-computing on its own path what decides.
   a copying rule, is closed with it. S's months stay unopened, so they
   join the unseen samples. Trigger: the stop rule binds; the owner rules
   on it and on these ideas after the looks of 2026-12-19.
+
+  **The counting step** (the owner's yes, 2026-12-02; NEXT-COUNT;
+  `docs/reviews/next-count-2026-12-02.md`; decisions 2026-12-02):
+  - **new coins are closed:** a frozen test would answer about 2% of the
+    time, since listings swing about 3,700 bps a day;
+  - **"get paid to wait", the hedged funding carry** (idea 5 turned
+    around), **can be tested:** 2,789 episodes on 2023–25 give a clear
+    answer 88–99% of the time;
+  - planning it is the owner's call (the stop rule).
   1. **New coins:** a pattern in a newly listed coin's first days or
      weeks (a pump then a dump, a drift) that a follower could catch after
      a delay and costs.

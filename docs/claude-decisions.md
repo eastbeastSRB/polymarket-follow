@@ -1,5 +1,78 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-02 (the supervisor — THE COUNTING STEP'S RESULT): **NEW COINS: A
+FROZEN TEST CANNOT ANSWER, SO IT IS CLOSED. THE HEDGED FUNDING CARRY ("GET
+PAID TO WAIT"): A FROZEN TEST ON 2023–25 ANSWERS CLEARLY 88–99% OF THE
+TIME, SO IT CAN BE PLANNED ON THE OWNER'S YES.**
+
+**NEXT-COUNT** (Opus 5.5, xhigh, 12:42–14:35Z; its report verbatim
+`docs/reviews/next-count-2026-12-02.md`; definitions as fixed, with the
+Q5 amendment). On S and 2023–25 only counts were read.
+
+What it did:
+- the EARLY range in the download tool (`4b12a12`), and the download (736
+  files, 4.83 GB);
+- the fill scans of E (8,845 files) and S (4,102), with 0 failed records,
+  equal to COPY-H's E counts but for their missing Settlement records;
+- the funding episodes;
+- E's exploration.
+
+**New coins:**
+- Listings: E 30, S 5, 2023–25 176 (153 with complete first 7 days).
+- E's 30 listings move against BTC with an sd of about 3,700 bps over a day
+  and 5,600 over seven. NEXT-IDEAS had assumed 1,000.
+- On 2023–25 the SE is about 300 bps a listing, so a clear answer comes
+  about 2% of the time. **Closed: a frozen test cannot answer.**
+
+**The hedged carry.** Episodes (the 8-hour mean of annualized funding at
+50% / 100%, both sides):
+
+| | 50% | 100% |
+|---|---|---|
+| E | 1,983 | 1,153 |
+| S | 890 | 395 |
+| 2023–25 | 2,789 | 1,798 |
+
+At 50%, about 1,500 of 2023–25's episodes are on the longs-pay side, which
+a follower hedges simply: short the perp, buy the coin.
+- **E's exploration, deciding nothing** (hedged result per episode, net of
+  29 bps, two perp and two spot takers):
+
+  | Threshold | Both sides: mean (median) | Longs pay: mean |
+  |---|---|---|
+  | 50% | +55 (≈ 0) | +34 |
+  | 100% | +128 (+21) | +83 |
+
+  - sd about 280 bps at 50%.
+  - Heavy tails: the median is near 0, and a few episodes carry the mean.
+  - About half of the result is the perp's premium over its oracle closing.
+- **The gate** (NEXT-IDEAS' method, z = 2.58, B = +30, SE from E's sd and
+  day-clustering):
+  - on 2023–25 at 50%, a clear answer 88–99% of the time, at 18 or 29 bps
+    and under both prior sets;
+  - at 100% both sides, 71–91%; at 100% longs pay only, 29–48%;
+  - S is a weaker second check: 36–67% at 50%.
+  - Under the cautious priors the most likely single answer is a clear no.
+    The firm finding is that a test can decide.
+- The supervisor checked the gate's arithmetic (SE 7.53 at 50% both sides
+  on 2023–25) and the counts in the worker's outputs. An independent
+  recount belongs to a plan's review.
+
+**What a plan must fix first:**
+- a robust statistic or a cap, for the heavy tails;
+- the bar B, and the side: longs pay alone (simple hedge) or both (the
+  shorts-pay side needs a spot short and its borrow);
+- the follower's delay at entry;
+- whether a spot leg tracks the oracle for each coin (hyperps have no
+  spot);
+- the episodes at a coin's first defined mean.
+
+**Recorded beside:** the 2023–25 archive facts in external-apis; the
+code-rules note that COPY-H's E counts kept no Settlement records.
+
+**Next:** the owner decides whether to plan a frozen carry test. The stop
+rule binds; planning would be the owner's ruling to lift it for this test.
+
 2026-12-02 (the supervisor — THE COUNTING STEP: ONE DEFINITION AMENDED
 BEFORE 2023–25 IS COUNTED): **A 2023–25 DELISTING IS AN OPEN-INTEREST
 TAIL OF ZEROS, NOT A LAST ROW.**

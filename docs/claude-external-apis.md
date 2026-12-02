@@ -463,6 +463,30 @@ read from a venue's page is as that page read on the day.
     multipart. Most `asset_ctxs` files from 2026-09-22 on are 1.1–5.5 MB,
     against 10.0–12.0 MB on most earlier days (sizes only; the files are
     sealed and were not opened).
+- **`asset_ctxs`, the early months and what a row does after a delisting**
+  (NEXT-COUNT, 2026-12-02; `docs/reviews/next-count-2026-12-02.md`):
+  - **2023-05-20 → 2025-05-24:** 736 day files, 4,831,924,142 B, none
+    missing, none multipart; the same 12-column header as later.
+    - Coverage: 545 full days; 105 days missing 1–60 minutes; 86 days
+      missing more.
+    - 197 coins in all, 21 present on the first day; 133 coins a day at
+      the median.
+    - Downloaded by `tools/waveh-fetch.cjs --early` into
+      `F:\polymarket-follow-research\EARLY\store` (manifest `e2b1f213…02d4`).
+  - **A delisted coin keeps one row a minute to the archive's end, frozen:**
+    open interest 0, mid and impact prices 0, premium 0, mark and oracle
+    unchanged. Funding holds its last value to the hour, then 0.
+    - Seen on E's 23 Settlements and on 28 coins delisted before E.
+    - So a delisting is the start of a tail of zero open interest, not a
+      last row (found within −4 to +1 minute of each Settlement on E).
+  - **The hourly funding rate:** the funding cell of the hour's last minute
+    (`:59`) equals the settled rate in 64.2% of 1,684,238 coin-hours on E;
+    the `:00` cell in 56.3%. Where they differ the gap is small. Episodes
+    found from `:59` match the settled store's within 8 hours (559/560,
+    1,413/1,422, 233/233, 917/920).
+  - A listing's first row is 0 to 2 minutes before its first kept trade
+    (all 30 of E's).
+  - WAVE-H's store also holds the 2026-05-29 file, which runs past E's end.
 - **Fill file line (`node_fills_by_block`, read 2025-07-28 12h):**
   `{local_time, block_time, block_number, events: [[user, fill], …]}`; fill
   `{coin, px, sz, side "A"|"B", time (ms), startPosition, dir, closedPnl,

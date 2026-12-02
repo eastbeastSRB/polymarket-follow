@@ -335,6 +335,14 @@ The supervisor owns this file (CLAUDE.md, WHO EDITS WHICH DOC).
   (COPYH-BREAKS' P13, COPYH-GUARDS, 2026-11-26).
 - **A COPY-H part's `dir` column holds at most 256 names** (COPYH-GUARDS,
   2026-11-26).
+- **COPY-H's E counts (`COPY-H\E\counts.json`) ran with the burn-in's dir
+  list:** they kept no Settlement, ADL or some Liquidated records, so they
+  give no first Settlement. Use the fills or the store for those
+  (NEXT-COUNT, 2026-12-02).
+- **An episode rule with a cool-down restarts the cool-down only below the
+  re-arm level:** a draft that restarted it on the way back up could never
+  start a second episode. Made-up cases caught it before any run
+  (NEXT-COUNT, 2026-12-02).
 - **A hash-checked part can still hold a wrong number:** a silent memory
   fault changed two header numbers of one part of E's twin after they were
   computed (decisions 2026-11-28). Every store build keeps its twin, and a

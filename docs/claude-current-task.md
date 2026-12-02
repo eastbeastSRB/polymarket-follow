@@ -84,22 +84,26 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
    looks of 2026-12-19 the owner rules on it, on the next ideas, and on the
    project. The ideas are in the plan page's backlog, "After COPY-H: the
    next ideas"; their ranking is `docs/reviews/next-ideas-2026-12-01.md`.
-3. **Clearing F:** what COPY-H no longer needs goes now, from an exact
+3. **The hedged funding carry ("get paid to wait")** (decisions
+   2026-12-02, the counting step's result): a frozen test on 2023–25 would
+   answer clearly 88–99% of the time. New coins are closed. Planning the
+   carry test is the owner's call, since the stop rule binds.
+4. **Clearing F:** what COPY-H no longer needs goes now, from an exact
    list on the owner's yes. The rest goes when the owner rules that no
    more Hyperliquid work follows (the owner, 2026-12-02).
-4. **The paper experiment's refused market-days** (FABLE-REVIEW H1):
+5. **The paper experiment's refused market-days** (FABLE-REVIEW H1):
    count the copies the two stock-split days touch, and prepare a fix by
    R0's route. Applied only on the owner's yes, before the look of
    2026-12-19.
-5. **The daily runs:** the supervisor checks each program's log, budget and
+6. **The daily runs:** the supervisor checks each program's log, budget and
    page; no running number is read as evidence before a look. No paper
    command by hand while a MARKET-1 run is live (rules.md M2).
-6. **D1** (the classifier v2's blind test) and **D2** (R8's B2
+7. **D1** (the classifier v2's blind test) and **D2** (R8's B2
    confirmation), each with its own share of the remaining 80 a minute.
-7. **Small collector follow-ups, when convenient:** drop the boards'
+8. **Small collector follow-ups, when convenient:** drop the boards'
    `consistent` flag; a coverage mark for books that arrive late; the
    backup task's trigger from UTC; the page's fee-category alarm.
-8. **The v1 plan** (the plan page), when a test finds something a follower
+9. **The v1 plan** (the plan page), when a test finds something a follower
    can use.
 
 ## Last session (2026-11-25 → 11-30, the supervisor)
