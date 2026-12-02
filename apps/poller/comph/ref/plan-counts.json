@@ -1,0 +1,118 @@
+{
+ "what": "COMP-H's check 1: D's signals on A and S, counted outcome-free (the plan's addendum, section 14.4, commit 26ad227)",
+ "pooled": {
+  "signals": 1469,
+  "BTC": 749,
+  "ETH": 720,
+  "long": 767,
+  "short": 702,
+  "awake": 968,
+  "V1": 397,
+  "V2": 535,
+  "gap5": 72,
+  "gap60": 44
+ },
+ "y2017_19": {
+  "signals": 429,
+  "binance": 429,
+  "hyperliquid": 0,
+  "BTC": 230,
+  "ETH": 199,
+  "long": 210,
+  "short": 219,
+  "awake": 279,
+  "V1": 119,
+  "V2": 209,
+  "gap5": 14,
+  "gap60": 14
+ },
+ "from2020A": {
+  "signals": 985,
+  "binance": 661,
+  "hyperliquid": 324,
+  "BTC": 488,
+  "ETH": 497,
+  "long": 525,
+  "short": 460,
+  "awake": 649,
+  "V1": 266,
+  "V1binance": 176,
+  "V1hyperliquid": 90,
+  "V2": 326,
+  "gap5": 55,
+  "gap60": 27
+ },
+ "A": {
+  "signals": 1414,
+  "binance": 1090,
+  "hyperliquid": 324,
+  "BTC": 718,
+  "ETH": 696,
+  "long": 735,
+  "short": 679,
+  "awake": 928,
+  "V1": 385,
+  "V2": 535,
+  "gap5": 69,
+  "gap60": 41
+ },
+ "S": {
+  "signals": 55,
+  "BTC": 31,
+  "ETH": 24,
+  "long": 32,
+  "short": 23,
+  "awake": 40,
+  "V1": 12,
+  "gap5": 3,
+  "gap60": 3
+ },
+ "byYear": {
+  "binance": {
+   "2017": 10,
+   "2018": 214,
+   "2019": 205,
+   "2020": 162,
+   "2021": 224,
+   "2022": 225,
+   "2023": 50
+  },
+  "hyperliquid": {
+   "2023": 109,
+   "2024": 143,
+   "2025": 72,
+   "2026": 55
+  }
+ },
+ "skippedA": {
+  "beforeDecide": 41,
+  "pastEnd": 1,
+  "acrossJoin": 1
+ },
+ "firstEntryA": "2017-11-18T17:05Z",
+ "fromApril2020A": {
+  "signals": 960,
+  "binance": 636,
+  "hyperliquid": 324
+ },
+ "explained": {
+  "why": "The plan counted a window gap over the slots the walk may read, entry + 1 ... entry + 2,885; rules.md R11 counts entry + 1 ... entry + 2,880. One trade differs: BTC, entry 2023-06-11T21:05Z (A2), whose 7-minute run without rows crosses that edge with 5 of its minutes inside R11's window (row presence only; COMPH-BUILD, 2026-12-02). R11 stays as committed (the supervisor, 2026-12-02).",
+  "fields": [
+   {
+    "field": "pooled.gap5",
+    "plan": 72,
+    "rulesR11": 71
+   },
+   {
+    "field": "A.gap5",
+    "plan": 69,
+    "rulesR11": 68
+   },
+   {
+    "field": "from2020A.gap5",
+    "plan": 55,
+    "rulesR11": 54
+   }
+  ]
+ }
+}
