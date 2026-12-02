@@ -1,5 +1,31 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-02 (the owner's rulings — THE BINANCE DOWNLOAD GOES AHEAD; THE
+FROZEN TEST'S TWO BESIDE LINES): **"yeah, let's download it, i agree with
+both your recommendation, so let's proceed like that and see what we will
+found."**
+
+**The download.** The files approved in decisions 2026-12-02 ("COMPRESSION
+THE OWNER'S WAY"):
+- 82 monthly zip files from data.binance.vision, BTCUSDT and ETHUSDT spot
+  one-minute klines, 2020-01 → 2023-05, about 200 MB;
+- each file checked against its published SHA-256 `.CHECKSUM`;
+- stored read-only under `F:\polymarket-follow-research\BINANCE\`, with a
+  manifest of every file's bytes and SHA-256.
+
+The supervisor downloads them; nothing in them is analysed before the
+frozen test runs.
+
+**The frozen test of D gets two lines beside its deciding line.** They
+decide nothing, and are fixed now, before any look at the decide sample:
+- **V1 TREND and V2 CANDLE,** exactly as SCREEN-2 ran them.
+- **EXIT-BACK-IN:** D's trade, also closed when a 15-min bar (UTC-aligned,
+  wholly after entry) closes back inside the box. For a long that means
+  close ≤ the box's high; a short is mirrored.
+  - The exit is at that bar's close + 5 min, at the mid.
+  - Otherwise the trade ends at D's stop, target or 48 h.
+  - The idea came from SCREEN-2's counts and was never measured on E.
+
 2026-12-02 (the supervisor — SCREEN-2's RESULT): **NONE OF THE GUIDES'
 RULES MAKES COMPRESSION MEASURABLY BETTER ON E, AND THE WHOLE CHECKLISTS
 ALMOST NEVER FIRE. D, THE PLAIN 24-HOUR BOX, GOES TO THE FROZEN TEST.**
