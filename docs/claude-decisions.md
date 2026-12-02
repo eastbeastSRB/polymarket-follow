@@ -1,5 +1,27 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-02 (the owner's rulings — TREND-H's PLAN APPROVED): **"yeah, i
+agree, let's proceed as you suggested."** All three recommendations:
+1. **What decides:** D's mean R net of 20 bps against zero, at z 3.0, with
+   the SE clustered by calendar month of entry. The hindsight-free null is
+   printed beside and read in words on page 1, deciding nothing.
+2. **B is +0.30:** a DROP rules out the screen's edge.
+3. **Two looks.**
+   - Look 1 opens 2020-01 → 2022-12; it can stop for DROP only.
+   - On CONTINUE, look 2 opens the rest, and the verdict is decided on all
+     of 2020-01 → 2026-10.
+
+The plan stands as written (`docs/reviews/trend-h-plan-2026-12-02.md`,
+`62639cd`), with the supervisor's technical rulings (the entry below).
+
+**Next** (the plan, section 8):
+1. TRENDH-BUILD writes `rules.md`; the supervisor reads and commits it.
+2. TRENDH-CHECK builds the independent checker from `rules.md` alone,
+   alongside the build.
+3. The supervisor freezes the code and tags it `trendh-freeze-1`.
+4. Look 1, then look 2, are run outside 02:30–06:00Z and 10:25–11:15Z.
+5. TRENDH-FINAL reviews the run before the owner reads the verdict.
+
 2026-12-02 (the supervisor — TREND-H's PLAN FILED): **TREND-D's frozen
 test is planned on about 1,830 unopened trades (2020-01 → 2026-10). The
 chance of a clear answer is 84% if the screen's edge is true and 88% if
