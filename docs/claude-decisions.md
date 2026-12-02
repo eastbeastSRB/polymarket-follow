@@ -1,5 +1,67 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-02 (the supervisor — SCREEN-2's RESULT): **NONE OF THE GUIDES'
+RULES MAKES COMPRESSION MEASURABLY BETTER ON E, AND THE WHOLE CHECKLISTS
+ALMOST NEVER FIRE. D, THE PLAIN 24-HOUR BOX, GOES TO THE FROZEN TEST.**
+
+SCREEN-2 (Opus 5.5, xhigh, 18:02–18:22Z; `docs/reviews/screen-2-2026-12-02.md`).
+- **Rules:** as fixed (decisions 2026-12-02, "COMPRESSION THE OWNER'S WAY").
+- **D re-run:** reproduces SCREEN-1 row by row (178 trades, +0.121).
+
+| Line | n | Mean R net 20 bps ± SE | Verdict |
+|---|---|---|---|
+| D, the 24-hour box | 178 | +0.12 ± 0.11 | PASS |
+| V1 TREND | 40 | +0.16 ± 0.24 | PASS, at the 40-trade edge |
+| V2 CANDLE | 94 | +0.10 ± 0.15 | PASS, by a hair |
+| V3 RETEST-15 | 25 | +0.02 ± 0.25 | too few to judge |
+| V4 ZONE-6 | 298 | −0.32 ± 0.08 | FAIL |
+| V5 CHECKLIST 1H/15 | 1 | −1.40 | too few to judge |
+| V6 CHECKLIST 4H/1H | 0 | | too few to judge |
+
+**What it means:**
+- **The trend stack and the breakout candle do not separate.** The trades
+  each rule removed from D earned the same or more: V1's 138 removed +0.11,
+  V2's 84 removed +0.14.
+- **The retest is rare after a 1H breakout.** Within 4 hours:
+  - 48% close back inside the box first;
+  - 38% never return to the edge;
+  - 14% give the retest.
+
+  D's own entry on V3's 25 zones made +0.04.
+- **The short 6-bar box fails,** even gross (−0.08). Its tight stops (a
+  median of 0.97% of price) make costs 0.24 R a trade.
+- **The whole checklists:** 516 1H breakouts gave 1 trade, and 137 4H
+  breakouts gave none. The biggest cuts are "the box wholly beyond the
+  EMA21" and the clean retest.
+- **The guides' statistics on E:** retest entries won 28%, the same as
+  breakout entries (both with a 2R target). D's trades: 41% stopped, 28% at
+  2R, 31% timed out.
+- **Beside, on D:**
+  - 1:3 gives +0.17;
+  - the scaled exit +0.05;
+  - entries at 13–17 UTC +0.07;
+  - the aggressive stop −0.47.
+
+**Checks:**
+- The worker's independent recheck, in separate code, rebuilt all 636
+  trades: 0 differ.
+- The supervisor recomputed each line's n, mean, SE and outcomes from the
+  trade list, D against SCREEN-1's dump (equal), and the removed trades
+  (`verify\SCREEN-2\check.out`): equal.
+
+**Settled by the fixed rules:**
+- **The frozen test takes D.** No new line passed with 60 trades and a
+  higher mean.
+- **V5 and V6 are closed as written:** at this strictness, on two coins,
+  their screen cannot pass.
+- **D needs no volume,** so 2023–25 stays on our `asset_ctxs`.
+
+**Proposed, for the owner with the frozen test's plan** (each fixed before
+any look at the decide sample, each deciding nothing):
+- V1 and V2 printed beside D;
+- an exit when a 15-min bar closes back inside the box. This idea came
+  from V3's counts and was not measured on E.
+
 2026-12-02 (the owner's rulings — COMPRESSION THE OWNER'S WAY: A SECOND
 CHEAP SCREEN ON E, ITS RULES FIXED BEFORE ANY RUN; BINANCE'S ONE-MINUTE
 KLINES APPROVED): **"maybe we can try again to do once more to cover
