@@ -6,7 +6,7 @@ unopened trades, a clear answer 46% likely if E is right (67% with
 Binance's 2017–19 files), and a build of about 6½ hours. Nothing is built
 before the owner's answers.**
 
-COMP-H-PLAN (Opus 5.5, max, 18:36–19:12Z;
+COMP-H-PLAN (Opus 5.5, max; started 18:36Z, reported by 19:13Z;
 `docs/reviews/comp-h-plan-2026-12-02.md`, commit `8d7e65b`).
 - **The decide sample:**
   - Binance 2020-04 → 2023-05-19 (636 signals);
