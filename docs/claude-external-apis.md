@@ -714,3 +714,29 @@ read from a venue's page is as that page read on the day.
   the other account. The same account's earlier fills (21 s before) were
   method "market", `crossed` true, `dir` "Close Short", several fills at one
   `time` and `hash`.
+
+### Binance's public data files (`https://data.binance.vision`)
+
+Added 2026-12-02 by the supervisor (decisions 2026-12-02, "THE BINANCE
+DOWNLOAD GOES AHEAD"). Static files, keyless, read only; plain `curl`.
+- **Path (2026-12-02 18:29Z):**
+  `/data/spot/monthly/klines/<SYMBOL>/1m/<SYMBOL>-1m-<YYYY>-<MM>.zip`.
+  Beside each zip is `<file>.zip.CHECKSUM`, one line: `<sha256>  <file>`.
+  BTCUSDT-1m-2020-01.zip is 2,224,194 bytes, last modified 2021-06-22.
+- **Fetched 18:29–18:34Z:** BTCUSDT and ETHUSDT, 2020-01 → 2023-05, 82
+  zips (168 MB). Every zip equals its published SHA-256; none failed.
+  - They are held read-only in `F:\polymarket-follow-research\BINANCE\zips\`.
+  - `manifest.tsv` there lists each file's bytes and SHA-256.
+  - The supervisor's scripts: `verify\BINANCE\fetch.sh` and `check.cjs`.
+- **Format (2020–23 files):** one CSV per zip, no header, 12 columns:
+  - open time (ms, UTC; on the minute), open, high, low, close, volume;
+  - close time, quote volume, trade count, taker-buy base and quote
+    volume, an unused column.
+- **Integrity (`check.cjs`, 2026-12-02):**
+  - 3,586,709 rows against 3,591,360 calendar minutes: 4,651 missing
+    (0.13%);
+  - no duplicate, out-of-order or out-of-month minute; every row has
+    low ≤ open, close ≤ high, and volume ≥ 0;
+  - **30 gaps over 5 min: the same 15 maintenance windows in both
+    symbols**, from 61 to 355 min. The longest begins 2020-02-19 11:35Z.
+    The last is 2023-03-24 12:39Z (81 min).
