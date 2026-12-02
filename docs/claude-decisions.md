@@ -1,5 +1,83 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-02 (the owner's rulings — TREND-D: A CHEAP SCREEN ON 2017–19
+ACROSS 17 COINS, ITS RULES FIXED BEFORE ANY RUN; BINANCE'S HOURLY KLINES
+APPROVED): **"ok, i agree, let's proceed as you suggested, download what
+you need and let's see what will happen from this research"**, after "if
+trend-d new idea which come to your mind, yeah, you can continue with it".
+
+**The idea:** EDGE-RESEARCH §4, the daily trend breakout
+(`docs/reviews/edge-research-2026-12-02.md`).
+
+**The coins, fixed by a rule before any outcome.** A Finotive crypto
+symbol quoted in USD qualifies when:
+- its spread in the trading-symbols snapshot (read by COMP-H-PLAN,
+  2026-12-02 18:42–18:45Z) is at least 1 and at most 15 bps (0.0 means no
+  live quote);
+- and it has a Binance USDT spot pair with hourly klines by 2019-12.
+
+That gives **17 coins:** BTC, ETH, BNB, XRP, LTC, TRX, ETC, XMR, ZEC, DASH,
+LINK, BCH, IOST, ALGO, BAT, ONT, CHZ. ADA (61.7 bps) and SOL (on Binance
+from 2020) fall outside.
+
+**The data, approved** (Iron Rule 1):
+- **What:** Binance's public hourly spot klines for those 17 USDT pairs,
+  from each pair's first month (2017-08 at the earliest) to 2026-11.
+  About 70 MB.
+- **Where:** `F:\polymarket-follow-research\BINANCE\h1\`, each zip held to
+  its `.CHECKSUM`, with a manifest; read only, no account, no key.
+
+**SCREEN-3's rules, fixed now:**
+- **Bars:** daily bars from the hourly klines, each closing at 00:00 UTC
+  (the day's last hourly close).
+- **The signal at day d's close:**
+  - close(d) above the highest close of days d−20 … d−1: long;
+  - close(d) below their lowest close: short.
+- **One position per coin.** A signal on a coin with an open position is
+  ignored. After an exit, the next qualifying close enters.
+- **Entry:** the open of the 01:00 UTC hourly bar, an hour after the close
+  (a hand trader's delay).
+- **The trade:**
+  - stop = entry − side × 2 × ATR(20), the simple mean of the 20 prior
+    days' true ranges;
+  - target = entry + side × 3 × risk;
+  - a 30-day limit.
+- **Fills, walked hour by hour:**
+  - a stop fills at the stop, or at the hour's open when it gaps past;
+  - a target fills at the target;
+  - when one hour reaches both, it counts as a loss;
+  - the time exit is at the close of the hour that reaches 30 days.
+- **Costs:** 20 bps a round trip for every coin. The owner's real cost is
+  6 bps of commission plus a spread of at most 15 bps. 40 bps is printed
+  beside as a stress. No funding and no swap: Binance spot, and the
+  owner's paid nightly fee.
+- **Lines** (at most 6):
+  - **D**, as above;
+  - **V1**, the literature's exit: the same stop, no target, out at a
+    close beyond the 10-day opposite extreme;
+  - **V2**, long only;
+  - **V3**, 1:2;
+  - **V4**, BTC and ETH only.
+- **Beside:**
+  - entry at 00:00 (no delay), 06:00 and 12:00;
+  - halves, by year, by coin, long and short;
+  - 40 bps;
+  - the three nulls (1/(k+1), coin-flip direction, same side at random
+    days of the same month).
+- **Pass:** as SCREEN-1. The mean R net at 20 bps must be at least +0.10
+  and beat the same-side random-time null. A line under 40 trades is too
+  few to judge.
+- **The explore period:** entries 2017-09-01 → 2019-12-31. Each coin
+  starts once 21 days of bars exist.
+- **Nothing dated 2020-01-01 or later is read for outcomes.** Those years
+  (2020-01 → 2026-11) are kept for the frozen test if the screen passes.
+  - That test's bar follows EDGE-RESEARCH's error budget: the years are
+    reused after COMP-H, so z ≥ 3.0.
+  - The plan sets it.
+
+**Who:** SCREEN-3, a worker, in the supervisor's scratch. The repository
+is untouched.
+
 2026-12-02 (the supervisor — COMP-H's ONE RUN: DROP; THE FINAL REVIEW SAYS
 IT STANDS): **THE OWNER'S COMPRESSION BREAKOUT, LINE D, HAS NO EDGE ON BTC
 AND ETH OVER 1,469 UNOPENED TRADES (2017-11 → 2026-09).**
