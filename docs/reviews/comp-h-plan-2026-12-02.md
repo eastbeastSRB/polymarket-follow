@@ -751,3 +751,148 @@ The decide sample's longer path will move these numbers; the run prints them.
 
 The minute caches of the decide sample's prices were deleted after the counts, so nothing outside the
 frozen run can price a trade on it.
+
+---
+
+## 14. Addendum, 2026-12-02 19:26–19:32Z: the owner's answers, Binance from 2017-08, the recount
+
+Written after the owner's rulings (decisions 2026-12-02, "COMP-H's PLAN APPROVED", commit `58febd6`) and
+the supervisor's integrity check of the new files. It is outcome-free, as before. Where it differs from
+sections 1–13 it supersedes them; nothing above is edited.
+
+### 14.1 The manifest
+- `F:\polymarket-follow-research\BINANCE\manifest.tsv`: 141 lines, that is 140 zips, BTCUSDT and
+  ETHUSDT, 2017-08 → 2023-05.
+- SHA-256 `94e0934fe23e1f845d004f36bcb09d811fef04a91f24ee46ca3cb606db03311c`.
+- It replaces `e4ae9f89…b0db` in section 7. R1's count becomes 140 files, 70 a pair.
+- Every zip was held to it and to its CRC-32 again here (`series2.mjs`, 19:28–19:29Z).
+
+### 14.2 The reader rule for off-minute open times (R1, amended)
+
+**What the files hold**, counted in both pairs:
+- **Two stretches where every open time sits off the minute:**
+  - 2017-12-04 06:00:20 → 2017-12-18 10:00:20: BTC +20,799 ms, ETH +20,810 ms, 20,401 rows each;
+  - 2018-02-09 09:59:14 → 2018-02-10 05:59:14, right after the February 2018 outage: +14,789 and
+    +14,800 ms, 1,201 rows each.
+- **One minute with two klines once floored:** 2017-12-04 06:00, in each pair. It holds an on-minute row
+  and an off-minute row with 0 trades and 0 volume.
+- **Nothing else:** no out-of-month, duplicate, bad-OHLC or negative-volume row in the 140 files.
+- The first kline of both pairs opens 2017-08-17 04:00Z.
+
+**The rule:**
+- An open time off the minute is floored to its minute. The kline then gives its close to slot
+  floor + 1 min and its quote volume to slot floor, exactly as an on-minute kline does.
+- **Two klines in one minute:** the on-minute one is kept, and the dropped one is counted.
+- Two on-minute klines in one minute (a duplicate), or two off-minute ones, stop the run. None exist.
+
+**Why:**
+- Each off-minute row is one real minute of trading. Flooring keeps exactly one kline a minute and leaves
+  no hole.
+- Inside a stretch, every slot's price is 15–21 s later than its instant. That holds for the signal's
+  close and for the entry alike, so the entry still comes 5 minutes after the close it acts on. Nothing
+  looks ahead, and a 21-second shift is immaterial to 1-hour bars.
+- The one collision drops a row with no trade.
+
+**Considered and not recommended:** placing each close at the first slot at or after its own close time,
+H10's way. It avoids this collision, but it makes others at the stretches' ends and leaves a one-minute
+hole at a start.
+
+### 14.3 The gaps of 2017–19
+**Counted from the first kline (2017-08-17 04:00Z) to 2023-05-31,** each pair misses:
+
+| Year | 2017 | 2018 | 2019 | 2020–23 | In all (BTC / ETH) |
+|---|---|---|---|---|---|
+| Minutes missing | 497 | 3,976 | 1,764 | 2,325 / 2,326 | 8,562 / 8,563 |
+
+**Against the supervisor's 63,683:** that figure counts from 2017-08-01 in both pairs, so it includes the
+16 days before Binance's first kline.
+
+**The long gaps:** 27 over 60 minutes a pair, 12 of them in 2017–19. The longest is the 2,011-minute
+outage from 2018-02-08 00:28Z. D's gap rules handle them as in 2.2.
+
+### 14.4 The recount, outcome-free
+`signals2.mjs`, 19:29–19:30Z: the E check came out equal again, then D's signals on segment A were
+counted. The grid runs from 2017-08-17 00:00Z, and decide entries start at 2017-11-15 00:00Z, 90 days
+later (R3, amended). Otherwise R3–R5 are unchanged.
+
+**Consistency:** the entries from 2020-04-01 give 960 again (636 + 324), as in section 13.
+
+| | 2017–19 | 2020 onward, A | A total | S | **Pooled** |
+|---|---|---|---|---|---|
+| signals | 429 | 985 | 1,414 | 55 | **1,469** |
+| Binance / Hyperliquid | 429 / 0 | 661 / 324 | 1,090 / 324 | 0 / 55 | |
+| BTC / ETH | 230 / 199 | 488 / 497 | 718 / 696 | 31 / 24 | 749 / 720 |
+| long / short | 210 / 219 | 525 / 460 | 735 / 679 | 32 / 23 | 767 / 702 |
+| awake, 07–22 UTC entries | 279 | 649 | 928 | 40 | 968 |
+| V1 | 119 | 266 (176 + 90) | 385 | 12 | 397 |
+| V2 (Binance only) | 209 | 326 | 535 | — | 535 |
+| window gap > 5 / > 60 min | 14 / 14 | 55 / 27 | 69 / 41 | 3 / 3 | 72 / 44 |
+
+**By year:**
+
+| | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Binance | 10 (from 11-15) | 214 | 205 | 162 | 224 | 225 | 50 (to 05-19) | | | |
+| Hyperliquid | | | | | | | 109 | 143 | 72 | 55 (S) |
+
+**Skipped:** 41 before 2017-11-15, 1 past the end, 1 across the join.
+
+**The first signal** enters 2017-11-18 17:05Z. Late 2017 gave few signals: 10 in 47 days.
+
+**Check 1's counts** (`ref/plan-counts.json`) become this table.
+
+### 14.5 The gate at the new n
+SE = 1.555 / √n, as in section 4. The cells are KEEP / DROP / too few to tell, in %.
+
+| n | SE | KEEP above | DROP below | E's +0.121 true | half, +0.060 | zero | no edge (gross 0) |
+|---|---|---|---|---|---|---|---|
+| **1,469 (pooled)** | **0.0406** | **+0.105** | **+0.045** | **66 / 3 / 31** | **14 / 35 / 51** | **0.5 / 87 / 13** | **0 / 100 / 0** |
+| 1,469, sd × 1.15 (stress) | 0.0467 | +0.120 | +0.030 | 50 / 3 / 47 | 10 / 25 / 65 | 0.5 / 74 / 26 | 0 / 99.9 / 0.1 |
+| 1,469, day clusters only | 0.0399 | +0.103 | +0.047 | 68 / 3 / 29 | 14 / 37 / 49 | 0.5 / 88 / 11 | 0 / 100 / 0 |
+| 1,015 (the plan before Q1) | 0.0488 | +0.126 | +0.024 | 46 / 2 / 52 | 9 / 23 / 68 | 0.5 / 69 / 31 | 0 / 99.8 / 0.2 |
+
+**Reading:**
+- A clear answer is now likely if E is right: 69%.
+- It is likely too if there is no edge: 87%.
+- Under "half", a clear answer comes about half the time: 49%.
+- The estimate of about 1,495 was close.
+
+### 14.6 The owner's question: the 2020-onward and 2017–19 lines
+These are fixed by decisions `58febd6`. They are printed on page 1 beside the verdict, and they decide
+nothing.
+
+| Line | Trades | n | SE | Its own m − 2.58·SE > 0 needs m above | That chance if E's +0.12 is true |
+|---|---|---|---|---|---|
+| **2020 onward** | every decide trade entering from 2020-01-01 (A and S) | 1,040 | 0.048 | +0.124 | 47% |
+| **2017–19** | entries 2017-11-15 → 2019-12-31 | 429 | 0.075 | +0.194 | 17% |
+
+- Each line is printed with n, m, SE (R7's clusters) and its own year lines.
+- The 2020-onward line alone is as large as the plan's whole sample was before Q1.
+- **"2017–19 carries a KEEP"** (the owner's words), read now: the pooled verdict is KEEP but the
+  2020-onward line alone does not clear zero, that is its m − 2.58·SE ≤ 0. Then page 1 says, in words,
+  that the KEEP rests on 2017–19 and that from 2020 on alone the result is not clear. It still decides
+  nothing.
+
+### 14.7 The swap is zero for the owner
+- The owner pays a nightly fee and is not charged for positions held overnight; MT5's BTCUSD and ETHUSD
+  specification shows no swap rows (decisions `58febd6`).
+- So the deciding line, 20 bps plus the venue's funding and no swap, is the owner's own account's line.
+  At 0.03% a deal, in and out, plus the 4.9–6.4 bps spread, a round trip is about 11–13 bps. 20 bps is
+  conservative.
+- Section 3.3's lines at 10, 20 and 30% a year stay beside as reference, deciding nothing. Page 1 of the
+  run says that the owner's swap is zero.
+- Section 9's swap caveat (point 2) no longer applies to the owner's account.
+- **The owner's account:** a two-step Challenge. Section 9's limits are therefore −2% floating a symbol,
+  4.5% a day and 9% in all.
+
+### 14.8 What changes for the build
+- **R1:** 140 files, and the off-minute rule above.
+- **R3:** A's grid from 2017-08-17 00:00Z, decide entries from 2017-11-15 00:00Z. S is unchanged.
+- **Section 7:** the new manifest hash.
+- **Section 5's year lines:** 2017 … 2026.
+- **The beside lines:** the two lines of 14.6.
+- **Check 1:** the counts of 14.4.
+- **Evidence** (scratch `COMP-H-PLAN\`):
+  - scripts: `series2.mjs`, `signals2.mjs`;
+  - outputs: `out\series2.json`, `out\signals2.json`, `out\gate-1469.json`.
+- The rebuilt price caches were deleted after the counts.
