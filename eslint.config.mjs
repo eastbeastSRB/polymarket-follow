@@ -10,6 +10,7 @@ export default defineConfig(
       "**/*.config.*",
       // Vendored research files, frozen by hash (decisions 2026-11-12).
       "apps/poller/research/**",
+      "apps/poller/comph/**",
     ],
   },
   {

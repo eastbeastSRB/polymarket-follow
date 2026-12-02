@@ -22,3 +22,5 @@ apps/poller/polish
 apps/poller/crashside
 # COPY-H's frozen files (its rules, coin and dir lists, data and funding lists): hashed at its freeze.
 apps/poller/copyh
+# COMP-H's frozen files (its rules, programs, references and checker): hashed at its freeze.
+apps/poller/comph
