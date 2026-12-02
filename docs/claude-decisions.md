@@ -1,5 +1,121 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-02 (the owner's rulings — COMPRESSION THE OWNER'S WAY: A SECOND
+CHEAP SCREEN ON E, ITS RULES FIXED BEFORE ANY RUN; BINANCE'S ONE-MINUTE
+KLINES APPROVED): **"maybe we can try again to do once more to cover
+compress idea but with this improvement which i gave you through documents,
+maybe we will get even better numbers, or maybe worse.. then once we have
+that, we can continue with download"**, and "check for 1h/15min".
+
+**The owner's documents.** Three PDFs of December 2025, kept by the owner
+outside the repository, all AI-compiled guides:
+- a 4H/1H compression system;
+- a 1H/15-min guide;
+- a general framework.
+
+The supervisor read them 17:58–18:10Z.
+- **Already measured by SCREEN-1 on E:**
+  - a retest by a limit order (V4: +0.01 R);
+  - the breakout bar's volume (beside: no help);
+  - a 4H zone (V2: −0.06).
+- **New, and testable:**
+  - the EMA 21/50/200 trend stack on both timeframes;
+  - a breakout candle at least twice the zone's bars, with volume above
+    the 20-bar mean;
+  - a retest with a rejection candle on the finer timeframe;
+  - a zone of 5–8 candles that narrows;
+  - the whole checklists;
+  - the scaled exit;
+  - the 13–17 UTC window.
+- **Left out, as not mechanical:** "a significant level" (support or
+  resistance, round numbers), Volume Profile and VWAP.
+- **The documents' statistics** (a retest wins 58% against 36%; "80% of
+  breakouts fail") are quoted from secondary sources. The screen measures
+  them on BTC and ETH.
+
+**SCREEN-2's rules, fixed now.** They are SCREEN-1's unless said here:
+- E only, BTC and ETH, minute mids;
+- entry at the signal bar's close + 5 min;
+- 20 bps decides, 10 beside, funding included;
+- stop and 2R target from the actual entry; 48 h;
+- one trade a zone, re-armed after a non-compressed bar;
+- closed bars only.
+
+**Definitions:**
+- **Bars:** 15-min, 1H and 4H, built from minute mids and UTC-aligned.
+  Volume per bar is the traded notional from the analyzer's minute table.
+- **The EMA stack, long:** close > EMA21 > EMA50 > EMA200, each EMA above
+  its value a bar earlier. Short is mirrored. On 15-min the EMAs are
+  9/21/50.
+- **Narrowing:** the zone's last half spans less than its first half.
+- **The breakout candle:** it closes beyond the zone, its range is at least
+  2× the zone's mean bar range, and its volume is at least 1.5× the prior
+  20 bars' mean.
+- **The retest**, on the finer timeframe, within 16 bars of the breakout's
+  close:
+  - the trigger is the first bar that touches the broken edge (for a long,
+    low ≤ edge) and closes beyond it in the trade's direction (close > edge
+    and > open);
+  - there is no trade if a bar first closes back inside the zone;
+  - entry is at the trigger bar's close + 5 min.
+- **The stop:** the zone's far edge decides. The retest bar's extreme is
+  printed beside.
+
+**The lines:**
+- **D:** SCREEN-1's deciding line, re-run. It must reproduce 178 trades and
+  +0.121.
+- **V1 TREND:** D, plus the 1H and 4H stacks agree with the breakout.
+- **V2 CANDLE:** D, plus the breakout candle.
+- **V3 RETEST-15:** D's breakouts, entered by the 15-min retest.
+- **V4 ZONE-6:** a 6-bar 1H zone, in its 90-day lowest fifth and narrowing,
+  then D's entry and exits.
+- **V5 CHECKLIST 1H/15:**
+  - V4's zone, lying on the trade's side of the 1H EMA21;
+  - the 1H stack;
+  - the breakout candle, with volume at least 1.2×;
+  - the 15-min retest, with the 15-min stack, and the retest bar's volume
+    below a quarter of the breakout bar's.
+- **V6 CHECKLIST 4H/1H:**
+  - a 6-bar 4H zone, in its lowest fifth and narrowing, on the trade's side
+    of the 4H EMA21;
+  - the 4H and 1H stacks;
+  - the 4H breakout candle;
+  - the 1H retest, with the retest bar's volume below a quarter of the
+    breakout bar's;
+  - 5 days.
+
+**Printed beside each line:** SCREEN-1's lines (delays, halves, long and
+short, awake hours, coins, cost in R), plus:
+- entries at 13–17 UTC;
+- 1:3;
+- the aggressive stop;
+- **the scaled exit:** half at 1R, then the stop to entry; a quarter at 2R;
+  the last quarter trailed 1 ATR(14) behind the best price after 2R.
+
+**Pass:** as SCREEN-1. The deciding line's mean must be at least +0.10 R
+net at 20 bps and beat the same-side random-time null. **A line under 40
+trades is "too few to judge":** it is printed, and never passes.
+
+**Which line goes to the frozen test:** D, unless a new line passes with at
+least 60 trades and a higher mean than D. Then it is the highest such line.
+Choosing among seven lines on E flatters the winner; the frozen test on
+unopened years is the guard.
+
+**Binance, approved** (Iron Rule 1). The owner, ~17:30Z: "i agree with you,
+if it is about the day and make sense to be worked, then let's proceed in
+that direction".
+- **What:** Binance's public data files (data.binance.vision): BTCUSDT and
+  ETHUSDT spot, one-minute klines, 2020-01 → 2023-05.
+- **How:** each file is checked against its published checksum. Read only;
+  no account and no key.
+- **When:** after SCREEN-2 reports.
+- **If the chosen line needs volume:** our `asset_ctxs` hold none for
+  2023–25, so the supervisor will propose Binance's files for 2023–25 too.
+
+**Who:** SCREEN-2, a worker, on a copy of SCREEN-1's bench in the
+supervisor's scratch. The repository is untouched. Nothing of 2023–25, S or
+Binance is opened.
+
 2026-12-02 (the supervisor — THE THREE SCREENS' RESULT): **COMPRESSION, THE
 OWNER'S OWN METHOD, PASSES ITS SCREEN NARROWLY. SWEEP AND FLUSH FAIL AND ARE
 CLOSED AS WRITTEN.**
