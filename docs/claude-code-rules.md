@@ -271,6 +271,15 @@ The supervisor owns this file (CLAUDE.md, WHO EDITS WHICH DOC).
   fingerprint checked at every load; a frozen helper that hard-wires an
   instant (lib-exits' `planCopy` and the cut) is re-implemented with the
   run's own end, never called past it (PAPER-PLAN-REVIEW F9).
+- **A random-time null must not carry hindsight** (SCREEN-3, 2026-12-02).
+  When a signal looks back days and holds last days, draw the null only on
+  or after the entry. TREND-D's same-month null scored +1.06 R on the days
+  before the entry, against +0.12 from the entry day on.
+- **Fit the SE's clusters to the holding period** (TREND-H-PLAN,
+  2026-12-02). Clusters of entry day joined with overlapping trades
+  (COMP-H's R7) collapse into one cluster for weeks-long trades across
+  many coins (199 of 200 simulated runs). Clusters by calendar month of
+  entry fit them.
 
 ## This machine (Windows, Git Bash)
 

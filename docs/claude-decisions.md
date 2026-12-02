@@ -1,5 +1,60 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-02 (the supervisor — TREND-H's PLAN FILED): **TREND-D's frozen
+test is planned on about 1,830 unopened trades (2020-01 → 2026-10). The
+chance of a clear answer is 84% if the screen's edge is true and 88% if
+there is none. Nothing is built before the owner's answers.**
+
+TREND-H-PLAN (Opus 5.5, max, 22:58–23:40Z;
+`docs/reviews/trend-h-plan-2026-12-02.md`, commit `62639cd`).
+- **Outcome-free on 2020–26:** only rows, units, stamps, gaps and signals
+  were counted (8,692 signals). All 1,623 zips match the manifest.
+- **The recommended gate:**
+  - D's mean R net of 20 bps against zero;
+  - z 3.0, B +0.30;
+  - the SE clustered by calendar month of entry (about 81 months,
+    projected SE 0.072).
+- **KEEP 84% / DROP 0% at +0.29; 16% / 21% at half; 0.1% / 88% at zero.**
+  In a stress case of more co-movement: KEEP 55% at +0.29, DROP 60% at
+  zero.
+- **The hindsight-free null** is beside, deciding nothing: the 30 days
+  after the entry day, each day once. On 2017–19 its excess is +0.163.
+  - Deciding on the excess would KEEP only 28% even if the screen is
+    right: it asks a narrower question (does the breakout's day beat a
+    later day on the same side).
+  - **Drift cannot carry the mean:** the trades are about 51% long, so a
+    40%-a-year rise moves it by about +0.002 R.
+- **The owner's "in parts" question:** two looks, with an early stop for
+  DROP only.
+  1. 2020–22 first; a clear DROP there stops the test and keeps
+     2023-01 → 2026-10 unopened.
+  2. Otherwise the rest, decided on all.
+
+  This gives the same chance as all at once, within about a point. Holding
+  back the last 12 months loses about 8 points, and its 240 trades could
+  not confirm a filter (a filter would need about +0.61 R a trade).
+- **For hand trading, if KEEP:**
+  - about 22 trades a month, up to 17 open at once;
+  - on 2017–19, the deepest drawdown was 25 R and the worst day −10.7 R;
+  - so Finotive's 9% and 4.5% limits allow at most about 0.36% risk a
+    trade.
+
+**The supervisor's technical rulings** (within the approval):
+- the null's window: the 30 days after the entry day;
+- XMR ends at its own delisting, 2024-02-20 03:00Z;
+- if KEEP and DROP both hold, KEEP (it cannot happen at the projected SE);
+- SCREEN-3's bench is copied to a durable folder,
+  `E:\coding\Claude\supervisor\polymarket-follow\workers\SCREEN-3\bench\`
+  (`bench.sha256`, 18 files);
+- the lesson (COMP-H's overlap-joined clusters collapse into one cluster
+  for weeks-long trades across many coins; month clusters fit them) goes
+  into code-rules.
+
+**The owner's questions:**
+1. What decides: D's mean against zero (recommended).
+2. B: +0.30 (recommended), or +0.25.
+3. Two looks with the early DROP stop (recommended), or all at once.
+
 2026-12-02 (the owner's ruling — TREND-D GETS A FROZEN TEST, TREND-H, ON
 THE UNOPENED 2020–26): **"yeah, why not, continue with this work, i agree
 with your recommendation let's proceed like that"** (choice (b) of
