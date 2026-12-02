@@ -1,5 +1,68 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-02 (the supervisor — THE THREE SCREENS' RESULT): **COMPRESSION, THE
+OWNER'S OWN METHOD, PASSES ITS SCREEN NARROWLY. SWEEP AND FLUSH FAIL AND ARE
+CLOSED AS WRITTEN.**
+
+SCREEN-1 (Opus 5.5, xhigh, 16:58–17:19Z; `docs/reviews/screen-1-2026-12-02.md`).
+- **Data:** E only, BTC and ETH, from WAVE-H's minute mids.
+- **Rules:** as fixed (decisions 2026-12-02, "THREE CHEAP SCREENS ON E"):
+  20 bps decides.
+
+**SWEEP: FAIL.**
+- 463 trades: −0.37 R net, −0.17 at 10 bps.
+- Gross +0.02, the same as random entries on the same side.
+- No variant and no filter helps.
+
+**FLUSH: FAIL as written.**
+- 73 trades: −0.52 R net.
+- The bounce is real gross, +0.23 R, but the rule's 0.3% stop makes 20
+  bps worth 0.75 R.
+- The open-interest proxy is weak: it misses 210 of E's 244 hours with at
+  least 336 liquidated accounts.
+- A wider stop would be a new rule. It is recorded as an idea, to be
+  written before any look at 2023–25.
+
+**COMPRESSION: PASS, narrowly** (the deciding line: 1H, a 24-bar zone in
+its 90-day lowest fifth, entry at the breakout close + 5 min, stop at the
+other edge, 2R, 48 h). 178 trades.
+- **Result:** +0.121 R net at 20 bps (SE 0.115), +0.18 at 10 bps.
+- **Against the nulls:**
+  - above the same-side random-time null by +0.22 ± 0.15;
+  - the opposite side at the same moments, −0.20;
+  - 0 of 2,000 coin flips reached it.
+- **Consistency:** both halves of E are positive (+0.13, +0.11), and both
+  coins (BTC +0.06, ETH +0.18). The 1:3 version gives +0.17.
+- **Fragile points:**
+  - delays: +0.06 at +15 min, +0.04 at +60 min;
+  - **hours:** entries 07–22 UTC give −0.02 (120 trades), and night
+    entries +0.40 (58);
+  - without the two best days, +0.07;
+  - 44 trades overlap an open one, so the SE is somewhat optimistic.
+- The supervisor recomputed the headline, halves, hours and coins from
+  the trade list: equal (`verify\SCREEN-1\compression-check.out`).
+
+**The gate for COMPRESSION's frozen test, from E's own spread** (the
+supervisor's `verify\SCREEN-1\gate-compression.out`; KEEP at m − 2.58·SE >
+0, DROP at m + 2.58·SE < +0.15):
+
+| Decide sample | SE | If E's +0.12 is true | If there is no edge |
+|---|---|---|---|
+| 2023–25 alone (about 360 trades) | 0.081 | KEEP 14%, too few to tell 85% | DROP 78% |
+| 2023–25 + Binance's 2020–23 one-minute klines (about 930) | 0.050 | KEEP 43% | DROP 100% |
+
+So a frozen test is worth its work only with Binance's years (Iron Rule 1:
+the owner's yes in decisions). Binance's spot price is also near the CFD
+feed a prop firm quotes.
+
+**Next, on the owner's yes:**
+1. The owner checks the 20 example zones by eye (the screen's fidelity
+   check).
+2. Binance's BTC/ETH one-minute klines for 2020–23 are downloaded.
+3. A lean frozen test: the deciding line exactly as run, its code and
+   rules frozen, a fresh independent check, one run on the decide sample,
+   and a Final review.
+
 2026-12-02 (the owner's ruling — THREE CHEAP SCREENS ON E, THEIR RULES
 FIXED BEFORE ANY RUN): **"if you say it is few hours let's do it, even
 chances are small for some findings, let's try it".**
