@@ -10,7 +10,7 @@
  * FRESH's: the test months are stored unopened.
  *
  *   node tools/waveh-fetch.cjs --store <dir> --heartbeat <file>
- *     [--sizing-only | --fresh | --copyh [--max-reads <n>]] [--plan]
+ *     [--sizing-only | --fresh | --early | --copyh [--max-reads <n>]] [--plan]
  *     [--rate <bytes a second, at most 2000000>] [--books <file>]
  *
  * A run downloads one range. WAVE-H's dates: nothing before
@@ -22,8 +22,11 @@
  * takes the months after WAVE-H's data (decisions 2026-11-17, FRESH-FETCH),
  * stored unopened as the test months were: hourly fill files from 2026-05-29
  * 02h, the day files from 2026-05-29, the funding windows from DATA END, all
- * before FRESH_END. --plan lists and prints what would come down; --rate may
- * only lower the rate.
+ * before FRESH_END. --early takes the archive's early months (decisions
+ * 2026-12-02, the counting step for two ideas; NEXT-COUNT): the `asset_ctxs`
+ * day files from the archive's first, 2023-05-20, to before WAVE-H's first
+ * day, and nothing else. --plan lists and prints what would come down; --rate
+ * may only lower the rate.
  *
  * --copyh takes COPY-H's funding (decisions 2026-11-25, "COPY-H'S PLAN
  * APPROVED", ruling 5; the plan's part 0): one `meta` read, kept as
@@ -50,9 +53,9 @@
  *
  * tools/waveh-fetch-start.ps1 starts it detached at idle priority; the stop
  * file stops it. A range's store sits in its own folder, <root>/WAVE-H/store,
- * <root>/FRESH/store or <root>/COPY-H/funding, and one download runs at a time
- * on the line: a run refuses to start while another range's store holds a
- * live lock. In the store: the bucket's keys mirrored below ROOT,
+ * <root>/FRESH/store, <root>/EARLY/store or <root>/COPY-H/funding, and one
+ * download runs at a time on the line: a run refuses to start while another
+ * range's store holds a live lock. In the store: the bucket's keys mirrored below ROOT,
  * info/fundingHistory/<coin>/<window start ms>.json, manifest.jsonl, and the
  * tool's own fetch/ (the pid file, which is its lock; the stop file;
  * rate.txt, the rate each pause halves and each 30 clean minutes double back
@@ -97,6 +100,8 @@ const FRESH_END = Date.UTC(2026, 10, 16);
 /** COPY-H's instants (its plan, C1): M0, its first Monday; END_E, the end of WAVE-H's store and of E. */
 const COPYH_START = Date.UTC(2025, 5, 30);
 const END_E = Date.UTC(2026, 4, 29, 2);
+/** The archive's first `asset_ctxs` day (external-apis, listed 2026-11-13): EARLY's start. */
+const EARLY_START = Date.UTC(2023, 4, 20);
 const META_BODY = JSON.stringify({ type: "meta" });
 const META_KEY = "info/meta.json";
 
@@ -194,8 +199,25 @@ const COPYH = {
   coins: null,
   fromMeta: true,
 };
+const EARLY = {
+  title: "EARLY's download: asset_ctxs before WAVE-H's data",
+  folder: "EARLY",
+  leaf: "store",
+  parts: [
+    {
+      name: "asset_ctxs",
+      dir: "asset_ctxs/",
+      months: months("202305", "202505"),
+      hourly: false,
+    },
+  ],
+  hours: [0, 0],
+  days: [EARLY_START, FIRST],
+  windows: [],
+  coins: [],
+};
 /** The stores, one a folder (SIZING's is WAVE-H's). */
-const STORES = [WAVEH, FRESH, COPYH];
+const STORES = [WAVEH, FRESH, COPYH, EARLY];
 
 const MAX_RATE = 2_000_000;
 const FLOOR = 200 * 2 ** 30;
@@ -1698,9 +1720,17 @@ function copyhPlanText(items, manifest, cap, disk, range, meta) {
 
 /** The range a run's options name. */
 const rangeOf = (opts) =>
-  opts.copyh ? COPYH : opts.fresh ? FRESH : opts.sizingOnly ? SIZING : WAVEH;
+  opts.copyh
+    ? COPYH
+    : opts.early
+      ? EARLY
+      : opts.fresh
+        ? FRESH
+        : opts.sizingOnly
+          ? SIZING
+          : WAVEH;
 
-/** The other ranges' stores, beside this one: `<root>\WAVE-H\store`, `<root>\FRESH\store`, `<root>\COPY-H\funding`. */
+/** The other ranges' stores, beside this one: `<root>\WAVE-H\store`, `<root>\FRESH\store`, `<root>\COPY-H\funding`, `<root>\EARLY\store`. */
 const otherStores = (store, range) =>
   STORES.filter((r) => r.folder !== range.folder).map((r) =>
     path.join(path.dirname(path.dirname(store)), r.folder, r.leaf),
@@ -1894,6 +1924,7 @@ function parseArgs(argv) {
     heartbeat: null,
     sizingOnly: false,
     fresh: false,
+    early: false,
     copyh: false,
     plan: false,
     rate: null,
@@ -1904,6 +1935,7 @@ function parseArgs(argv) {
     const arg = argv[i];
     if (arg === "--sizing-only") opts.sizingOnly = true;
     else if (arg === "--fresh") opts.fresh = true;
+    else if (arg === "--early") opts.early = true;
     else if (arg === "--copyh") opts.copyh = true;
     else if (arg === "--plan") opts.plan = true;
     else if (
@@ -1945,6 +1977,10 @@ function parseArgs(argv) {
     throw new Settings("--fresh and --sizing-only name two ranges");
   if (opts.copyh && (opts.fresh || opts.sizingOnly))
     throw new Settings("--copyh names a range of its own");
+  if (opts.early && (opts.fresh || opts.sizingOnly || opts.copyh))
+    throw new Settings("--early names a range of its own");
+  if (opts.early && opts.books !== null)
+    throw new Settings("--books is no EARLY read");
   if (opts.copyh && opts.books !== null)
     throw new Settings("--books is no COPY-H read");
   if (!opts.copyh && opts.maxReads !== null)
@@ -1998,6 +2034,8 @@ module.exports = {
   COPYH,
   COPYH_START,
   DATA_END,
+  EARLY,
+  EARLY_START,
   END_E,
   FIRST,
   FLOOR,

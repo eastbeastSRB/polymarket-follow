@@ -32,6 +32,7 @@ type Opts = {
   heartbeat: string;
   sizingOnly: boolean;
   fresh?: boolean;
+  early?: boolean;
   copyh?: boolean;
   plan: boolean;
   rate: number | null;
@@ -56,6 +57,8 @@ type Tool = {
   COPYH: Range;
   COPYH_START: number;
   DATA_END: number;
+  EARLY: Range;
+  EARLY_START: number;
   END_E: number;
   FIRST: number;
   FLOOR: number;
@@ -2190,6 +2193,7 @@ describe("the runner", () => {
       heartbeat: path.resolve("h"),
       sizingOnly: false,
       fresh: false,
+      early: false,
       copyh: false,
       plan: false,
       rate: null,
@@ -2218,6 +2222,7 @@ describe("the runner", () => {
       heartbeat: path.resolve("h"),
       sizingOnly: true,
       fresh: false,
+      early: false,
       copyh: false,
       plan: true,
       rate: 500_000,
@@ -2810,6 +2815,268 @@ describe("the FRESH range (--fresh)", () => {
     expect(
       jsonLines<ManifestLine>(path.join(w.store, "books.jsonl")),
     ).toMatchObject([{ key: BOOK, bytes: 20_000 }]);
+  }, 60_000);
+});
+
+describe("the EARLY range (--early)", () => {
+  const EARLY_KEYS = [
+    "asset_ctxs/20230520.csv.lz4",
+    "asset_ctxs/20240229.csv.lz4",
+    "asset_ctxs/20250524.csv.lz4",
+  ];
+  /** EARLY's world: its three keys, and four beside them it never asks for. */
+  function earlyWorld(server: FakeServer): void {
+    EARLY_KEYS.forEach((key, i) => server.put(key, bytes(20_000, 70 + i)));
+    for (const key of [
+      "asset_ctxs/20230519.csv.lz4",
+      "asset_ctxs/20250525.csv.lz4",
+      "asset_ctxs/20250601.csv.lz4",
+      "node_fills/hourly/20250525/14.lz4",
+    ])
+      server.put(key, bytes(1_000, 80));
+  }
+  const EARLY_RUN = { early: true, sizingOnly: false };
+  const args = (store: string, ...more: string[]) => [
+    ...more,
+    "--store",
+    store,
+    "--heartbeat",
+    "h",
+  ];
+  const EARLY_STORE = path.join("x", "EARLY", "store");
+
+  it("admits only asset_ctxs days from 2023-05-20 to before WAVE-H's first day, in its one part, with no hour and no funding read", () => {
+    const E = tool.EARLY;
+    expect(tool.EARLY_START).toBe(Date.parse("2023-05-20T00:00:00.000Z"));
+    expect([E.title, E.folder, E.leaf]).toEqual([
+      "EARLY's download: asset_ctxs before WAVE-H's data",
+      "EARLY",
+      "store",
+    ]);
+    expect(
+      E.parts.map((p) => [
+        p.name,
+        p.dir,
+        p.hourly,
+        p.months[0],
+        p.months.at(-1),
+        p.months.length,
+      ]),
+    ).toEqual([["asset_ctxs", "asset_ctxs/", false, "202305", "202505", 25]]);
+    expect(E.days.map(iso)).toEqual([
+      "2023-05-20T00:00:00.000Z",
+      "2025-05-25T00:00:00.000Z",
+    ]);
+    expect(E.days[1]).toBe(tool.FIRST);
+    expect([E.hours, E.windows, E.coins]).toEqual([[0, 0], [], []]);
+    const [ctxs] = E.parts as [Part];
+    for (const [name, early, waveh] of [
+      ["20230519.csv.lz4", false, false],
+      ["20230520.csv.lz4", true, false],
+      ["20240229.csv.lz4", true, false],
+      ["20250524.csv.lz4", true, false],
+      ["20250525.csv.lz4", false, true],
+      ["20230520/0.lz4", false, false],
+    ] as const) {
+      expect([
+        name,
+        tool.admitted(ctxs, name, tool.EARLY),
+        tool.admitted(CTXS, name, tool.WAVEH),
+      ]).toEqual([name, early, waveh]);
+    }
+    expect(tool.admitted(FILLS, "20240101/0.lz4", tool.EARLY)).toBe(false);
+  });
+
+  it("refuses across the ranges both ways: WAVE-H's and FRESH's months and keys, books and info reads under --early, EARLY's without it", () => {
+    const check =
+      (url: string, method: string, body: string | undefined, range: Range) =>
+      () =>
+        tool.checkRequest(url, method, body, range);
+    // EARLY's requests, each with whether WAVE-H's full plan makes it too (only the month 202505).
+    const earlyOk: [string, boolean][] = [
+      [listingUrlOf("asset_ctxs/202305"), false],
+      [listingUrlOf("asset_ctxs/202402"), false],
+      [listingUrlOf("asset_ctxs/202505"), true],
+      [urlOf("asset_ctxs/20230520.csv.lz4"), false],
+      [urlOf("asset_ctxs/20250524.csv.lz4"), false],
+    ];
+    for (const [url, waveh] of earlyOk) {
+      expect(check(url, "GET", undefined, tool.EARLY), url).not.toThrow();
+      expect(check(url, "GET", undefined, tool.FRESH), url).toThrow(
+        /outside the guard/,
+      );
+      if (waveh)
+        expect(check(url, "GET", undefined, tool.WAVEH), url).not.toThrow();
+      else
+        expect(check(url, "GET", undefined, tool.WAVEH), url).toThrow(
+          /outside the guard/,
+        );
+    }
+    for (const [url, method, body] of [
+      [listingUrlOf("asset_ctxs/202304"), "GET", undefined],
+      [listingUrlOf("asset_ctxs/202506"), "GET", undefined],
+      [listingUrlOf("node_fills/hourly/202505"), "GET", undefined],
+      [listingUrlOf("node_fills_by_block/hourly/202507"), "GET", undefined],
+      [listingUrlOf("market_data/20240101/0/l2Book/"), "GET", undefined],
+      [urlOf("asset_ctxs/20230519.csv.lz4"), "GET", undefined],
+      [urlOf("asset_ctxs/20250525.csv.lz4"), "GET", undefined],
+      [urlOf("node_fills/hourly/20250525/14.lz4"), "GET", undefined],
+      [urlOf("market_data/20240101/0/l2Book/SOL.lz4"), "GET", undefined],
+      [tool.INFO, "POST", tool.META_BODY],
+      [
+        tool.INFO,
+        "POST",
+        tool.fundingBody("SOL", tool.WAVEH.windows[0] as Window),
+      ],
+    ] as const) {
+      expect(check(url, method, body, tool.EARLY), url).toThrow(
+        /outside the guard/,
+      );
+    }
+  });
+
+  it("downloads only EARLY's months and keys: 25 listings, its keys in time order, no info read; the manifest holds each key's bytes and hashes", async () => {
+    const w = setup(T0, "EARLY");
+    earlyWorld(w.server);
+    expect(await w.run({ ...EARLY_RUN, plan: true })).toBe(0);
+    const plan = w.out.join("").split("\n");
+    expect(plan[0]).toBe("EARLY's download: asset_ctxs before WAVE-H's data");
+    expect(plan.slice(1, 3).map((l) => l.slice(0, l.indexOf(";")))).toEqual([
+      "asset_ctxs: 3 files 60000 B (0.00 GB)",
+      "funding: 0 reads (at most) 0 B (0.00 GB)",
+    ]);
+    const planCalls = w.server.calls.length;
+    expect(planCalls).toBe(25);
+
+    expect(await w.run(EARLY_RUN)).toBe(0);
+    const calls = w.server.calls.slice(planCalls);
+    const listed = calls
+      .filter((c) => c.method === "GET" && new URL(c.url).pathname === "/")
+      .map((c) =>
+        new URL(c.url).searchParams.get("prefix")?.slice(tool.ROOT.length),
+      );
+    expect(listed).toHaveLength(25);
+    expect([listed[0], listed[8], listed.at(-1)]).toEqual([
+      "asset_ctxs/202305",
+      "asset_ctxs/202401",
+      "asset_ctxs/202505",
+    ]);
+    expect(
+      calls
+        .filter((c) => c.method === "GET" && new URL(c.url).pathname !== "/")
+        .map((c) => c.url.slice(urlOf("").length)),
+    ).toEqual(EARLY_KEYS);
+    expect(calls.filter((c) => c.method === "POST")).toEqual([]);
+    const manifest = manifestOf(w.store);
+    expect(fileKeysOf(w.store)).toEqual(EARLY_KEYS);
+    expect(manifest).toHaveLength(EARLY_KEYS.length);
+    for (const key of EARLY_KEYS) {
+      const body = w.server.objects.get(tool.ROOT + key) ?? Buffer.alloc(0);
+      expect(manifest.find((l) => l.key === key)).toMatchObject({
+        bytes: body.length,
+        md5: md5(body),
+        sha256: sha256(body),
+      });
+    }
+    expect(partsIn(w.store)).toEqual([]);
+    expect(problemsOf(w.store)).toEqual([]);
+  }, 60_000);
+
+  it("takes --early with its own store only, and with no other range, --books or --max-reads", () => {
+    expect(tool.parseArgs(args(EARLY_STORE, "--early"))).toEqual({
+      store: path.resolve(EARLY_STORE),
+      heartbeat: path.resolve("h"),
+      sizingOnly: false,
+      fresh: false,
+      early: true,
+      copyh: false,
+      plan: false,
+      rate: null,
+      books: null,
+      maxReads: null,
+    });
+    expect(
+      tool.parseArgs(
+        args(path.join("x", "early", "Store"), "--early", "--plan"),
+      ),
+    ).toMatchObject({ early: true, plan: true });
+    for (const [argv, why] of [
+      [args(EARLY_STORE, "--early", "--fresh"), "--early names a range"],
+      [args(EARLY_STORE, "--early", "--sizing-only"), "--early names a range"],
+      [args(EARLY_STORE, "--copyh", "--early"), "--early names a range"],
+      [args(EARLY_STORE, "--early", "--books", "b"), "--books is no EARLY"],
+      [args(EARLY_STORE, "--early", "--max-reads", "5"), "is COPY-H's"],
+      [
+        args(path.join("x", "WAVE-H", "store"), "--early"),
+        /a store of EARLY's range is <folder>.EARLY.store/,
+      ],
+      [
+        args(path.join("x", "EARLY", "data"), "--early"),
+        /a store of EARLY's range is <folder>.EARLY.store/,
+      ],
+      [args(EARLY_STORE), /a store of WAVE-H's range is <folder>.WAVE-H.store/],
+      [
+        args(EARLY_STORE, "--fresh"),
+        /a store of FRESH's range is <folder>.FRESH.store/,
+      ],
+    ] as const)
+      expect(() => tool.parseArgs([...argv]), argv.join(" ")).toThrow(why);
+    const root = fs.mkdtempSync(path.join(tmpdir(), "waveh-fetch-"));
+    const wrong = path.join(root, "FRESH", "store");
+    const out = spawnSync(
+      process.execPath,
+      [
+        createRequire(import.meta.url).resolve(
+          "../../../tools/waveh-fetch.cjs",
+        ),
+        "--early",
+        "--plan",
+        "--store",
+        wrong,
+        "--heartbeat",
+        path.join(root, "heartbeat.json"),
+      ],
+      { encoding: "utf8", timeout: 30_000 },
+    );
+    expect(out.status).toBe(2);
+    expect(out.stderr).toContain(
+      `waveh-fetch: --store ${wrong}: a store of EARLY's range is`,
+    );
+    expect(fs.readdirSync(root)).toEqual([]);
+  }, 60_000);
+
+  it("runs one download at a time across the four stores: EARLY refuses (exit 3) while another store holds a live, fresh lock, the others while EARLY's does, and none takes it", async () => {
+    for (const [folder, leaf, more, otherFolder, otherLeaf] of [
+      ["EARLY", "store", EARLY_RUN, "WAVE-H", "store"],
+      ["EARLY", "store", EARLY_RUN, "FRESH", "store"],
+      ["EARLY", "store", EARLY_RUN, "COPY-H", "funding"],
+      ["WAVE-H", "store", { sizingOnly: false }, "EARLY", "store"],
+      ["FRESH", "store", { fresh: true, sizingOnly: false }, "EARLY", "store"],
+    ] as const) {
+      const w = setup(T0, folder, leaf);
+      const other = path.join(
+        w.root,
+        otherFolder,
+        otherLeaf,
+        "fetch",
+        "waveh-fetch.pid",
+      );
+      fs.mkdirSync(path.dirname(other), { recursive: true });
+      fs.writeFileSync(other, `${process.ppid}\n`);
+      fs.utimesSync(other, T0 / SECOND, T0 / SECOND);
+      expect(await w.run({ ...more, plan: true })).toBe(3);
+      expect(w.server.calls).toEqual([]);
+      expect(eventsOf(w.store, "refused")).toMatchObject([
+        {
+          why: `the other range's download runs (pid ${process.ppid}, ${other}): one download at a time on the line`,
+        },
+      ]);
+      expect(fs.existsSync(fetchFile(w.store, "waveh-fetch.pid"))).toBe(false);
+      const stale = (T0 - 3 * MINUTE) / SECOND;
+      fs.utimesSync(other, stale, stale);
+      expect(await w.run({ ...more, plan: true })).toBe(0);
+      expect(fs.readFileSync(other, "utf8")).toBe(`${process.ppid}\n`);
+    }
   }, 60_000);
 });
 
@@ -3441,6 +3708,7 @@ describe("COPY-H's funding (--copyh)", () => {
       heartbeat: path.resolve("h"),
       sizingOnly: false,
       fresh: false,
+      early: false,
       copyh: true,
       plan: true,
       rate: null,

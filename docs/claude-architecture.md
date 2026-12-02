@@ -270,12 +270,13 @@ start when available. Neither is done before the freeze and the owner's word.
 forward run over the old weeks in a FIND-SLOTS slot), both pre-cut data only,
 run when `MARKET1_PRECUT` names the paths.
 
-## WAVE-H's data download (built 2026-11-14 by WAVE-H-FETCH, FRESH's range added 2026-11-17 by FRESH-FETCH, COPY-H's funding 2026-11-25 by COPYH-FUNDING; the supervisor starts it)
+## WAVE-H's data download (built 2026-11-14 by WAVE-H-FETCH, FRESH's range added 2026-11-17 by FRESH-FETCH, COPY-H's funding 2026-11-25 by COPYH-FUNDING, EARLY's range 2026-12-02 by NEXT-COUNT; the supervisor starts it)
 
 `tools/waveh-fetch.cjs`, plain Node with the workspace's Zod (loaded from
 `apps/poller`'s install by path), part of no frozen program (decisions
 2026-11-14, "WAVE-H's download spec", and WAVE-H-FETCH's technical calls;
-2026-11-17, FRESH-FETCH's; 2026-11-25, "COPY-H'S PLAN APPROVED", ruling 5):
+2026-11-17, FRESH-FETCH's; 2026-11-25, "COPY-H'S PLAN APPROVED", ruling 5;
+2026-12-02, the counting step for two ideas):
 files of Hyperliquid's archive (AWS's keyless bucket,
 `v1.1/hyperliquid/mainnet/`) and settled funding (`POST /info`
 `fundingHistory`) into a store on F:. **A run downloads one range:**
@@ -288,6 +289,10 @@ files of Hyperliquid's archive (AWS's keyless bucket,
   02h and `asset_ctxs` days from 2026-05-29, both before `FRESH_END`
   (2026-11-16T00:00Z), 342 funding windows on the same 20-day grid from DATA
   END, into `F:\polymarket-follow-research\FRESH\store\`;
+- **EARLY's** (`--early`): the archive's `asset_ctxs` day files from its
+  first, 2023-05-20, to before WAVE-H's first day (2025-05-25), listed by
+  the 25 months 202305 to 202505; nothing else (no fill, book or info
+  read), into `F:\polymarket-follow-research\EARLY\store\`;
 - **COPY-H's funding** (`--copyh`): no bucket file.
   - One `{"type":"meta"}` read through the gate, kept as `info\meta.json`
     and held to its manifest line's bytes and SHA-256 by every later run, gives
@@ -307,8 +312,9 @@ files of Hyperliquid's archive (AWS's keyless bucket,
   - `--max-reads <n>` ends a session (exit 0); every run logs a `session`
     line with its counts.
 
-A store sits in its range's folder (`…\WAVE-H\store`, `…\FRESH\store` or
-`…\COPY-H\funding`, checked before anything is written), and one download
+A store sits in its range's folder (`…\WAVE-H\store`, `…\FRESH\store`,
+`…\EARLY\store` or `…\COPY-H\funding`, checked before anything is written),
+and one download
 runs at a time on the line: a run refuses to start while another range's
 store holds a live lock.
 In a store: the keys mirrored, `info\fundingHistory\<coin>\<window start
@@ -316,7 +322,7 @@ ms>.json`, `manifest.jsonl` (key, bytes, ETag, LastModified, MD5, SHA-256,
 fetch time), and its own `fetch\` (the pid file, which is its lock; the stop
 file `waveh-fetch.stop`; `rate.txt`; `problems.jsonl`; `log\<UTC date>.jsonl`).
 It hashes the bytes as they come and never decodes, parses or reads back a
-data file of WAVE-H's or FRESH's; under `--copyh` it reads back `meta.json`
+data file of WAVE-H's, FRESH's or EARLY's; under `--copyh` it reads back `meta.json`
 and each reply it has just written, to check it. Every request passes one
 gate: the range's guards on prefix, date and body, one at a time, info reads
 at least 6 s apart, a 2 MB/s token bucket, no request 02:30–06:00Z and
@@ -331,7 +337,8 @@ collector's `heartbeat.json`:
 
 `--plan` prints the plan (under `--copyh` it reads `meta` once when the store
 has none, and no `fundingHistory`). `tools\waveh-fetch-start.ps1` (`-Fresh`
-for FRESH's range and store, `-CopyH` with `-MaxReads` for COPY-H's) starts it
+for FRESH's range and store, `-Early` for EARLY's, `-CopyH` with `-MaxReads`
+for COPY-H's) starts it
 through WMI at idle priority, so it outlives the session (`-Check` says
 whether it runs, on its store or another's); the stop file stops it within a
 second. `--books <file>` fetches only the book files a
