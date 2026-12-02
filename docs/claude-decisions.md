@@ -1,5 +1,52 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-02 (the supervisor — COMP-H FROZEN, tag `comph-freeze-1`): **THE
+PROGRAM, ITS INDEPENDENT CHECKER AND THEIR DATA ARE FIXED BY HASH; THE ONE
+RUN FOLLOWS.**
+
+**The build:**
+- **COMPH-BUILD** (Opus 5.5, xhigh, 19:26–20:40Z): `17a9bbb`.
+  - `rules.md` (`dce0681`, read whole and approved by the supervisor).
+  - **Check 1, the counts:** equal to the addendum's (1,469 signals). One
+    beside field is explained: gaps over 5 min, 71 against the plan's 72.
+    The plan's window ran to entry + 2,885 and R11's runs to + 2,880; one
+    trade, 2023-06-11 21:05Z.
+  - **Check 2:** E reproduced row by row: D's 178 trades, V1's 40, V2's
+    94; the E arrays bit-equal.
+  - **Check 4, the placebo:** gross −0.010 ± 0.032 on a random walk. A
+    deliberate look-ahead control gives +0.316 and is caught.
+  - **Check 5, the jumps:** two minute moves over 10%, both real (ETH
+    2017-09-04, Binance, warm-up; ETH 2025-02-03, EARLY). Accepted as
+    listed.
+  - 22 tests; 41 of 41 deliberate breaks killed; `pnpm verify` green
+    20:39Z.
+- **COMPH-CHECK** (Sonnet 5.5, max): `d0b218a`.
+  - It wrote its own readers, bars, simulator and statistics from
+    `rules.md` alone.
+  - **Check 3 on E:** every trade of D, V1, V2, EXIT-BACK-IN, +15, +60
+    and 1:3 equal to the references and to the builder's E file. The R7
+    SE is 0.1166 over 73 clusters, on both sides.
+  - Counts equal, with the same explained gap field.
+  - 36 tests; 70 of 70 breaks killed.
+- **The supervisor** ran both test suites (22 and 36 pass) and wrote
+  `FROZEN.sha256`. It names:
+  - every file of `apps/poller/comph/`, the checker included;
+  - the decoder `apps/poller/dist/polish/lz4.js`;
+  - the four data manifests: BINANCE `94e0934f…`, WAVE-H, EARLY and
+    FRESH;
+  - `node v24.13.0`.
+
+  The architecture doc gains COMP-H's section.
+
+**The run, next:**
+1. `comph.mjs --decide`, then `check/check.mjs --decide`.
+2. Every trade of D, V1, V2 and EXIT-BACK-IN is compared, with m, SE and
+   the verdict.
+3. A disagreement is settled by `rules.md` (R14).
+
+**Rule C15:** the verdict goes to the owner only after a Final review in
+independent code.
+
 2026-12-02 (the owner's rulings — COMP-H's PLAN APPROVED, WITH BINANCE FROM
 2017-08): **"yeah i agree with your 3 recommendation, you can proceed with
 it.. but is maybe history from 2017-2019 is far away from current period

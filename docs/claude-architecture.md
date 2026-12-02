@@ -1527,3 +1527,39 @@ Buffer.indexOf gives a wrong, negative offset for a match past 2^31 bytes
 (Node 24.13): the re-reader finds lines a 256 MB window at a time
 (`eachLine`); the pass decodes block by block. The scripts and results are
 in the supervisor's folder, `workers\COPYH-STORE-2\measure\`.
+
+## COMP-H (planned 2026-12-02 by COMP-H-PLAN; built 2026-12-02 by COMPH-BUILD, its independent checker by COMPH-CHECK; frozen 2026-12-02, tag `comph-freeze-1`)
+
+**What it is.** The frozen test of COMPRESSION's line D, the owner's
+compression breakout (decisions 2026-12-02;
+`docs/reviews/comp-h-plan-2026-12-02.md` with its addendum, section 14).
+- **Plain Node ES modules in `apps/poller/comph/`,** with no build step.
+  The folder is outside vitest, tsc and ESLint, ignored by Prettier, and
+  `-text` in `.gitattributes`: its bytes are hashed in `FROZEN.sha256`.
+- **The rules:** `rules.md`, R1–R14.
+- **The program:**
+  - `read.mjs`: the Binance kline and `asset_ctxs` readers;
+  - `comph.mjs`: the segments, D, V1, V2, EXIT-BACK-IN, the statistics,
+    the verdict, the report and the freeze gate;
+  - `lib.mjs` and `lib2.mjs`: byte copies of SCREEN-1's and SCREEN-2's
+    libraries;
+  - `tests.mjs`: 22 `node:test` tests.
+- **The checker:** `check/check.mjs` and `check/tests.mjs` (36 tests),
+  written from `rules.md` alone. It shares only the LZ4 decoder.
+- **The references,** in `ref/`: E's 178 rows (SCREEN-1) and V1's and V2's
+  lists (SCREEN-2), E's hourly volume, and the plan's counts.
+- **Modes:** `node --max-old-space-size=8192 apps/poller/comph/comph.mjs
+  --e | --counts | --placebo | --decide`. The checker has `--e`, `--counts`
+  and `--decide`.
+- `--decide` refuses unless:
+  - HEAD carries the tag;
+  - the folder is clean;
+  - every line of `FROZEN.sha256` matches: every file of the folder, the
+    decoder `apps/poller/dist/polish/lz4.js`, the four data manifests
+    (BINANCE, WAVE-H, EARLY, FRESH) and `node v24.13.0`.
+- **Outputs:** `F:\polymarket-follow-research\COMP-H\` (`e\`, `counts\`,
+  `placebo\`, `decide-<stamp>\`, `check\`).
+- **The data:**
+  - Binance's BTCUSDT and ETHUSDT 1m klines, 2017-08 → 2023-05, read-only
+    in `F:\polymarket-follow-research\BINANCE\zips\` with `manifest.tsv`;
+  - EARLY, WAVE-H and FRESH's `asset_ctxs`.

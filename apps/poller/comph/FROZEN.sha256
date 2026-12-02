@@ -1,0 +1,17 @@
+fcaabfaf8e319a80053860ea3a94c3e455f64c7152d70d54665057fbccbb3b03  apps/poller/comph/check/check.mjs
+6d1ebd771e9a6f4cdb0c314873e5c26551d7d3515c054df943986bc4bc51dbb7  apps/poller/comph/check/tests.mjs
+2b78a6856c82a7de6a2dec6e5658a33ba2c6dca2c29d5305f245002455818944  apps/poller/comph/comph.mjs
+681986c07fd498cc24213f223c3d38125660b4a6fc4b30f4cefc5089f3e1dceb  apps/poller/comph/lib.mjs
+043af80ec1e3bf7767f98de6115df0aa4503d08247e61ed52334e19a25a2cc71  apps/poller/comph/lib2.mjs
+ca43d833895f1e25bcdffed3224499d5384728a930a9ae4c3f142c346ded52d9  apps/poller/comph/read.mjs
+b7a06a760c6f81d37dd037e92c830596d496a92a8f40ed5357cf642d6487af20  apps/poller/comph/ref/e-ref.json
+a58b99b3e1c47ab3a2be91eb4718f9ad87d4e21d4bc171be64fcd95463b21361  apps/poller/comph/ref/e-vol1h.json
+57b3d63bb9c58dc87ea84958ac3cc408963156f54325216a69724b18dc61c3b8  apps/poller/comph/ref/plan-counts.json
+4338a7f787910324fa5231d44806ea683a8712700f2e13a7a2663244bab30f74  apps/poller/comph/rules.md
+df61d0b3d548c8eb0c6ed102ea4741f76c35d2796ae8c5c7c93a01f1fc4f56d1  apps/poller/comph/tests.mjs
+8291fcb8e1643959914ffce776e13d8e0272e23528797856bcced6f02125524f  apps/poller/dist/polish/lz4.js
+94e0934fe23e1f845d004f36bcb09d811fef04a91f24ee46ca3cb606db03311c  F:/polymarket-follow-research/BINANCE/manifest.tsv
+5e4bd9e9fcdd5e5a70c7387c74c480263a2227b949447da5179185c36b082b0b  F:/polymarket-follow-research/WAVE-H/store/manifest.jsonl
+e2b1f213f2c78becfcf5021c5f0595cb6c340857fa266f4e1e2e3d6587c102d4  F:/polymarket-follow-research/EARLY/store/manifest.jsonl
+6ed21b8ddef2eb4cd47e1574c3f47faa20955bab4372612c0bfcf47e8ebb7aed  F:/polymarket-follow-research/FRESH/store/manifest.jsonl
+node v24.13.0
