@@ -1,5 +1,35 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-02 (the owner's rulings — CARRY-H SHELVED; THE NEXT RESEARCH AIMS
+AT THE OWNER'S OWN TRADING): **"ok, then let's stop with CARRY-H, we
+understand some things so far."**
+
+**CARRY-H is shelved, not built.** Its plan (`0f86168`,
+`docs/reviews/carry-h-plan-2026-12-02.md`) and its fresh review, which is
+already running, stay as evidence.
+- Why (the supervisor's recommendation): E's realistic result is about +18
+  bps a hold, likely less after the winner's curse of its exit. That is
+  savings-like, about $1.80 a week-long hold on $1,000.
+- It needs about twice the position in capital, tied up for days, and an
+  entry within about 15 minutes of an alert.
+- So even a KEEP would earn the owner little.
+
+**What the owner wants** (2026-12-02): an edge for **directional trading
+by hand on a small account**, a prop firm's above all: "with disciplined
+trades and following the rules i can make much much more money here". The
+trades use a fixed risk–reward (1:2, 1:3) or a high win rate. Every idea
+from now on must fit:
+- a small account;
+- by hand;
+- no big capital;
+- entries with a stop and a target.
+
+**Next:** the "connect everything" research. It puts the project's
+findings together (copying lost, the wave's history was positive, carry is
+small, market makers win, the crowd's pressure releases fast) as
+directional, hand-traded, stop-and-target ideas, each with its chance of a
+clear answer.
+
 2026-12-02 (the owner's rulings — THE STOP RULE RETIRED; THE HEDGED
 FUNDING CARRY GOES TO A FROZEN TEST, CARRY-H; NEW COINS DROPPED):
 **"yeah, i had that rule when we worked with COPY-H, but we closed it and
