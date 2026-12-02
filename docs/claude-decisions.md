@@ -1,5 +1,42 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-02 (the supervisor — CARRY-H's PLAN REVIEW, KEPT AS EVIDENCE):
+**THE FRESH REVIEW REPRODUCES E EXACTLY AND FINDS THE CARRY THINNER STILL
+FOR A HAND TRADER, SO THE SHELVING STANDS.**
+
+CARRY-H-PLAN-REVIEW (Sonnet 5.5, max, 15:39–16:12Z;
+`docs/reviews/carry-h-plan-review-2026-12-02.md`).
+- **Its own code reproduces E's deciding line exactly:** 202 holds,
+  +17.80, SE 9.10. The rules as written give 207 and +19.7. It found no
+  leak from S or 2023–25.
+- **Verdict:** "build after these fixes", with 7 major findings and 11
+  minor ones.
+
+**Its realism findings, the knowledge kept:**
+- **The spot leg:** break-even is about 14 bps of spot half-spread a side.
+  With each coin's own perp spread as the proxy, m is −9.1. The biggest
+  holds sit on the widest spreads.
+- **Timing:** an always-on, 15-minute follower is assumed. An
+  awake-hours follower (07–22 UTC) gets +10.1; at +60 min the result is
+  +6.2.
+- **Concentration:** 6 holds above +200 bps carry 58% of E's profit; the
+  other 196 average +7.6. The median week is −5.6. Without the best coin
+  and the best week, +7.5.
+- **The gate:** the realistic SE is 5.5–5.9, so a clear answer comes
+  80–83% of the time, not 95%.
+- **The fixes, kept for any future revival:**
+  - the re-arm rule pinned (NEXT-COUNT's `belowSince`);
+  - the plan's conventions pinned (the filter first; overlap on the actual
+    end; delistings priced; ISO weeks);
+  - a coverage ladder before the look;
+  - leave-one-out KEEP conditions;
+  - an f59 slice check.
+
+**A stray left by the review:** it wrote a 12-byte progress file to the
+wrong drive path (`E:\Claude\…`). The safety check refused the
+supervisor's removal, so the owner removes the `E:\Claude` folder, which
+holds only that file.
+
 2026-12-02 (the owner's rulings — CARRY-H SHELVED; THE NEXT RESEARCH AIMS
 AT THE OWNER'S OWN TRADING): **"ok, then let's stop with CARRY-H, we
 understand some things so far."**
