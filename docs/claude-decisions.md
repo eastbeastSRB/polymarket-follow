@@ -1,5 +1,50 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-02 (the owner's ruling — COPY-H CLOSED: NO): **"ok, skip it and
+close COPY-H as NO." THE ROUNDS, STEP 2 AND FRESH-2 ARE NOT RUN. COPY-H's
+ANSWER IS LOOK 1's DROP: COPYING MAIN's WAY IS CLOSED ON BOTH VENUES.**
+
+**Why** (the supervisor's recommendation, accepted):
+- The rounds were the owner's ruling 3 of 2026-11-25 ("the rounds run
+  whatever look 1 says"), so the owner may change it. A try qualifies only
+  at m − 2.99·SE > 0 **and** m′ − 2.99·SE′ > 0 (C14).
+- The supervisor's explore of E's priced copies, as C14 allows
+  (`verify\COPYH-ROUNDS\explore.cjs`, its output `explore.out`, 2026-12-02
+  09:31Z), groups MAIN's copies by every covariate a try may name. Its SE
+  is clustered by day: an approximation of C12's two-way error that gives
+  MAIN −39.1 ± 5.1 and −11.8 ± 2.5. It finds:
+  - **Not one of 30 groups has a positive edge over the market.** Their m′
+    run from −5.5 to −19.4. The nearest m′ − 2.99·SE′ is −13.9 (BTC only).
+  - The groups cover:
+    - coin (BTC, ETH, the other top ten, the rest);
+    - median hold, closed cycles, entries, long share, entry size;
+    - prior copies, and prior mean net at five or more.
+  - Only one group has positive money: long share under 0.3, at +7.7 ± 6.8.
+    Its edge is −9.1 ± 7.2. Mostly-short traders rode E's falling market;
+    the side is not a skill.
+  - The best past performers do worse: prior mean net ≥ 200 gives −59.5 on
+    the money.
+- Step 2 would confirm only chosen tries and print MAIN's look 2 "after
+  the verdict", changing nothing, at about two days of the machine.
+  FRESH-2 would confirm only a KEEP or a confirmed try. So neither has
+  anything left to decide.
+
+**What this leaves:**
+- **S (2026-06-01 → 2026-11-16) and FRESH-2's months stay unopened by any
+  outcome**, free as unseen months for a different question.
+- The stop rule (the owner's, 2026-11-25) was to bind "after COPY-H's step
+  2". With step 2 not run, it binds from now: no new research is built
+  unless a frozen test has said a clear yes. MARKET-1 and the paper
+  experiment are the frozen tests still running; their first look is on
+  2026-12-19. The owner rules on the stop rule and on the next ideas after
+  that look (decisions 2026-12-01, the owner's agreement).
+- COPY-H decides nothing for MARKET-1 or the paper experiment (C0). Both
+  run as frozen.
+- The data COPY-H no longer needs is cleared from an exact list, on the
+  owner's yes (the owner, 2026-12-02: "let's delete what we can, and what
+  is not needed anymore"). Everything goes once the owner rules that no
+  more Hyperliquid work follows.
+
 2026-12-02 (the supervisor — COPY-H's LOOK 1 ON E: DROP; ITS FINAL REVIEW
 WITH INDEPENDENT CODE: THE VERDICT STANDS): **COPYING MAIN's TRADERS
 LOSES. AN EDGE OF +10 BPS A COPY IS RULED OUT ON BOTH READINGS, SO COPYING
