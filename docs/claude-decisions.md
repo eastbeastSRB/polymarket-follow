@@ -1,5 +1,40 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-02 (the supervisor — THE COUNTING STEP: ONE DEFINITION AMENDED
+BEFORE 2023–25 IS COUNTED): **A 2023–25 DELISTING IS AN OPEN-INTEREST
+TAIL OF ZEROS, NOT A LAST ROW.**
+
+**Why:** NEXT-COUNT stopped at its Q5 before counting anything on 2023–25.
+On E, `asset_ctxs` keeps one row a minute for a coin after its Settlement,
+to the archive's end. The row freezes: open interest 0, mid and impact
+prices 0, premium 0. So "the last row before the archive's end" (the
+definition of 2026-12-02, "THE COUNTING STEP FOR TWO IDEAS", 2.) finds no
+delisting.
+
+**The amendment:** a 2023–25 delisting is a coin whose `open_interest` is 0
+at every row from some instant to the sample's end. That instant is the
+delisting. A tail that starts on or before the sample's first day is not a
+delisting there.
+- **Tested on E** (`out/oi-check-E.json`): the rule finds all 23 of E's
+  Settlements, each within 5 minutes, plus the 28 coins already dead at
+  E's start. There is no false delisting and no missed Settlement.
+- The pass reads only the time, coin, funding and open interest cells,
+  never a price.
+- Distinct coins are reported two ways: coins with rows, and coins with
+  non-zero open interest.
+
+**Unchanged:**
+- listings: each E listing's first ctx row is 0 to 2 minutes before its
+  first kept trade;
+- episodes: funding is 0 after a delisting, and the Settlement cut removed
+  no episode in E or S;
+- the 72-hour rule, as built. After an episode ends, the 8-hour mean must
+  stay below T/2 for 72 consecutive hours, any hour at or above T/2
+  restarting the count. The next crossing of T then starts an episode.
+- 2023–25's hourly rate is the hour's last minute's funding cell. On E it
+  reproduces the settled store's episodes: 559 of 560, 1,413 of 1,422, 233
+  of 233 and 917 of 920, matched within 8 hours.
+
 2026-12-02 (the owner's ruling — THE COUNTING STEP FOR TWO IDEAS, ITS
 DEFINITIONS FIXED BEFORE ANY DATA IS READ): **"yeah, let's go then as you
 suggested with the counting step for both ideas, then we will see chances
