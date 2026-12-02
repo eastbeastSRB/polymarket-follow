@@ -1,5 +1,44 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-02 (the owner's ruling — THREE CHEAP SCREENS ON E, THEIR RULES
+FIXED BEFORE ANY RUN): **"if you say it is few hours let's do it, even
+chances are small for some findings, let's try it".**
+
+**What runs** (EDGE-RESEARCH's report, `docs/reviews/edge-research-2026-12-02.md`):
+- the screens of **SWEEP** (§1), **COMPRESSION** (§2) and **FLUSH** (§3);
+- each method's crowd filter (§5), printed beside it.
+
+The rules are as written in those sections, each with its named variants.
+- **Exploration only, on E** (2025-06-30 → 2026-05-29), BTC and ETH, from
+  WAVE-H's minute rows. FLUSH's calibration is on E's fills.
+- **Nothing on 2023–25, S, FRESH-2 or Binance is opened.** 2023–25 stays
+  the deciding sample of any later frozen test.
+
+**Fixed now:**
+- **Costs:** a round trip of 20 bps decides, the CFD firms' level; 10 bps
+  (Hyperliquid's own fees) is printed beside. The owner names their firm
+  later.
+- **Variants:** at most 6 named variants per idea, all printed.
+- **Lines printed beside:**
+  - delays of +15 and +60 min;
+  - an awake-hours line, 07–22 UTC;
+  - long and short apart;
+  - each half of E.
+- **Three nulls:**
+  - the 1/(k+1) win rate;
+  - a coin-flip direction at the same instants;
+  - the same side at random times in the same month.
+- **A screen passes** when its deciding line's mean R, net at 20 bps, is
+  at least +0.10 R **and** beats the same-side random-time null.
+  - FLUSH's pass says little: only about 45 events on E.
+  - A pass earns a frozen test, planned only then.
+- **Fidelity:** COMPRESSION prints about 10 example zones a coin, with
+  their dates and levels, for the owner to compare by eye before anything
+  is frozen.
+
+**Who:** SCREEN-1, a worker. One bench in the supervisor's scratch,
+read-only from the stores on F:. The repository is untouched.
+
 2026-12-02 (the supervisor — CARRY-H's PLAN REVIEW, KEPT AS EVIDENCE):
 **THE FRESH REVIEW REPRODUCES E EXACTLY AND FINDS THE CARRY THINNER STILL
 FOR A HAND TRADER, SO THE SHELVING STANDS.**
