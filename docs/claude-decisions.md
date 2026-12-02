@@ -1,5 +1,38 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-02 (the owner's ruling — TREND-D GETS A FROZEN TEST, TREND-H, ON
+THE UNOPENED 2020–26): **"yeah, why not, continue with this work, i agree
+with your recommendation let's proceed like that"** (choice (b) of
+SCREEN-3's result).
+
+**What is fixed now:**
+- **The rule:** SCREEN-3's line D exactly as screened. It is TREND-H's
+  deciding line.
+- **The decide sample:** Binance's hourly klines of the 17 coins,
+  2020-01-01 → 2026-10-31, opened by no test of this rule.
+- **The verdict's bar:** z ≥ 3.0, the error budget, since COMP-H already
+  used these years.
+- **The null:** free of hindsight, fixed before any look. Same side, at
+  random days from the entry day on.
+- **Beside:** V1, the literature's 10-day exit; it decides nothing.
+
+**The owner's question, to be answered with numbers in the plan:** open all
+the years at once, or in parts, "to keep possibility maybe after 2 year
+check to do some filter"? The plan compares:
+- all at once;
+- holding back the last 12 months for later filters;
+- an early stop after a first part.
+
+It gives each one's chance of a clear answer and recommends one. The owner
+then rules.
+
+**Who:** TREND-H-PLAN, a worker. Then the same lean path as COMP-H:
+1. the rules;
+2. the build and an independent checker;
+3. the freeze;
+4. one run;
+5. a Final review before the owner reads the verdict.
+
 2026-12-02 (the supervisor — SCREEN-3's RESULT): **TREND-D FAILS ITS FIXED
 BAR, BUT THE FAILING NULL CARRIES HINDSIGHT FOR THIS RULE. THE RULE ITSELF
 MADE +0.29 R A TRADE AFTER COSTS. WHETHER IT GETS A FROZEN TEST ON 2020
