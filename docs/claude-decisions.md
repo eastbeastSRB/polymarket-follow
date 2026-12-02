@@ -1,5 +1,64 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-02 (the supervisor — SCREEN-3's RESULT): **TREND-D FAILS ITS FIXED
+BAR, BUT THE FAILING NULL CARRIES HINDSIGHT FOR THIS RULE. THE RULE ITSELF
+MADE +0.29 R A TRADE AFTER COSTS. WHETHER IT GETS A FROZEN TEST ON 2020
+ONWARD IS THE OWNER'S CALL.**
+
+SCREEN-3 (Opus 5.5, xhigh; run 22:45–22:48Z;
+`docs/reviews/screen-3-2026-12-02.md`).
+- **Data:** Binance's hourly klines for the 17 coins, 2017-08 → 2019-12
+  only. 261 zips opened; the 1,362 of 2020 onward were never opened.
+- **Rules:** as fixed (decisions 2026-12-02, "TREND-D: A CHEAP SCREEN").
+
+**D:**
+- **The result:** 331 trades, **+0.29 R net of 20 bps** (SE 0.11 by day,
+  0.15 by month); win / loss / time 63 / 174 / 94. Costs are only 0.02 R,
+  since the stops are wide (median 14% of the price).
+- **Steady across the checks:**
+  - every entry time (00:00, 06:00 and 12:00: +0.25 to +0.26);
+  - halves +0.08 and +0.37;
+  - years: 2017 +0.58, 2018 +0.19, 2019 +0.31;
+  - long +0.19, short +0.38;
+  - 12 of 16 coins positive;
+  - without the best 2 weeks, +0.18.
+- **Coin flip at the same instants:** p 0.02; the flipped side gives −0.01.
+- **The bar's second condition fails:** the same-side, same-month
+  random-day null gives +0.63, an excess of −0.34 ± 0.08. **Verdict: FAIL.**
+
+**A post-run diagnostic, approved by the supervisor, decides nothing.**
+- **The null carries hindsight for a rule whose signal looks back 20 days
+  and whose trades last up to 30.**
+- **Its random days split two ways:**
+  - days before the entry day: **+1.06 R**;
+  - the entry day and after: **+0.12 R**.
+- **D is ahead of the hindsight-free half by +0.17 ± 0.09.**
+- SCREEN-1's null was fair, because its holds lasted hours.
+
+**Beside:**
+- V1, the literature's 10-day exit: +0.42, ahead of its own null by +0.08
+  ± 0.09.
+- V2 long only +0.15; V3 1:2 +0.21; V4 BTC and ETH only +0.38.
+
+**The supervisor** recomputed n, means, SEs, outcomes, years and sides from
+the trade list (`verify\SCREEN-3\check.out`): equal.
+
+**A lesson for every later screen** (and trading-lab's guard): **a
+same-month random-time null must draw only on or after the entry instant**
+when the signal looks back days and holds last days. Otherwise it scores
+hindsight.
+
+**The owner's choice:**
+- **(a)** close TREND-D as screened;
+- **(b)** a frozen test on the unopened 2020-01 → 2026-10, with:
+  - z ≥ 3.0 (the error budget);
+  - a hindsight-free null fixed before any look (the same side at random
+    days from the entry day on, within the month);
+  - V1 printed beside.
+
+**The supervisor recommends (b),** with its caveat stated: it rests on a
+post-run reading. The bench and the data exist, so it is about a day.
+
 2026-12-02 (the owner's rulings — TREND-D: A CHEAP SCREEN ON 2017–19
 ACROSS 17 COINS, ITS RULES FIXED BEFORE ANY RUN; BINANCE'S HOURLY KLINES
 APPROVED): **"ok, i agree, let's proceed as you suggested, download what
