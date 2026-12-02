@@ -13,7 +13,7 @@ outside the repository, all AI-compiled guides:
 - a 1H/15-min guide;
 - a general framework.
 
-The supervisor read them 17:58–18:10Z.
+The supervisor read them 17:57–17:59Z.
 - **Already measured by SCREEN-1 on E:**
   - a retest by a limit order (V4: +0.01 R);
   - the breakout bar's volume (beside: no help);
