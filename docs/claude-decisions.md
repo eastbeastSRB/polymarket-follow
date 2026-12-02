@@ -1,5 +1,45 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-02 (the owner's rulings — COMP-H's PLAN APPROVED, WITH BINANCE FROM
+2017-08): **"yeah i agree with your 3 recommendation, you can proceed with
+it.. but is maybe history from 2017-2019 is far away from current period
+and maybe it can't be relevant as data from last 5-6 years? i don't know,
+just asking, but you can do that, approve."**
+
+**The answers:**
+- **Q1 yes:** Binance's BTCUSDT and ETHUSDT files from 2017-08 (Binance's
+  first month) to 2019-12, the same source, checks and folder as the
+  approved 2020–23 files (Iron Rule 1).
+- **Q2 yes:** S to 2026-09-12 is in the decide sample.
+- **Q3 yes:** z 2.58 and B +0.15.
+- **The owner's question,** whether 2017–19 is still relevant, is answered
+  by a line fixed now. Beside the verdict, page 1 prints the deciding mean
+  on **2020 onward alone**, and on 2017–19 alone. If 2017–19 carries a
+  KEEP, page 1 says so in words. This decides nothing.
+
+**The owner's account:** a Finotive two-step Challenge, with a daily
+drawdown of 4.5% and a maximum of 9% (the owner confirms the rules page).
+
+**MT5's specification of BTCUSD and ETHUSD** (the owner's screenshots,
+2026-12-02):
+- **Commission:** 0.03% of the deal volume on each deal, in and out, so
+  0.06% a round trip.
+- **Spread:** floating; the charts are drawn on the bid.
+- **Contract:** 1 coin; volume 0.01 to 100 lots, in steps of 0.01.
+- **Margin:** 10% (1:10).
+- **Trading:** 24 hours, all seven days.
+- **Swap:** no swap rows are shown. The owner (19:20Z): "i have paid
+  'nightly fee' so am not charged for positions which are opened during
+  the nights." **The owner's swap is therefore zero.**
+
+**So the costs:**
+- A round trip is 6 bps of commission plus the spread (4.9–6.4 bps in the
+  rules page's snapshot): about 11–13 bps. **The deciding 20 bps is
+  conservative.** 10 bps stays beside.
+- The deciding line (20 bps plus the venue's funding, no swap) matches the
+  owner's account. The swap lines at 10, 20 and 30% a year stay beside as
+  reference, deciding nothing.
+
 2026-12-02 (the supervisor — COMP-H's PLAN FILED; FINOTIVE'S RULES
 CORRECTED FROM THEIR SOURCE): **D's frozen test is planned: about 1,015
 unopened trades, a clear answer 46% likely if E is right (67% with
