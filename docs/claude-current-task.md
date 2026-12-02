@@ -7,9 +7,9 @@ experiment (2026-11-12, tag `paper-freeze-1`) and MARKET-1 (2026-11-13,
 tag `market1-freeze-1`; 10:30Z). WAVE-H's one look said NOT SETTLED
 (2026-11-17). The polishing's exam is frozen (tag `polish-freeze-1`); its
 look 1 on FRESH was WITHHELD (2026-11-25), and look 2 is not built. COPY-H,
-copying the traders a frozen filter picks on Hyperliquid's history, is
-frozen (2026-11-30, tag `copyh-freeze-1`) and its step 1 runs: look 1 is
-due about 2026-12-02 (decisions 2026-12-01).** The plan is the plan page
+copying the traders a frozen filter picks on Hyperliquid's history (frozen
+2026-11-30, tag `copyh-freeze-1`), gave look 1 on E: DROP (2026-12-02), and
+its Final review says the verdict stands.** The plan is the plan page
 (docs/claude-master-plan.md); what exists is architecture.
 
 The supervisor is one long-lived chat whose state and method live in its own
@@ -44,8 +44,7 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
     (2026-11-28; a silent memory fault in the twin was caught and the twin
     alone rebuilt); its store closure `31faeb25…3a27`;
   - **the rehearsal on E passed** (2026-11-28, `c291032`:
-    `copyh/rehearsal.json`, `copyh/calibration.json`); no outcome of E has
-    been seen;
+    `copyh/rehearsal.json`, `copyh/calibration.json`);
   - **the values are set** (`2e6d9fb`): the settlement mark 60 minutes,
     the worker heap 20 GB, the caps 13,000,000 and 8,500,000;
   - **every phase fits** in memory at S's and FRESH-2's real size with the
@@ -55,10 +54,15 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
     GB (`1409e1a`);
   - **frozen:** `copyh/FROZEN.sha256`, 128 files, `68e8cd9d…a313`, commit
     `b7f4617`, tag `copyh-freeze-1`;
-  - **step 1 runs** (since 2026-11-30 17:00Z): E's store built once more
-    equals the rehearsal's record, its integrity passed, the engine runs;
-    its runs, memory and holds are in the supervisor's HANDOVER and
-    `workers\COPYH-STEP1\progress.md`.
+  - **look 1 on E: DROP** (step 1 2026-11-30 17:00Z → 2026-12-02 07:22Z;
+    decisions 2026-12-02; `docs/reviews/copyh-look1-2026-12-02.md`):
+    - MAIN: 1,748,569 copies of 120,027 traders;
+    - −39.1 ± 5.1 bps a copy on the money, −11.8 ± 2.7 on the edge over
+      the market;
+    - at no delay too, and on every line beside it;
+    - the Final review with independent code: the verdict stands;
+    - look 1's files are in `F:\polymarket-follow-research\COPY-H\look1\`
+      (`result.json` `c0dbe60d…df3a`).
 - **The operating budget is 250 weighted tokens a minute, all callers
   together, never more than 30 in a burst** (decisions 2026-11-07). The
   research programs read only local files.
@@ -67,19 +71,21 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
 
 ## Next up — IN ORDER
 
-1. **COPY-H's step 1, running** (rules.md C15): `node dist\copyh.js step1`
-   from a `git archive` of the tag (with the tag fetched into its own
-   `.git`: the gate reads the list at the tag). Its output is **look 1**:
-   MAIN's verdict on E, due about 2026-12-02. **No build, test or other
-   heavy run on the machine during a step**; nothing starts in
-   02:30–06:00Z or 10:25–11:15Z. **Then look 1's report and its Final
-   review with independent code, before the owner reads the verdict**
-   (rules.md C15); then it is recorded (decisions, this file, the plan
-   page).
-2. **The owner's filter rounds on E** (`tries`, `choice`), then **step 2 on
-   S** (December 2026), then **FRESH-2** after 2027-05-17. After step 2 no
-   new research is built unless a frozen test has said a clear yes (the
-   stop rule, WORKFLOW).
+1. **The owner's filter rounds on E** (rules.md C14; they run whatever
+   look 1 says). Explore E's priced copies by the covariates. Then at most 3
+   rounds of 8, 6 and 4 tries, each `copyh/tries.json` committed before it
+   runs. Then `choice` (a try qualifies at m − 2.99·SE > 0 and
+   m′ − 2.99·SE′ > 0), then the rounds' freeze (`--rounds`, with
+   `copyh/look1.sha256`).
+2. **Step 2 on S** (December 2026), from a `git archive` of the rounds'
+   tag with the tag fetched into its own `.git` (the gate reads the list at
+   the tag). It confirms the chosen tries and prints MAIN's look 2 "after
+   the verdict". **No build, test or other heavy run during a step;**
+   nothing starts in 02:30–06:00Z or 10:25–11:15Z. Its Final review comes
+   first, with a stratified sample of open, crossing and settled copies.
+   **After step 2, no new research is built unless a frozen test has said
+   a clear yes** (the stop rule, WORKFLOW; the owner may rule on it then).
+   FRESH-2 runs after 2027-05-17.
 3. **What comes after COPY-H** (decisions 2026-12-01, the owner's
    agreement): nothing new is downloaded or built until step 2 is done.
    Then the counting step, then new coins if the counts allow. The

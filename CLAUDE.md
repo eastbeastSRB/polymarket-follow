@@ -53,7 +53,8 @@ frozen 2026-11-20 with tag `polish-freeze-1`), run by hand; COPY-H a
 sixth, `dist/copyh.js` (`coins`, `count`, `build`, `integrity`,
 `reproduce`, `step1`, `tries`, `choice`, `step2`, `fresh2`; built by
 2026-11-27, rehearsed on E 2026-11-28, frozen 2026-11-30 with tag
-`copyh-freeze-1`; decisions 2026-11-25 to 2026-12-01);
+`copyh-freeze-1`, its look 1 DROP 2026-12-02; decisions 2026-11-25 to
+2026-12-02);
 no Turborepo, web, api or shared package yet — decisions 2026-11-11,
 COLLECTOR-BUILD's technical calls; 2026-11-12, PAPER-BUILD's; 2026-11-13,
 MARKET-BUILD's; 2026-11-14/16, WAVE-H-BUILD's and WAVE-H-FIX's; 2026-11-18,

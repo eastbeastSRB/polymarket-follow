@@ -1,5 +1,95 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-02 (the supervisor — COPY-H's LOOK 1 ON E: DROP; ITS FINAL REVIEW
+WITH INDEPENDENT CODE: THE VERDICT STANDS): **COPYING MAIN's TRADERS
+LOSES. AN EDGE OF +10 BPS A COPY IS RULED OUT ON BOTH READINGS, SO COPYING
+MAIN'S WAY IS CLOSED ON BOTH VENUES (rules.md C0).**
+
+**Step 1 ended with exit 0 at 07:22:10Z** (COPYH-STEP1; decisions
+2026-12-01 for its first half). The supervisor hashed look 1's files:
+- `result.json` `c0dbe60d…df3a`;
+- `report.json` `19945c0a…2e54`;
+- `positions.jsonl.gz` `6a3ab745…d60a`, 6,855,950 lines.
+
+How the engine ran:
+- every engine phase ran twice, each held equal by SHA-256, with no exit 7;
+- 120 runs; one 0xC0000005 incident (BUILD b084), whose unchanged rerun
+  passed;
+- one planned stop by the RESULT guard;
+- the peak commit was 34.1 of 35.7 GB.
+
+**Look 1** (C12, z = 2.81). MAIN's set on E: 1,748,569 copies, 838
+unpriced (0.048%), 120,027 traders, 333 days.
+- **The money:** m = −39.08 bps a copy, SE 5.11, so m + z·SE = −24.7.
+- **The edge over the market:** m′ = −11.82, SE′ 2.66 (the day's; the
+  week's is 2.44), so m′ + z·SE′ = −4.4.
+- The matched null's d is +0.4 ± 2.5.
+- The sign checks are all negative: traders −97.0, days −28.8, without
+  thin legs −38.8.
+- **The sentence:** "Drop: m + z·SE = -24.7 bps a copy on the money and
+  m′ + z·SE′ = -4.4 on the edge over the market, both below the +10 bps
+  line."
+
+**It is not the delay, a few days or a few traders:**
+- DELAY0 (the trader's own minute) gives −38.5;
+- without the best days −40.4; without the top ten −39.6;
+- the event level gives −49.2 over 383,428 events.
+
+**Every line beside it loses on both readings:**
+
+| Line | Money | Edge |
+|---|---|---|
+| TEN | −35.2 | −13.2 |
+| BROAD | −25.1 | −13.3 |
+| DAY | −55.7 | −10.0 |
+| RANK (the top fifth by their last 12 weeks' copies) | −48.8 | −9.5 |
+| STOP2 | −17.7 | |
+| DAYS7 | −28.4 | |
+
+The report is `docs/reviews/copyh-look1-2026-12-02.md`.
+
+**The Final review with independent code** (C15; COPYH-LOOK1-REVIEW,
+Sonnet 5.5, max, 07:24–08:51Z;
+`docs/reviews/copyh-look1-review-2026-12-02.md`): **the verdict stands.**
+- Its code shares nothing with the engine. It read the kit's `returns`,
+  `panel`, `nulls` and `costs` as the spec only, never `stats.mjs` or the
+  engine.
+- **A, the statistic:** 498 numbers, 0 differences, the largest relative
+  gap 2.1e-13.
+- **B, the raw layer:** all 8,845 of E's raw files equal to the store's
+  counts. 200 random copies re-priced from the raw files: 200 of 200 equal
+  within 1e-6 bps, and x′ 199 of 199. B′: 30 unpriced copies are unpriced
+  in its pricing too.
+- **C, membership:** 20 of 20 pass, with the label and habits read as
+  data.
+- **d:** exact on 12 of 30, and within 0.093 bps on the other 18, against
+  a 14.35 bps margin.
+- **The supervisor's checks:** the files' hashes, and the two bounds
+  (−24.731, −4.353) from `result.json`.
+
+**Notes recorded from the review** (decisions only; the rules are frozen):
+1. 40 pairs of copies share an id: FLIPs of one account and coin in one
+   millisecond, opposite directions. Both are counted, as the rules count
+   every entry.
+2. C9 pins neither whether consecutive taker pairs may overlap nor the
+   median of an even count of minutes. The engine reads both the natural
+   way (pairs may overlap; the even median is the mean of the middle two).
+   It is the only one of six readings that fits 200 of 200 copies.
+3. **Before step 2's Final review:** a stratified sample of about 40 open,
+   crossing and settled copies, the paths the 200 did not reach (0.57% of
+   copies). Not needed for this verdict.
+
+**What follows** (C0, C14):
+- The rounds run whatever look 1 says: at most 3 rounds of 8, 6 and 4
+  tries on E's priced copies. A try qualifies only at m − 2.99·SE > 0 and
+  m′ − 2.99·SE′ > 0.
+- Step 2 on S confirms the at most two chosen tries, and prints MAIN's
+  look 2 marked "after the verdict".
+- **The stop rule** binds after step 2 (decisions 2026-12-01, the owner's
+  agreement on what comes after COPY-H).
+- COPY-H decides nothing for the paper experiment or MARKET-1. Their looks
+  of 2026-12-19 run as frozen.
+
 2026-12-01 (the owner's agreement on what comes after COPY-H, after
 NEXT-IDEAS): **NOTHING NEW IS DOWNLOADED OR BUILT UNTIL COPY-H's DECEMBER
 WORK IS COMPLETE; THEN THE COUNTING STEP, AND THE ARCHIVE'S UNOPENED MONTHS
