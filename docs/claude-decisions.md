@@ -1,5 +1,76 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-03 (the supervisor — TREND-H's VERDICT: TOO FEW TO TELL; THE FINAL
+REVIEW SAYS IT STANDS): **TREND-D EARNED +0.17 R A TRADE AFTER COSTS OVER
+1,969 UNOPENED TRADES (2020-01 → 2026-10). THAT IS POSITIVE, BUT SHORT OF
+THE STRICT BAR. AN EDGE AS LARGE AS THE SCREEN'S IS NOT RULED OUT EITHER.**
+
+**The looks.** Both programs ran each look at the freeze (`d18d1a6`, tag
+`trendh-freeze-1`).
+- **Check 5:** 7 hourly moves over 30%, all small coins; accepted as
+  listed.
+- **Look 1** (2020–22, 00:40:43–00:40:45Z): CONTINUE. n 881, m +0.262, SE
+  0.095 (G 36), m + 3·SE +0.547.
+- **Look 2** (2020-01 → 2026-10, 00:41:06–00:41:11Z): **TOO FEW TO TELL.**
+  n 1,969, m **+0.168** R net of 20 bps, SE 0.074 (by month, G 81);
+  m − 3·SE −0.055 (KEEP missed) and m + 3·SE +0.391 (DROP missed).
+- The build and the checker are equal in every trade at both looks. So is
+  the supervisor's comparison (`verify\TREND-H\compare-look1.out`,
+  `compare-look2.out`).
+- **The reports:** `docs/reviews/trend-h-look1-2026-12-03.md` and
+  `trend-h-run-2026-12-03.md`.
+
+**Beside, deciding nothing:**
+- **Long +0.31 ± 0.12 (1,122 trades); short −0.02 ± 0.10 (847).**
+- **Years:** 2020 +0.45, 2021 +0.33, 2022 −0.06, 2023 +0.12, 2024 +0.03,
+  2025 +0.06, 2026 +0.24. Halves +0.24 and +0.10.
+- **Every entry hour holds:** +0.18 at 00:00, +0.21 at 06:00, +0.20 at
+  12:00.
+- **16 of 17 coins are positive;** BTC and ETH alone give +0.435 ± 0.134.
+- **V1, the literature's 10-day exit:** +0.29 ± 0.12. The hindsight-free
+  excess is +0.12 ± 0.07. 40 bps gives +0.15.
+- **The path:**
+  - the marked drawdown is 80.4 R, and the worst day −26.5 R (the fall on
+    2021-09-07 UTC);
+  - up to 17 trades are open at once, all on one side;
+  - so Finotive's 9% limit is reached at 0.11% risk a trade, and its 4.5%
+    daily limit at 0.17%;
+  - about 24 trades a month.
+
+**The Final review** (TRENDH-FINAL, Opus 5.5, max, 00:42–00:59Z;
+`docs/reviews/trend-h-final-review-2026-12-03.md`): **stands.**
+- **Three programs:** the build, the checker and its own code agree bit for
+  bit on every trade of both looks; 64 trades were re-priced from the raw
+  files.
+- **The freeze held:** the tag at HEAD through both runs, every hash
+  matching, and look 2 after look 1's CONTINUE at the same commit.
+- **No leak.** The µs stamps, XMR's end, the gaps and the jumps are all
+  clean.
+- **TOO FEW TO TELL holds:**
+  - at any cost from 0 to 117 bps;
+  - under clusters by week, two months, quarter or year, and Newey–West.
+- **Clusters by entry day, or none, would have said KEEP.** Both treat
+  overlapping multi-week trades on the same side as independent; the month
+  clusters fixed before any look are the right reading.
+- **N1:** the build's SEs follow `lib.clusterSE`'s summing order, at most
+  1.1e−16 from R5's wording. **The supervisor rules this no disagreement
+  under R14:** rounding far below every tolerance, which changes no number
+  and no decision. Record it, and fix the order in the next test's rules.
+- **N2:** the worst day is named 2021-09-07 (the mark is 2021-09-08 00:00Z).
+
+**What it means:**
+- **The daily 20-day breakout, taken mechanically on these 17 coins, earned
+  a positive average after costs in 2020–26.** At this strict standard and
+  this noise it is not proven; neither is it refuted.
+- **The edge lived in the longs and the early years, and the shorts earned
+  nothing.**
+- **As traded, the 17 coins move together:** an 80 R drawdown makes the
+  rule impractical at a prop firm's risk per trade without a portfolio
+  limit. Such a limit is a new rule and needs data no test has opened.
+
+**The years 2017-08 → 2026-10 of these 17 coins are now opened for this
+rule.** What follows is the owner's call.
+
 2026-12-03 (the supervisor — TREND-H FROZEN, tag `trendh-freeze-1`): **THE
 PROGRAM, ITS INDEPENDENT CHECKER AND THE DATA MANIFEST ARE FIXED BY HASH.
 THE TWO LOOKS FOLLOW.**
