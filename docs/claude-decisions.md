@@ -1,5 +1,28 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-03 (the owner's rulings — TREND-N NOT RUN; A RESEARCH ROUND ON
+OTHER MARKETS' DAILY HISTORY): **"yes, start the research round now, why
+not, let's continue our work."** That answers the supervisor's proposal to
+skip TREND-N and screen TREND-D on other markets.
+- **TREND-N is not run** (the plan gate). Its plan stays as evidence, and
+  the 13 coins stay unopened.
+- **MKT-DATA,** a research worker, compares free public sources of long
+  daily history for the markets Finotive lists: currencies, stock indices,
+  metals and energy. It looks at:
+  - coverage, by instrument and years;
+  - quality: gaps, errors, how futures are joined;
+  - terms of use;
+  - access from JavaScript;
+  - the match to Finotive's symbols.
+- **Web pages and documentation only.** At most one small sample file per
+  source (under 1 MB) to confirm its format and dates, kept in scratch:
+  no returns, no analysis. Downloading any history waits for the owner's
+  yes on the report (Iron Rule 1).
+- **The owner's nightly fee covers every market,** not only crypto: their
+  swap is zero on currencies, indices and metals too. Those instruments'
+  MT5 specifications differ from crypto's; the owner will send them when
+  needed.
+
 2026-12-03 (the supervisor — TREND-N's PLAN: IT CANNOT ANSWER; NOT RUN
 WITHOUT THE OWNER): **THE 13 NEW COINS SHARE TREND-H's MONTHS, AND CRYPTO
 MOVES TOGETHER MONTH BY MONTH. THE TEST WOULD END "TOO FEW TO TELL" ABOUT 9
