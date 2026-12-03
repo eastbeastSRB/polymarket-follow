@@ -1,5 +1,51 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-03 (the supervisor — TREND-N's PLAN: IT CANNOT ANSWER; NOT RUN
+WITHOUT THE OWNER): **THE 13 NEW COINS SHARE TREND-H's MONTHS, AND CRYPTO
+MOVES TOGETHER MONTH BY MONTH. THE TEST WOULD END "TOO FEW TO TELL" ABOUT 9
+TIMES IN 10.**
+
+TREND-N-PLAN (Opus 5.5, max; started 01:40Z, reported by 02:17Z;
+`docs/reviews/trend-n-plan-2026-12-03.md`, commit `a0e4d14`).
+- **Outcome-free on the 13 coins:** only counts were taken (5,941
+  signals). That means about 1,220 D trades and 640 F3 trades. All 891
+  zips match `manifest-h1b.tsv`.
+- **The gate:**
+  - z is 3.21 for each of two lines, splitting the 3.0 budget, with B at
+    +0.30.
+  - As an independent sample: KEEP 13% (D) and 25% (F3) at TREND-H's
+    edge; too few to tell 82% and 73%.
+  - **Counting the months shared with TREND-H, too few to tell is 86–95%
+    (D) and 76–94% (F3) for any true edge from 0 to +0.30.**
+- **Why:** two groups of the 17 coins have monthly means correlated
+  **0.72**; the supervisor recomputed 0.724 from TREND-H's trades
+  (`verify\TREND-H\month-corr.out`). More coins add trades, not months:
+  with unlimited coins over these 78 months, D's SE cannot fall below
+  about 0.065.
+- **The plan's other rulings, kept for if it ever runs:**
+  - F3's same-close ties go in a seeded random coin order. A spread
+    snapshot carries hindsight: on the 17, the spread order lifted F3's t
+    to the 94th percentile of random orders.
+  - One look.
+- **Its idea:** the same rule on Finotive's other markets (currencies,
+  indices, metals), with decades of daily prices and so hundreds of
+  independent months. A cheap screen first, and the owner's yes for the
+  data.
+
+**The supervisor's recommendation: do not run TREND-N.** By the plan gate
+(the owner's rule, 2026-11-25), a test is built only when a clear answer is
+more likely than not. The plan stays complete as evidence, and the 13 coins
+stay unopened for a rule whose trades last hours or days.
+- SCREEN-4's bench is copied to a durable folder,
+  `workers\SCREEN-4\bench\` (`bench.sha256`, 17 files).
+- **Three lessons go into code-rules:**
+  - new coins over the same months are not independent;
+  - a snapshot carries hindsight;
+  - write a statistic's summing order as the library has it.
+
+**The owner decides:** run TREND-N anyway, or not (recommended). Then
+whether to screen the other-markets idea.
+
 2026-12-03 (the supervisor — SCREEN-4's RESULT): **THE CAP OF 5 OPEN
 POSITIONS (F3) GOES TO THE NEW COINS' FROZEN TEST BESIDE TREND-D, BY THE
 FIXED RULE.**

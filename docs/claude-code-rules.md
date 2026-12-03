@@ -280,6 +280,18 @@ The supervisor owns this file (CLAUDE.md, WHO EDITS WHICH DOC).
   (COMP-H's R7) collapse into one cluster for weeks-long trades across
   many coins (199 of 200 simulated runs). Clusters by calendar month of
   entry fit them.
+- **New coins over the same months are not an independent test** of a
+  rule whose trades last weeks (TREND-N-PLAN, 2026-12-03). Two groups of
+  TREND-H's 17 coins have monthly means correlated 0.72. More coins add
+  trades, not months, so the SE has a floor set by the months. Count the
+  months first.
+- **A price or spread snapshot taken today carries hindsight** into a test
+  of past years (TREND-N-PLAN): it tracks each coin's later results. Order
+  or select by a rule from before the test period, or by a seeded random
+  draw.
+- **Write a statistic's summing order as the library computes it**
+  (TRENDH-FINAL N1), or give the checker a tolerance for statistics
+  (1e−12). Rounding at 1e−16 is not a disagreement.
 
 ## This machine (Windows, Git Bash)
 
