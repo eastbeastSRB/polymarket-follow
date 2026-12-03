@@ -1,0 +1,231 @@
+{
+ "what": "TREND-H check 1 (rules.md R14): the plan's outcome-free counts (trend-h-plan-2026-12-02.md, section 4). Made by TRENDH-BUILD's make-ref.mjs.",
+ "source": {
+  "file": "C:/Users/grozd/AppData/Local/Temp/claude/2256ffbe4c0a36f2/9cbe93cb-5fba-423e-b557-5312fd58a0a7/scratchpad/TREND-H-PLAN/out/decide-counts.json",
+  "sha256": "5441f2bbb79ebde6459f908a09c6f9fcefaed85d97914333f091df448886faea"
+ },
+ "explained": [
+  "coins.XMR.missingDays: 0 from the plan's section 4.1 (\"no missing day\"); decide-counts.json's -1 is its script's rounding of XMR's range to 1,511 days while 2024-02-20 has hours (approved by the supervisor, 2026-12-03).",
+  "look1: from the plan's section 4.7 (look1.mjs's printed line; not in decide-counts.json).",
+  "files.to201912 (261: decisions 2026-12-02, SCREEN-3's result) and files.to202212 (873: the plan's section 7)."
+ ],
+ "files": {
+  "all": 1623,
+  "to201912": 261,
+  "to202212": 873
+ },
+ "units": {
+  "msFiles": 1271,
+  "usFiles": 352
+ },
+ "cacheEqual": 17,
+ "coins": {
+  "BTC": {
+   "files": 111,
+   "rowsDecide": 59873,
+   "usRows": 16056,
+   "missingHours": 31,
+   "missingDays": 0,
+   "offHourDecide": 0,
+   "merged": 0
+  },
+  "ETH": {
+   "files": 111,
+   "rowsDecide": 59873,
+   "usRows": 16056,
+   "missingHours": 31,
+   "missingDays": 0,
+   "offHourDecide": 0,
+   "merged": 0
+  },
+  "BNB": {
+   "files": 108,
+   "rowsDecide": 59873,
+   "usRows": 16056,
+   "missingHours": 31,
+   "missingDays": 0,
+   "offHourDecide": 0,
+   "merged": 0
+  },
+  "XRP": {
+   "files": 102,
+   "rowsDecide": 59873,
+   "usRows": 16056,
+   "missingHours": 31,
+   "missingDays": 0,
+   "offHourDecide": 0,
+   "merged": 0
+  },
+  "LTC": {
+   "files": 107,
+   "rowsDecide": 59873,
+   "usRows": 16056,
+   "missingHours": 31,
+   "missingDays": 0,
+   "offHourDecide": 0,
+   "merged": 0
+  },
+  "TRX": {
+   "files": 101,
+   "rowsDecide": 59873,
+   "usRows": 16056,
+   "missingHours": 31,
+   "missingDays": 0,
+   "offHourDecide": 0,
+   "merged": 0
+  },
+  "ETC": {
+   "files": 101,
+   "rowsDecide": 59873,
+   "usRows": 16056,
+   "missingHours": 31,
+   "missingDays": 0,
+   "offHourDecide": 0,
+   "merged": 0
+  },
+  "XMR": {
+   "files": 60,
+   "rowsDecide": 36236,
+   "usRows": 0,
+   "missingHours": 31,
+   "missingDays": 0,
+   "offHourDecide": 0,
+   "merged": 0
+  },
+  "ZEC": {
+   "files": 92,
+   "rowsDecide": 59873,
+   "usRows": 16056,
+   "missingHours": 31,
+   "missingDays": 0,
+   "offHourDecide": 0,
+   "merged": 0
+  },
+  "DASH": {
+   "files": 92,
+   "rowsDecide": 59873,
+   "usRows": 16056,
+   "missingHours": 31,
+   "missingDays": 0,
+   "offHourDecide": 0,
+   "merged": 0
+  },
+  "LINK": {
+   "files": 94,
+   "rowsDecide": 59873,
+   "usRows": 16056,
+   "missingHours": 31,
+   "missingDays": 0,
+   "offHourDecide": 0,
+   "merged": 0
+  },
+  "BCH": {
+   "files": 84,
+   "rowsDecide": 59873,
+   "usRows": 16056,
+   "missingHours": 31,
+   "missingDays": 0,
+   "offHourDecide": 0,
+   "merged": 0
+  },
+  "IOST": {
+   "files": 92,
+   "rowsDecide": 59873,
+   "usRows": 16056,
+   "missingHours": 31,
+   "missingDays": 0,
+   "offHourDecide": 0,
+   "merged": 0
+  },
+  "ALGO": {
+   "files": 89,
+   "rowsDecide": 59873,
+   "usRows": 16056,
+   "missingHours": 31,
+   "missingDays": 0,
+   "offHourDecide": 0,
+   "merged": 0
+  },
+  "BAT": {
+   "files": 92,
+   "rowsDecide": 59873,
+   "usRows": 16056,
+   "missingHours": 31,
+   "missingDays": 0,
+   "offHourDecide": 0,
+   "merged": 0
+  },
+  "ONT": {
+   "files": 101,
+   "rowsDecide": 59873,
+   "usRows": 16056,
+   "missingHours": 31,
+   "missingDays": 0,
+   "offHourDecide": 0,
+   "merged": 0
+  },
+  "CHZ": {
+   "files": 86,
+   "rowsDecide": 59873,
+   "usRows": 16056,
+   "missingHours": 31,
+   "missingDays": 0,
+   "offHourDecide": 0,
+   "merged": 0
+  }
+ },
+ "signals": {
+  "all": 8692,
+  "long": 4723,
+  "short": 3969,
+  "byYear": {
+   "2020": 1279,
+   "2021": 1264,
+   "2022": 1204,
+   "2023": 1376,
+   "2024": 1321,
+   "2025": 1185,
+   "2026": 1063
+  },
+  "byYearLong": {
+   "2020": 923,
+   "2021": 821,
+   "2022": 447,
+   "2023": 794,
+   "2024": 766,
+   "2025": 530,
+   "2026": 442
+  },
+  "byCoin": {
+   "BTC": 581,
+   "ETH": 563,
+   "BNB": 514,
+   "XRP": 483,
+   "LTC": 477,
+   "TRX": 510,
+   "ETC": 503,
+   "XMR": 323,
+   "ZEC": 532,
+   "DASH": 503,
+   "LINK": 554,
+   "BCH": 490,
+   "IOST": 517,
+   "ALGO": 544,
+   "BAT": 520,
+   "ONT": 530,
+   "CHZ": 548
+  },
+  "pastEnd": 138,
+  "hourMissing": 0,
+  "span20Not20": 0,
+  "atrZero": 0,
+  "wideShort": 183,
+  "wideLong": 1
+ },
+ "look1": {
+  "all": 3747,
+  "long": 2191,
+  "pastEnd": 101,
+  "wide": 155
+ }
+}
