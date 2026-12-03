@@ -1,5 +1,95 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-03 (the owner's ruling and the supervisor's — SCREEN-6 YES, ITS
+RULES FIXED BEFORE ANY LOOK; THE DOWNLOAD'S RETRY RULE, CORRECTING THE
+ENTRY BELOW):
+
+**The owner (~10:35Z):** "yes, prepare SCREEN-6 after SCREEN-5, if you
+think they are cheaply but maybe can have an impact, let's do that also."
+
+**Why these four lines:**
+- They need only the daily bars already downloading: no new data, no new
+  approval.
+- Each is a classic with a long public record. The crypto ideas do not
+  travel:
+  - **the waves:** currencies and indices publish no liquidation data;
+  - **carry:** the owner's nightly fee sets the swap to 0 both ways, so
+    carry earns nothing on this account.
+
+**SCREEN-6, fixed now, before any file is opened.** Everything not
+stated here is SCREEN-5's:
+- the explore years only (to 2012-01-01), and nothing dated 2012 or later
+  read for outcomes;
+- the bars, ATR(20), R, entry at the next trading day's open;
+- costs: 5 bps deciding, 10 beside;
+- the month-clustered SE.
+
+**The four lines, each judged alone:**
+1. **TREND-50:** D with the breakout over the **50** prior closes instead
+   of 20, all else unchanged, on the 44 instruments.
+2. **TREND-100:** the same with the **100** prior closes.
+3. **IDX-DIP**, a pullback in an uptrend. The 5 indices (US500, US100,
+   UK100, FRA40, JPN225), long only.
+   - **The signal:** close(d) is below each of the 5 prior closes and
+     above the simple mean of the 200 closes ending at d.
+   - **The exit:** the close of the first trading day, counted from the
+     entry day, whose close is above the simple mean of the 5 closes
+     ending that day; at the latest, the close of the 10th trading day
+     (the entry day is the 1st).
+   - No stop; one position per index.
+4. **IDX-TOM**, the turn of the month. The 5 indices, long only.
+   - **Entry:** at the open of each month's last trading day.
+   - **Exit:** at the close of the next month's 3rd trading day.
+   - No stop.
+
+**R for the two index lines:** the net move divided by 2·ATR(20) on the
+day before entry, the same unit as D's.
+
+**The null, per line:** the same side and the same exit rule, from a
+random trading day within the 30 calendar days from the real entry day
+(as SCREEN-5).
+- For IDX-TOM, that is a hold of the same 4 trading days.
+- For the index lines, this null is also "being long anyway".
+
+**Pass, per line:** m ≥ +0.10 R **and** m beats its null, with at least
+200 trades.
+
+**Beside, deciding nothing:**
+- 10 bps;
+- by decade;
+- per instrument class (the trend lines) or per index;
+- long/short (the trend lines);
+- F3's cap of 5 (the trend lines);
+- a 2·ATR stop on IDX-DIP and IDX-TOM.
+
+**After the screen:**
+- A passing line goes to a frozen test on 2012-01 → 2026-12. Its plan
+  sets z for the 5 lines tried on these years (D and these 4).
+- **Who:** after SCREEN-5, reusing its bench. It is SCREEN-5's worker if
+  its context allows, else a fresh one.
+
+**The download's retry rule** (`verify\DUKASCOPY\fetch-day.cjs`,
+correcting the entry below, which gave 15, 30, then 60 min after a 503):
+- **What was found:** about half the requests fail at random (503, connect
+  timeouts, resets, a TLS error), and the same file passes a minute
+  later. USA500 1982 failed at 09:12, 09:28 and 09:29Z, then passed at
+  09:31Z.
+- **The datafeed's name is DNS-balanced** (→ datafeed.cloud.dukascopy.com
+  → datafeed.66proxymity88.net) over 194.8.15.180, 16.62.187.25 and
+  16.62.244.190, and all three fail at times.
+- **The script now:**
+  - rotates over those addresses, with TLS checked against
+    datafeed.dukascopy.com;
+  - retries the same file a minute later;
+  - pauses 30 min after five failures in a row, an hour after a 429;
+  - stops after fifteen failures in a row;
+  - waits 30 s after each file (the approved pace) and makes one request
+    at a time, never in parallel;
+  - logs a 404 or an empty 200 as a MISS.
+- **A bug of the supervisor's, fixed:** Node's global agent has a 5 s
+  socket timeout, which cut slow answers short. The script now uses its
+  own connection with a 120 s timeout.
+
 2026-12-03 (the supervisor — MT5's SPECIFICATIONS OF EURUSD, XAUUSD, US100
 AND US500; THE DOWNLOAD RETRIES A 503 SOONER):
 

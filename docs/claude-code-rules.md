@@ -512,3 +512,12 @@ The supervisor owns this file (CLAUDE.md, WHO EDITS WHICH DOC).
   (COLLECTOR-BUILD, 2026-11-11).
 - **Never dump window titles or the screen in a test:** they leak the owner's
   private window names (R4, 2026-11-06).
+- **Node's global HTTP agent has a 5 s socket timeout** (keep-alive is on by
+  default since Node 19). A `req.setTimeout(ms, cb)` listener therefore also
+  fires on that 5 s timeout, before the socket connects, and slow answers
+  are cut short. For a long request, pass `agent: false` and
+  `timeout: <ms>` in the options and handle the `timeout` event (the
+  supervisor's Dukascopy download, 2026-12-03).
+- **Node's `dns.resolve*` can fail here with ECONNREFUSED** (its DNS server
+  is 127.0.0.1) while `dns.lookup` (the OS resolver) works. Use `lookup`
+  (2026-12-03).
