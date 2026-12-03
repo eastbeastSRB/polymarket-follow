@@ -1,5 +1,44 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-03 (the supervisor — SCREEN-4's RESULT): **THE CAP OF 5 OPEN
+POSITIONS (F3) GOES TO THE NEW COINS' FROZEN TEST BESIDE TREND-D, BY THE
+FIXED RULE.**
+
+SCREEN-4 (Opus 5.5, xhigh; run 01:35:35–01:35:40Z;
+`docs/reviews/screen-4-2026-12-03.md`).
+- **The data:** the 17 coins, 2017-09 → 2026-10, opened before for this
+  rule. h1b, the new coins' folder, was never opened: two locks in the
+  reader's gate, tested.
+- **First, the proof:** D reproduced TREND-H's 1,969 look-2 trades row by
+  row, V1's 1,840, and SCREEN-3's 331.
+
+**The lines** (t = m ÷ SE by entry month):
+
+| Line | n | m (R, net 20 bps) | t | Marked drawdown | Finotive's risk a trade at 9% |
+|---|---|---|---|---|---|
+| D | 2,308 | +0.179 | 2.71 | 80.4 R | 0.11% |
+| F1 long only | 1,389 | +0.279 | 2.55 | 82.3 R | 0.11% |
+| F2 BTC regime | 1,587 | +0.191 | 1.98 | 127.9 R | 0.07% |
+| **F3 cap of 5 open** | 920 | +0.211 | **2.91** | **32.7 R** | **0.28%** |
+| F4 V1's exit | 2,137 | +0.314 | 2.89 | 107.3 R | 0.08% |
+
+- **F3 wins by the fixed rule:** the largest t, and above D's.
+  - At 0.28% risk a trade, its paper return is +0.49% a month (D's
+    +0.42%).
+  - Its worst day is −5.7 R, against D's −26.5.
+- **A caution on F3:** its slots went in TREND-H's coin order (BTC first).
+  It kept 82–85% of BTC's and ETH's trades, which were D's best coins, but
+  only 14–25% of the last coins'. So the new coins' order must be fixed
+  by a rule before their data is opened.
+- **The winner of four on opened years is flattered.** The frozen test on
+  the 13 new coins is the real test.
+- **The supervisor** recomputed n, m, SE and t of all five lines from the
+  trade list (`verify\SCREEN-4\check.out`): equal.
+- **SCREEN-4's question on power:** at about 8 trades a month, the new
+  coins may give F3 only about 500 trades (t ≈ 2.1 at the same edge).
+  The plan must compute P(KEEP) from listing months alone, and tell the
+  owner before anything is built if a clear answer is unlikely.
+
 2026-12-03 (the owner's rulings — TREND-D ON NEW COINS; FILTERS EXPLORED
 ON THE OPENED 17; BINANCE'S HOURLY KLINES FOR THE NEW COINS APPROVED):
 **"but we can do test on new coins as you recommended, continue with that
