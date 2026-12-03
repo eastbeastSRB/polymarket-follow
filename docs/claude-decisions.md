@@ -1,5 +1,56 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-03 (the supervisor — MKT-DATA's REPORT: DUKASCOPY IS THE ONE FREE
+SOURCE OF LONG DAILY OHLC; THE OWNER'S APPROVALS ARE NEEDED BEFORE ANY
+DOWNLOAD): MKT-DATA (Opus 5.5, xhigh, 03:03–07:58Z, with about 4.5 h
+waiting on a browser approval overnight;
+`docs/reviews/mkt-data-2026-12-03.md`).
+
+**The findings, each from the source's own pages, dated 2026-12-03:**
+- **Dukascopy** (a Swiss bank's free price feed; no account, no key) is
+  the only free source found with long daily open, high, low and close
+  for most of Finotive's markets.
+  - **By its metadata, daily candles start:** US500 1980, US100 1990,
+    UK100 1988, FRA40 1987, JPN225 1986, the FX majors 1986, gold and
+    silver 1999.
+  - **Hourly data starts** in 2003 for FX and metals, and 2011 for indices.
+  - **Its terms page has no data-licence clause.** It answered HTTP 429
+    after about 5 requests in 5 minutes, and points bulk users to a paid
+    S3 route.
+- **Close only,** so unusable for D's stop: FRED (FX from 1971, under
+  personal-research terms), the ECB, the Bank of England and the EIA.
+- **Out:**
+  - Stooq: a browser proof-of-work check, not bypassed;
+  - Yahoo: paid, and its terms forbid automated collection;
+  - HistData: by hand only.
+
+**The recommendation:**
+- **44 instruments:** 37 currency pairs, gold, silver, US500, US100, UK100,
+  FRA40 and JPN225.
+- **Oil is out of the first screen,** for its monthly contract switch.
+- **Explore:** each instrument's start to 2012-01-01.
+- **Decide:** 2012-01 → 2026-12, about 6,560 trades, kept unopened.
+- **The fallback, if the old bars are not real OHLC:** 33 instruments
+  (FX and metals) from 2003.
+
+**The supervisor's notes:**
+- The 3 extra tiny shape samples allowed overnight were refused with 429,
+  so none was taken.
+- **Briefs now say no browser unless the task needs one.** A worker must
+  not wait on an approval while the owner sleeps.
+
+**The owner's approvals, asked now:**
+1. Dukascopy's daily files as the source (Iron Rule 1): private research
+   only, no redistribution.
+2. **The download:**
+   - first the 3 test files, to see whether the old bars hold a real
+     OHLC;
+   - then about 1,480 yearly daily files at one request every 30 s
+     (about 12 h, in the background), pausing an hour after a 429 and
+     stopping after three.
+3. The 44 instruments and the split.
+4. No AWS account.
+
 2026-12-03 (the owner's rulings — TREND-N NOT RUN; A RESEARCH ROUND ON
 OTHER MARKETS' DAILY HISTORY): **"yes, start the research round now, why
 not, let's continue our work."** That answers the supervisor's proposal to
