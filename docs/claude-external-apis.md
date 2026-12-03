@@ -778,3 +778,14 @@ DOWNLOAD GOES AHEAD"). Static files, keyless, read only; plain `curl`.
     to its end). 2018-02 in BTC, ETH, BNB and LTC holds 32 missing hours
     (the outage) and 43 off-hour stamps, the same stretch as in the
     one-minute files.
+- **Hourly klines for TREND-N's 13 new USDT pairs, fetched 2026-12-03
+  01:22–02:05Z** (decisions 2026-12-03, "TREND-D ON NEW COINS"):
+  - **The files:** 891 zips (32 MB), every SHA-256 equal, held read-only in
+    a separate folder, `F:\polymarket-follow-research\BINANCE\h1b\`.
+    `manifest-h1b.tsv` (892 lines) has sha256 `e53d2e65…95f4`. TREND-H's
+    `manifest-h1.tsv` is untouched.
+  - **First months:** COTI 2020-02, ZEN 2020-07, SOL 2020-08, AVAX and UNI
+    2020-09, AAVE and NEAR 2020-10, CAKE 2021-02, AR and LPT 2021-05, IMX
+    2022-01, WOO 2022-02, APT 2022-10. All run to 2026-10.
+  - **Integrity (`verify\BINANCE\check-h1b.out`):** 0 bad, duplicate,
+    out-of-order or off-hour rows. Missing hours per pair 1–25.
