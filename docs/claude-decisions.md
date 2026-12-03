@@ -1,5 +1,58 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-03 (the supervisor — THE TEST FILES ARE REAL OHLC; THE DOWNLOAD
+RUNS; SCREEN-5's RULES FIXED BEFORE ANY LOOK):
+
+**The test files** (1990, fetched 08:03–08:06Z into
+`F:\polymarket-follow-research\DUKASCOPY\test\`) hold real daily bars.
+- On trading days, open, high, low and close differ; the flat rows are
+  weekends.
+- The levels match known history: US500 opened 1990 near 353, WTI near 22.
+- **So the 44 instruments stand, and the fallback is not needed.**
+- One quirk for the plan: the old index bars often open at the previous
+  close.
+
+**The download:** 1,478 yearly files, started 08:07Z in the background
+(`verify\DUKASCOPY\fetch-day.cjs`), one request every 30 s, about 12 h.
+
+**SCREEN-5, TREND-D on the 44 instruments' explore years, fixed now:**
+- **The period:** each instrument's start (euro pairs from 1999) to
+  2012-01-01. A trade whose 30 days would pass 2012-01-01 is not taken.
+  **Nothing dated 2012-01-01 or later is read for outcomes.**
+- **The bars:**
+  - Dukascopy's UTC daily BID candles;
+  - a row with O = H = L = C is not a trading day and is dropped;
+  - a Sunday stub is folded into the following Monday.
+- **D, adapted to daily bars:**
+  - **The signal:** close(d) above the highest close of the 20 prior
+    trading days is long; below the lowest is short.
+  - **The entry:** at the next trading day's open.
+  - **The trade:** stop at entry − side × 2 × ATR(20) (the simple mean of
+    the 20 prior true ranges); target at 3R.
+  - **The exit:** at the close of the first trading day on or after entry
+    + 30 calendar days.
+  - **One position per instrument.**
+- **The daily walk, bar by bar from the entry day:**
+  - a stop gapped through fills at the open;
+  - **a bar that reaches both the stop and the target is a loss**;
+  - a target fills at the target.
+- **Costs:** a round trip of **5 bps** decides (conservative against
+  Finotive's spreads of 0.1–5 bps on these symbols); 10 bps is printed
+  beside. No swap (the owner's nightly fee).
+- **The statistic:** the mean R net per trade; its SE clustered by
+  calendar month of entry; t = m ÷ SE.
+- **Pass:** m ≥ +0.10 R **and** m beats the hindsight-free null (the same
+  side at random days from the entry day on, within 30 days) by more than
+  zero, with at least 200 trades.
+- **Beside, deciding nothing:**
+  - by asset class (FX, metals, indices), long/short and decade;
+  - V1's 10-day exit, F3's cap of 5;
+  - 10 bps;
+  - the coin-flip null;
+  - the path and Finotive's arithmetic.
+- **Who:** SCREEN-5, a worker, when the download is complete and
+  checked. Its plan comes first; the decide years stay unopened.
+
 2026-12-03 (the owner's rulings — DUKASCOPY APPROVED; THE SLOW DOWNLOAD;
 THE 44 INSTRUMENTS AND THE SPLIT): **"Yes, approve all"**, to the
 supervisor's four asks on MKT-DATA's report.
