@@ -4,7 +4,7 @@
 RULES FIXED BEFORE ANY LOOK; THE DOWNLOAD'S RETRY RULE, CORRECTING THE
 ENTRY BELOW):
 
-**The owner (~10:35Z):** "yes, prepare SCREEN-6 after SCREEN-5, if you
+**The owner (~10:29Z):** "yes, prepare SCREEN-6 after SCREEN-5, if you
 think they are cheaply but maybe can have an impact, let's do that also."
 
 **Why these four lines:**
