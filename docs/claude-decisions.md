@@ -1,5 +1,41 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-03 (the supervisor — TREND-H FROZEN, tag `trendh-freeze-1`): **THE
+PROGRAM, ITS INDEPENDENT CHECKER AND THE DATA MANIFEST ARE FIXED BY HASH.
+THE TWO LOOKS FOLLOW.**
+
+**The build:**
+- **TRENDH-BUILD** (Opus 5.5, xhigh, 2026-12-02 23:48Z → 12-03 00:39Z):
+  `e27faea`, with `rules.md` in `2d5ac73`.
+  - **Check 1, the counts:** equal to the plan's (8,692 signals, 1,623
+    files).
+  - **Check 2:** SCREEN-3's 331 D and 305 V1 trades reproduced row by row.
+    Its statistics, delays, coin flip and same-month null are bit-equal,
+    and so is R8's excess, +0.1628.
+  - **Check 4, the placebo:** D gross +0.0085 ± 0.030 on a random walk.
+    The look-ahead control gives +0.384 and is caught.
+  - 29 tests; 48 of 48 deliberate breaks killed; `pnpm verify` green
+    00:39Z.
+- **TRENDH-CHECK** (Sonnet 5.5, max): `89de589`, its own code from
+  `rules.md`.
+  - **Check 3:** D's 331 rows and V1's 305 equal, and R8 bit-equal. V1's
+    month SE is 1 ulp apart from the reference, from SCREEN-3's own summing
+    order; it decides nothing.
+  - Counts equal.
+  - 46 tests; 221 of 224 breaks killed, the 3 survivors equivalent.
+- **The supervisor** ran both test suites (29 and 46 pass) and wrote
+  `FROZEN.sha256`. It names every file of `apps/poller/trendh/` (the
+  checker and `ref/` included), BINANCE's `manifest-h1.tsv` (`aa45c3b9…`)
+  and `node v24.13.0`. The architecture doc gains TREND-H's section.
+
+**Next:**
+1. `--jumps` (check 5), read by the supervisor.
+2. **Look 1** (2020–22) and the checker's look 1, compared trade by trade.
+3. On CONTINUE, look 2 and the checker's look 2, compared.
+4. TRENDH-FINAL.
+
+**Rule C15:** the verdict goes to the owner only after the Final review.
+
 2026-12-02 (the owner's rulings — TREND-H's PLAN APPROVED): **"yeah, i
 agree, let's proceed as you suggested."** All three recommendations:
 1. **What decides:** D's mean R net of 20 bps against zero, at z 3.0, with

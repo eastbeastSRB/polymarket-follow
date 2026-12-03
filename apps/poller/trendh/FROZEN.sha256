@@ -1,0 +1,11 @@
+d2cba40064824056323318df705557e677ef37a9fe913d6444470e1bebc94073  apps/poller/trendh/check/check.mjs
+3e40abf51fc7effd0187513a443560276df48257726ed77f926ffc6b60fd40a3  apps/poller/trendh/check/tests.mjs
+895f6bcf96bffd674dbce7864e38d099a6272799b6e90942b1fd4b70dd954499  apps/poller/trendh/lib.mjs
+62f8ef7f6afc709dca4f602acfd6228b2594cb924b5053b2e4509b724c23bc74  apps/poller/trendh/read.mjs
+501fb931a509e3b993c0e32c5a6d5673ed6f9e3c5976cd020008f086ec79c3e9  apps/poller/trendh/ref/plan-counts.json
+d0c73a3d16d2d366591e455f318c28babb889f523cab3a387cec8a18013f1b5e  apps/poller/trendh/ref/screen3-ref.json
+b59d28ce0b648b2f10293508e836fdf28994ddda770a559bac7b5a499b1d7f0e  apps/poller/trendh/rules.md
+a0c3cb4f529f8f23ee97133e03174f1c34325ff4a565ab3fe1f4cee47720e057  apps/poller/trendh/tests.mjs
+07f6e3683ee3ac14cc83bb8fb517919829042b9d40f738b63569e7211e7f7ab0  apps/poller/trendh/trendh.mjs
+aa45c3b9d40e57d0d7a69e26d132d173b090f275357869e264eddce7cb4c4704  F:/polymarket-follow-research/BINANCE/manifest-h1.tsv
+node v24.13.0

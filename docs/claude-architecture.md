@@ -1563,3 +1563,40 @@ compression breakout (decisions 2026-12-02;
   - Binance's BTCUSDT and ETHUSDT 1m klines, 2017-08 → 2023-05, read-only
     in `F:\polymarket-follow-research\BINANCE\zips\` with `manifest.tsv`;
   - EARLY, WAVE-H and FRESH's `asset_ctxs`.
+
+## TREND-H (planned 2026-12-02 by TREND-H-PLAN; built 2026-12-03 by TRENDH-BUILD, its independent checker by TRENDH-CHECK; frozen 2026-12-03, tag `trendh-freeze-1`)
+
+**What it is.** The frozen test of TREND-D, the daily 20-day close breakout
+on 17 coins (decisions 2026-12-02; `docs/reviews/trend-h-plan-2026-12-02.md`).
+- **Plain Node ES modules in `apps/poller/trendh/`,** with no build step.
+  The folder is outside vitest, tsc and ESLint, ignored by Prettier, and
+  `-text` in `.gitattributes`: its bytes are hashed in `FROZEN.sha256`.
+- **The rules:** `rules.md`, R1–R14.
+- **The program:**
+  - `read.mjs`: Binance's hourly kline reader (manifest, `.CHECKSUM`,
+    CRC-32, ms and µs stamps, the file gates);
+  - `trendh.mjs`: D, V1, the month-clustered SE, the verdict and the two
+    looks, the hindsight-free null, the lines beside, the path, the report
+    and the freeze gate;
+  - `lib.mjs`: a byte copy of SCREEN-3's library;
+  - `tests.mjs`: 29 `node:test` tests.
+- **The checker:** `check/check.mjs` and `check/tests.mjs` (46 tests),
+  written from `rules.md` alone.
+- **The references,** in `ref/`: SCREEN-3's 331 D and 305 V1 rows, and the
+  plan's counts.
+- **Modes:** `node --max-old-space-size=4096 apps/poller/trendh/trendh.mjs
+  --counts | --screen | --placebo | --jumps | --look 1 | --look 2`. The
+  checker has `--screen`, `--counts`, `--look 1` and `--look 2`.
+- **The looks and `--jumps` refuse to run unless:**
+  - HEAD carries the tag and the folder is clean;
+  - every line of `FROZEN.sha256` matches: every file of the folder,
+    BINANCE's `manifest-h1.tsv` and `node v24.13.0`;
+  - the time is outside 02:30–06:00Z and 10:25–11:15Z.
+
+  `--look 2` also needs look 1's CONTINUE, recorded in `runs.log` at the
+  same commit.
+- **Outputs:** `F:\polymarket-follow-research\TREND-H\` (`counts\`,
+  `look1-<stamp>\`, `look2-<stamp>\`, `runs.log`; the checker under
+  `check\`).
+- **The data:** Binance's hourly klines of the 17 USDT pairs, read-only in
+  `F:\polymarket-follow-research\BINANCE\h1\` with `manifest-h1.tsv`.
