@@ -1,5 +1,41 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-03 (the supervisor — MT5's SPECIFICATIONS OF EURUSD, XAUUSD, US100
+AND US500; THE DOWNLOAD RETRIES A 503 SOONER):
+
+**MT5's specifications** (the owner's screenshots, ~09:15Z; the notional
+of a lot is the window's margin per lot ÷ its margin rate):
+
+| Symbol | Contract | Commission, each deal in and out | A round trip's commission | Margin rate | Trading days |
+|---|---|---|---|---|---|
+| EURUSD | 100,000 EUR (≈ 108,100 USD) | 2.5 USD a lot | ≈ 0.46 bps | 0.25% | Sun 23:00 to Fri |
+| XAUUSD | 100 oz (≈ 365,800 USD) | 3 USD a lot | ≈ 0.16 bps | 5% | Mon to Fri |
+| US100.spot | 10 × the index (≈ 274,200 USD) | 0 | 0 | 2.5% | Mon to Fri |
+| US500.spot | 10 × the index (≈ 73,900 USD) | 0 | 0 | 2.5% | Mon to Fri |
+
+- **The spread** is floating on all four, and the charts are drawn on the
+  bid.
+- US100 and US500 are CFDs "based on spot on index E-mini".
+- **No swap:** the owner's nightly fee covers every market.
+
+**So the costs:**
+- A round trip on these four is under 0.5 bps of commission plus the spread.
+- **SCREEN-5's deciding 5 bps stays, and is conservative.** It was fixed
+  before any look.
+
+**The download** (`verify\DUKASCOPY\fetch-day.cjs`, the supervisor's
+technical call within the owner's approval):
+- **What happened:** Dukascopy's load balancer answered 503 ("No server is
+  available") at 08:07–08:08Z, and again at 09:12Z after two files had
+  arrived. That answer is not a 429.
+- **The new rule:**
+  - refusals are counted **in a row**, and any answer resets the count;
+  - after a 503 or a network error the script waits 15, 30, then 60 min;
+  - after a 429 it waits an hour, as approved;
+  - five refusals in a row stop the run.
+- **The pace:** one request every 60 s, twice the approved 30 s.
+- **Restarted:** 09:28Z, resuming where it stopped.
+
 2026-12-03 (the supervisor — THE TEST FILES ARE REAL OHLC; THE DOWNLOAD
 RUNS; SCREEN-5's RULES FIXED BEFORE ANY LOOK):
 
