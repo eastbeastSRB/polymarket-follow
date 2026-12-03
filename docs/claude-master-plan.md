@@ -44,8 +44,9 @@ step with the record; only the supervisor sets a marker.
 
 ## Where it stands
 
-*Brought in step on 2026-12-02, through decisions 2026-12-02 (COPY-H's
-look 1: DROP; COPY-H closed NO; COMP-H's one run: DROP).*
+*Brought in step on 2026-12-03, through decisions 2026-12-03 (COPY-H's
+look 1: DROP; COPY-H closed NO; COMP-H's one run: DROP; TREND-H: TOO FEW
+TO TELL).*
 
 - **Two forward paper tests are frozen, judged at the same three looks
   (2026-12-19, 2027-02-06, 2027-05-08):**
@@ -94,6 +95,12 @@ look 1: DROP; COPY-H closed NO; COMP-H's one run: DROP).*
     (2017–26): DROP** (−0.022 ± 0.038 R a trade; 2020 onward −0.071).
     Its Final review with independent code says the verdict stands
     (decisions 2026-12-02, "COMP-H's ONE RUN").
+  - **TREND-D, the daily 20-day breakout on 17 coins:**
+    - its screen on Binance 2017–19 gave +0.29 R a trade;
+    - **its frozen test, TREND-H, on 2020–26: TOO FEW TO TELL**
+      (+0.168 ± 0.074 R over 1,969 trades; long +0.31, short −0.02);
+    - its Final review says the verdict stands (decisions 2026-12-03,
+      "TREND-H's VERDICT").
 
 **What runs now** (each program a Windows task; the tests decide only at
 their looks):

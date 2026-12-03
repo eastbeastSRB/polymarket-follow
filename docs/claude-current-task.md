@@ -90,6 +90,17 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
     `comp-h-final-review-2026-12-02.md`).
   - Binance's 140 kline zips are kept read-only in
     `F:\polymarket-follow-research\BINANCE\`.
+- **TREND-D, the daily 20-day breakout on 17 coins** (decisions
+  2026-12-02/03):
+  - **SCREEN-3** (Binance 2017–19): +0.29 R a trade, but FAIL against a
+    null that carried hindsight.
+  - **TREND-H** (`apps/poller/trendh/`, frozen at `d18d1a6`, tag
+    `trendh-freeze-1`), on 2020-01 → 2026-10:
+    - look 1 CONTINUE;
+    - **look 2 TOO FEW TO TELL:** +0.168 ± 0.074 R over 1,969 trades
+      (long +0.31, short −0.02; an 80 R drawdown);
+    - the Final review: stands.
+  - The hourly klines of the 17 coins are read-only in `...\BINANCE\h1\`.
 - **The operating budget is 250 weighted tokens a minute, all callers
   together, never more than 30 in a burst** (decisions 2026-11-07). The
   research programs read only local files.
