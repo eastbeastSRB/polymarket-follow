@@ -1,5 +1,45 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-03 (the owner's rulings — TREND-D ON NEW COINS; FILTERS EXPLORED
+ON THE OPENED 17; BINANCE'S HOURLY KLINES FOR THE NEW COINS APPROVED):
+**"but we can do test on new coins as you recommended, continue with that
+let's complete what we can"**. The owner also asked about the filter
+talked of earlier, and judged a forward paper test premature without a
+KEEP.
+
+**The new coins, fixed by a rule before any of their data is read.** A
+Finotive crypto symbol quoted in USD qualifies when:
+- its spread in the 2026-12-02 snapshot is 1–15 bps;
+- its code maps unambiguously to a Binance USDT spot pair (MTCUSD and
+  BARUSD do not, and are left out);
+- it is not one of TREND-D's 17;
+- Binance has its hourly klines for 2026-10 (TON and SXP do not).
+
+That gives **13 coins:** AAVE, AR, AVAX, NEAR, CAKE, COTI, IMX, LPT, WOO,
+ZEN, SOL, APT, UNI. No test has opened their prices for any rule.
+
+**The data, approved** (Iron Rule 1):
+- **What:** Binance's public hourly spot klines of those 13 USDT pairs,
+  from each pair's first month to 2026-10.
+- **Where:** a new folder, `F:\polymarket-follow-research\BINANCE\h1b\`,
+  with its own manifest. TREND-H's frozen `manifest-h1.tsv` is left
+  untouched.
+- **How:** each zip is held to its `.CHECKSUM`; read only.
+
+**The design, for the plan to settle with numbers:**
+- **Explore:** filters on the 17 coins, whose 2017-08 → 2026-10 is now
+  opened for TREND-D. A cheap screen with at most 4 named filters, fixed
+  before the run:
+  - long only;
+  - a BTC regime filter;
+  - a cap on open positions, against the 80 R drawdown;
+  - V1's exit.
+- **Decide:** a frozen test on the 13 new coins.
+  - TREND-D unchanged is the confirmation line.
+  - At most one filtered line, chosen by a rule fixed before the screen,
+    with the error budget split between them.
+- **The forward paper test** stays an idea for after a KEEP (the owner).
+
 2026-12-03 (the supervisor — TREND-H's VERDICT: TOO FEW TO TELL; THE FINAL
 REVIEW SAYS IT STANDS): **TREND-D EARNED +0.17 R A TRADE AFTER COSTS OVER
 1,969 UNOPENED TRADES (2020-01 → 2026-10). THAT IS POSITIVE, BUT SHORT OF
