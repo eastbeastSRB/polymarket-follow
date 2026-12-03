@@ -1,5 +1,39 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-03 (the owner's rulings — DUKASCOPY APPROVED; THE SLOW DOWNLOAD;
+THE 44 INSTRUMENTS AND THE SPLIT): **"Yes, approve all"**, to the
+supervisor's four asks on MKT-DATA's report.
+1. **The source** (Iron Rule 1): Dukascopy's public daily candle files
+   (`datafeed.dukascopy.com/datafeed/<ID>/<YYYY>/BID_candles_day_1.bi5`).
+   Private research only, no redistribution, a generic User-Agent, no
+   account, no key, no AWS.
+2. **The download:**
+   - first the 3 test files (USA500IDXUSD, LIGHTCMDUSD and EURUSD, 1990),
+     60 s apart, to check that the old bars hold a real OHLC;
+   - then each instrument's yearly files from its daily start (euro pairs
+     from 1999) through 2026, one request every 30 s, in the background;
+   - a 1-hour pause after a 429, stopping after three.
+   - **Where:** `F:\polymarket-follow-research\DUKASCOPY\day\`, read-only,
+     with a manifest of bytes and SHA-256 taken at download (Dukascopy
+     publishes no checksums).
+3. **The 44 instruments:**
+   - 37 currency pairs: AUDCAD, AUDCHF, AUDJPY, AUDNZD, AUDUSD, CADCHF,
+     CADJPY, CHFJPY, EURAUD, EURCAD, EURCHF, EURGBP, EURHUF, EURJPY,
+     EURNZD, EURSEK, EURTRY, EURUSD, GBPAUD, GBPCAD, GBPCHF, GBPJPY,
+     GBPNZD, GBPUSD, NZDCAD, NZDCHF, NZDJPY, NZDUSD, USDCAD, USDCHF,
+     USDHKD, USDHUF, USDJPY, USDNOK, USDSEK, USDTRY, USDZAR;
+   - XAUUSD and XAGUSD;
+   - US500, US100, UK100, FRA40 and JPN225.
+
+   **The split, fixed before any look:**
+   - **explore** from each instrument's start to 2012-01-01;
+   - **decide** 2012-01-01 → 2026-12-01, unopened.
+
+   If the test files show the old bars are not real OHLC, the 33-instrument
+   fallback from 2003 applies, and the supervisor reports it before the
+   screen.
+4. **No AWS account.**
+
 2026-12-03 (the supervisor — MKT-DATA's REPORT: DUKASCOPY IS THE ONE FREE
 SOURCE OF LONG DAILY OHLC; THE OWNER'S APPROVALS ARE NEEDED BEFORE ANY
 DOWNLOAD): MKT-DATA (Opus 5.5, xhigh, 03:03–07:58Z, with about 4.5 h
