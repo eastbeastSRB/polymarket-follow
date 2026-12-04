@@ -127,17 +127,20 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
 
 ## Next up — IN ORDER
 
-1. **The owner rules on the two Fable reviews** (FABLE-AUDIT and
-   FABLE-HORIZON, `docs/reviews/fable-*-2026-12-04.md`; decisions
-   2026-12-04). The supervisor's merged proposal:
-   - TOM-H-PLAN-2, a plan only: the clean null (excess +0.137 R, t 3.70,
-     recomputed), z by the budget's rule, forward looks, the 2012+ index
-     bars' format first;
-   - SYSTEM-MATH: the goal worked backwards (TOM alone ≈ +0.26% a month);
-   - a full reading of FOMC-DAY's post-2015 evidence (a possible partner);
-   - the owner's own steps: Finotive in writing on terms 7.12 (swap-free
-     misuse) and which account type is held; optionally MT5's history and
-     spreads.
+1. **The owner rules on TOM-H-PLAN-2** (`docs/reviews/tom-h-plan-2-2026-12-04.md`;
+   decisions 2026-12-04):
+   - the version judged: TOMS (the 2·ATR stop), on its clean excess
+     (+0.141 R, t 4.01);
+   - z 2.58; look 1 on 168 turns, then yearly forward looks to 2031;
+   - KEEP 58% → 73% as screened;
+   - run or hold.
+
+   Then, if run: Fable red-teams the plan before the build and freeze (the
+   owner's ask).
+   - Done today: FABLE-AUDIT, FABLE-HORIZON, SYSTEM-MATH (the 4.5% daily
+     limit decides plain TOM) and FOMC-DAY-READ (disputed; not a partner).
+   - **Running:** IDEA-HUNT (unpublished edges, toward SYSTEM-MATH's
+     partner target).
 2. **The download** of the decide years finishes by itself. Its manifest
    (`manifest-day.tsv`) is written at the end.
 3. **The looks of 2026-12-19:** the paper experiment's and MARKET-1's
