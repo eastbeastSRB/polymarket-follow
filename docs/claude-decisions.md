@@ -1,5 +1,41 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the owner's ruling and the supervisor's — FABLE-REVIEW-2
+APPROVED, RUN AS TWO FABLE 5.2 REVIEWS, ~12:26Z):
+
+**The owner approved** the second cold review by Fable 5.2 at max effort
+("there is not need what to wait, let's proceed"), with eight asks:
+- cover every market tried and all seven phases of the journey;
+- map what else moves markets, beyond the Fed and the sessions;
+- suggest other markets or assets where our findings could fit;
+- explain the "deeper levels" of an edge and how to recognise and use
+  them;
+- say when to come back for the next Fable review, and what to gather
+  meanwhile;
+- end with Fable's own view of what we do and achieved, and of the future
+  and the final goal, positive or negative.
+
+The owner left the choice of one review or two to the supervisor.
+
+**The supervisor's call: two reviews, in parallel,** each with a narrower
+brief, so each section gets full depth and neither runs short of context
+before the owner's later asks:
+- **FABLE-AUDIT** looks backward: the conventions and every verdict since
+  2026-11-25, the journey phase by phase, IDX-TOM's honest read and
+  designs, the research rounds' fairness, the process.
+- **FABLE-HORIZON** looks forward: the map of what moves markets, deeper
+  levels, other markets and assets, blind spots and unused data, the
+  ranked directions (each idea checked against the record and against
+  the gross-size check and the plan gate first), the next Fable review.
+- **Both end with their own view,** so the owner hears two independent
+  voices.
+- **Both are bound by the same rules:** no 2012+ Dukascopy outcome; no
+  SCREEN-9 line on 2023+ data; nothing written in the repository; the web
+  only for primary sources; no personalised advice; stop and report near
+  ~70% of context.
+
+A review decides nothing: the owner rules on its findings.
+
 2026-12-04 (the supervisor — SCREEN-8: FX-SESSION FAILS; TOM STAYS
 HELD WITHOUT A PARTNER, ~11:46Z):
 
