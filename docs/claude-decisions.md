@@ -1,5 +1,32 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — SCREEN-8's PLAN APPROVED BEFORE ANY LOOK,
+~07:45Z):
+
+The worker's readings are approved as written:
+- **The clocks:** Node's IANA clocks, checked against a hand table on
+  every day 2003–2011. The checker uses the table only.
+- **The day:** a UTC weekday. Leg A runs from 07:00 London to 08:00 New
+  York, whatever its length; leg B from 08:00 to 16:00 New York.
+- **The window ATR20:** from the 20 prior valid days of the same pair and
+  leg, valid meaning every bar present and not flat.
+- **The null:**
+  - the same pair, side and bar count at whole hours of the day that
+    overlap no leg of that day or the next, in the off hours across
+    midnight;
+  - **scaled by the trade's own R;**
+  - Friday leg-B trades have no candidate, are counted, and are left out
+    of the excess.
+- **The verdict is on the pooled line only,** judged by its monthly means:
+  - t ≥ 2.0;
+  - the mean still above 0 at 3 bps;
+  - the mean monthly excess above 0;
+  - n ≥ 200.
+
+  The legs, pairs and periods go beside.
+- **Added beside, deciding nothing:** the null's own mean for each leg.
+  The off hours hold the Tokyo-fix pattern.
+
 2026-12-04 (the supervisor — SCREEN-9's PLAN APPROVED BEFORE ANY LOOK,
 ~07:40Z):
 
