@@ -887,3 +887,19 @@ APPROVED"). FED-CAL read it with WebFetch on 2026-12-04.
 tool, read `fomccalendars.htm`, which lists the current and next year.
 WebFetch returns a model's quote of the page, not the raw HTML; repeat
 reads matched.
+
+**Binance's USDⓈ-M funding-rate files** (fetched 2026-12-04; decisions
+2026-12-04, "THE FUNDING FILES APPROVED"):
+- **The path:**
+  `data.binance.vision/data/futures/um/monthly/fundingRate/<SYM>/<SYM>-fundingRate-<YYYY>-<MM>.zip`,
+  each with a `.CHECKSUM`.
+- **The holding:** 2,227 zips for the 30 coins, 2020-01 → 2026-11, all
+  checksums equal; `F:\polymarket-follow-research\BINANCE\funding\`,
+  `manifest-funding.tsv` sha256 `93eb7b04…`.
+- **The columns:** `calc_time` (ms UTC), `funding_interval_hours`,
+  `last_funding_rate` (a fraction: 0.001 = 0.10%).
+- **The rows:** 216,591 settlements, every one on the hour; no duplicates.
+- **First months:** most coins 2020-01/02; CAKE 2023-11, AR 2021-09.
+- **The intervals:** 8 h, except SOL at 2 h and 4 h in 2022-11 (the FTX
+  weeks). 4-hour intervals appear from 2023, 1-hour from 2025 (2026 is
+  mostly 1-hour) (SCREEN-9's step 0).

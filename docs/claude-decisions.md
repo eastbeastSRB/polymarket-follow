@@ -1,5 +1,36 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — SCREEN-9: BOTH CRYPTO FLOW LINES FAIL; THE
+CRYPTO REGISTER CLOSED AT 2 TRIED):
+
+**SCREEN-9** (report `docs/reviews/screen-9-2026-12-04.md`): each line ran
+once, and check9 is ALL OK.
+
+| Line | n | m at the deciding cost | t | excess over its null (t) | gross a trade | verdict |
+|---|---|---|---|---|---|---|
+| EXPIRY-REV (12 bps) | 314 | −0.047 | −1.31 | +0.007 (0.20) | +12 bps | FAIL |
+| FUND-SQUEEZE (20 bps) | 4,135 | −0.021 | −1.07 | +0.013 (0.78) | +13 bps | FAIL |
+
+- **FUND-SQUEEZE:** its month-weighted m is −0.051 (t −1.69), so no
+  single month hides a pass. No liquidation wave stands behind it.
+- **The supervisor's check:** m, SE, G, t and the excess of both lines are
+  recomputed equal from the trades, and EXPIRY-REV's first trade's R by
+  hand.
+
+**So:**
+- **No crypto line goes to a decide test.** The decide years 2023-01 →
+  2026-10 stay unopened.
+- **The variants are not mined:** all days, last Fridays only, other
+  exits, other thresholds or holds.
+- **The funding files are kept,** read-only. A later FUNDING-FADE needs
+  its own cheap screen with fixed rules.
+- **A rule for future crypto ideas:**
+  - on hourly holds, 1 R is about 380–520 bps, so a pass needs about
+    40–50 bps net a trade;
+  - **an idea's published or estimated gross size is checked against that
+    bar before any build.** Both lines here moved about 12 bps, as the
+    research had roughly said.
+
 2026-12-04 (the supervisor — THE FUNDING FILES IN; FUND-SQUEEZE's STEP 0
 MET; ITS RUN APPROVED, ~09:17Z):
 
