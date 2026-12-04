@@ -521,3 +521,10 @@ The supervisor owns this file (CLAUDE.md, WHO EDITS WHICH DOC).
 - **Node's `dns.resolve*` can fail here with ECONNREFUSED** (its DNS server
   is 127.0.0.1) while `dns.lookup` (the OS resolver) works. Use `lookup`
   (2026-12-03).
+- **On Windows, `path.relative` across drives returns an absolute path,**
+  not one starting with "..". An "outside the repository" check must also
+  treat `path.isAbsolute(rel)` as outside (TOMH-BUILD, 2026-12-04).
+- **One heavy run at a time on this machine.** Another worker's breaks
+  round running alongside made `pnpm verify` fail on test timeouts
+  (paper-loop and copyh-gates at 38–50 s against 30 s) and on one vitest
+  fork crash (3221225477). It was load, not code (TOMH-BUILD, 2026-12-04).
