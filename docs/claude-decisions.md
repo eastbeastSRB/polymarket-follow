@@ -1,5 +1,85 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — FLOW-IDEAS FILED; SCREEN-7's RULES FIXED
+BEFORE ANY LOOK):
+
+**FLOW-IDEAS** (Opus 5.5, xhigh; 05:53–06:13Z; research only, no price
+file opened) reported. Its report is verbatim in
+`docs/reviews/flow-ideas-2026-12-04.md`.
+- **Recommended to decide:**
+  - REBAL-ME, month-end pension rebalancing (Harvey, Mazzoleni and Melone
+    2025/26), the best partner for TOM;
+  - FOMC-WK, the even weeks of the FOMC cycle (Cieslak, Morse and
+    Vissing-Jorgensen, JF 2019).
+- **Beside:** FOMC-DAY, the pre-FOMC drift (Lucca and Moench, JF 2015),
+  which faded after 2015 (Kurov et al. 2021).
+- **Not recommended:** the pre-holiday effect (faded after 1990), the 4 pm
+  fix and FX on Fed days (too small), options expiry, Sell in May, carry,
+  and the owner's lead-lag idea. The lead-lag gap is not tradeable once the
+  signal is known: stale opens, and CFDs that trade about 23 hours.
+
+**SCREEN-7, fixed now** (the supervisor's rulings on FLOW-IDEAS' Q2–Q10).
+Everything not stated here is SCREEN-5's and SCREEN-6's:
+- the cleaning rule, the Sunday fold and the hole rule;
+- R = the net move ÷ 2·ATR(20) at the bar before entry;
+- 5 bps decides, 10 beside; the SE by month;
+- pass at m ≥ +0.10 R, beating the null, with n ≥ 200;
+- nothing dated 2012 or later read for outcomes.
+
+1. **REBAL-ME, deciding,** on the 5 indices (US500, US100, UK100, FRA40,
+   JPN225), each on its own bars.
+   - **The days:** day 0 is the last bar dated in the month (TOM's
+     calendar reading). Day −k is the k-th bar before it.
+   - **The signal,** at the close of day −4: MTD = close(−4) ÷ close(the
+     previous month's day 0) − 1. MTD > 0 is short, MTD < 0 long, 0 no
+     trade.
+   - **Entry** at the open of day −3, **exit** at the close of day −1. No
+     stop; one position per index.
+   - **The deciding window:** signals from 1997-09 to 2011-12. 1980 →
+     1997-08 is printed beside.
+   - **The null:** R8, the same side and the same 3-bar hold from each
+     candidate day within 30 calendar days. Candidates whose hold touches
+     days −4 … 0 of a month, or days 1–3 of the next, are excluded.
+   - **Beside:** a mid-month placebo, the same rule signalled at the close
+     of the month's 7th bar.
+2. **FOMC-WK, deciding,** on US500, if the owner approves the Fed's
+   calendar.
+   - **The calendar:** scheduled meetings only. Day 0 is the US500 bar of
+     the announcement day, the meeting's last day. Day k is the k-th US500
+     bar after it.
+   - **Long** at the open of day 9, 19 or 29; **exit** at the close of day
+     13, 23 or 33. No stop.
+   - A week is taken only if its 5 bars all come before the next meeting's
+     day −1.
+   - **The deciding window:** 1994-02 → 2011-12. 1981–1993 is printed
+     beside.
+   - **The overlap with TOM, fixed by rule from the calendar alone before
+     any price:** if at least 250 weeks touch no bar of TOM's window (the
+     month's last bar through the next month's 3rd), the TOM-free weeks
+     decide. Otherwise all the weeks decide, with the TOM-free weeks
+     beside.
+   - **The null:** R8, a long 5-bar hold.
+   - **Beside:** the odd weeks 1, 3 and 5; the always-long 5-bar drift;
+     US100.
+3. **FOMC-DAY, beside only,** deciding nothing (Q2). Long US500, UK100 and
+   FRA40 from the open to the close of the announcement-day bar; US100 and
+   JPN225 beside.
+4. **Printed beside for every line:**
+   - its month-level correlation with IDX-TOM's monthly result on the
+     explore years;
+   - its t ÷ √months, the partner yardstick (a Sharpe ratio a month, Q6).
+5. **Not run:** the lead-lag lines (Q9).
+6. **The count of lines tried on the explore years is now 7:** D,
+   TREND-50, TREND-100, IDX-DIP, IDX-TOM, REBAL-ME and FOMC-WK. The
+   combined frozen test's plan sets its z for that count.
+
+**The Fed's calendar** is asked of the owner (Iron Rule 1): the Federal
+Reserve Board's own pages, scheduled FOMC meetings 1980–2026, about 376
+dates, all published in advance. REBAL-ME needs no outside data, and runs
+either way.
+
+**Who:** SCREEN-7, a fresh worker on SCREEN-5's bench, its plan first.
+
 2026-12-04 (the owner's ruling — TOM-H HELD BY THE PLAN GATE; ONE COMBINED
 FROZEN TEST AFTER SCREEN-7):
 
