@@ -1,5 +1,35 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — BOND-VENUES: WHERE A TREASURY MONTH-END LINE
+COULD BE PLACED, AS FACTS, ~15:44Z):
+
+**BOND-VENUES** (report `docs/reviews/bond-venues-2026-12-04.md`; Sonnet
+5.5; peak context 238k; access scan clean; nothing about the owner sent
+anywhere):
+- **Futures prop firms:** nearly all force a flat book every day, so a
+  3-night hold is impossible.
+  - Read: Topstep, Earn2Trade, The Trading Pit Prime and Instant, Top One
+    and MilTraders.
+  - Weak: Apex, Take Profit Trader, FTMO Futures and Alpha.
+  - **Two allow overnight and weekend holds and list ZN:** Phidias
+    Premium, and Elite Trader Funding's Diamond Hands and DTF. Both
+    restrict full automation: Phidias allows only semi-automated trading,
+    and ETF needs written authorisation.
+- **CFD prop firms:** none read lists a bond.
+- **Brokers, own money:**
+  - CME's ZN via a futures broker is the cheapest, about 1.7–2 bps a
+    round trip. One contract is about $106K of notional, too large for a
+    $10K account; the micro 10-year yield future is about $12K.
+  - 10-year note CFDs: IC Markets EU (~2.9 bps, no overnight charge, EAs
+    allowed), IG (~3.8 bps), Saxo (~6 bps, weak), OANDA, Pepperstone and
+    XTB.
+- **The hold, corrected:** TREASURY-EOM enters at the close of T−3 (the
+  month's fourth-last trading day) and exits at the close of T, 3 nights.
+  The brief's "third-last" was the supervisor's slip; the report prices
+  the 3-night case.
+- **Facts only.** Where to trade is the owner's call; no ruling is needed
+  now.
+
 2026-12-04 (the supervisor and the owner — TOM-H's RULES COMMITTED; THE
 BUILD, THE CHECKER AND BOND-VENUES RUNNING; THE FORWARD PAPER RECORD
 RECORDED, NOT STARTED, ~15:25Z):
