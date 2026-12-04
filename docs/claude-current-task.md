@@ -13,6 +13,12 @@ polymarket-follow: a watch-only tracker of Polymarket Perps traders
 - WAVE-H's one look: NOT SETTLED. The polishing's look 1: WITHHELD.
 - COPY-H: closed NO (2026-12-02).
 
+**THE RESEARCH ENDED on 2026-12-04, by the owner's ruling** (decisions
+2026-12-04, "THE RESEARCH ENDS HERE"). No further work is planned. To come
+back, read that entry first: it holds the come-back note (the rules for
+re-checking TREASURY-EOM and TREND-D-LONG on new months) and what still
+runs.
+
 **The research turned to the owner's own directional trading at a prop
 firm (Finotive):**
 - The compression breakout's frozen test, COMP-H: DROP.
@@ -135,18 +141,17 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
 
 ## Next up — IN ORDER
 
-1. **The owner's next direction, after TOM-H's DROP** (decisions
-   2026-12-04, "TOM-H's FINAL REVIEW STANDS"). The candidates:
-   - TREASURY-EOM: forward proof and a venue (`docs/reviews/cause-test-…`,
-     `bond-venues-…`). A forward paper record is recorded as an option, not
-     started.
-   - TREND-D on crypto: price TREND-H's trades with real funding (hours).
-   - A new hunt with the day's lessons: forced flows, gross size at least
-     twice the cost, days not hours, other assets than stocks.
-2. **The download** of the decide years finishes by itself. Its manifest
-   (`manifest-day.tsv`) is written at the end.
-3. **The looks of 2026-12-19:** the paper experiment's and MARKET-1's
-   first look.
+1. **Nothing is planned:** the research ended (the owner, 2026-12-04).
+   - To come back: decisions 2026-12-04, "THE RESEARCH ENDS HERE" (the
+     come-back note), then the benches in
+     `F:\polymarket-follow-research\BENCH-COPIES\2026-12-04\`.
+   - The owner stops the paper experiment and MARKET-1 (Task Scheduler);
+     the collector is the owner's call. The 2026-12-19 looks are not
+     planned.
+2. **The download** of the currency and metal decide years resumes itself
+   while the supervisor's session lives; it is resumable, and any files
+   still missing can be fetched later.
+3. **The looks of 2026-12-19:** not planned (above).
 4. **The forward journal** of the owner's own calls is liked, but "not
    now".
 5. **Clearing F:** what COPY-H no longer needs, from an exact list on the

@@ -1,5 +1,76 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the owner's ruling — THE RESEARCH ENDS HERE; THE COME-BACK
+NOTE; WHAT STILL RUNS, ~21:26Z):
+
+**The owner** (~21:25Z): "natural point is that this is end of further
+work … record everything if something stayed not recorded, update master
+plan, and yeah... we can say goodbye". **No further research work is
+planned.** The record, the tools, the data and the method stay as they
+are.
+
+**Where the research ended** (2026-11-06 → 2026-12-04):
+- About 30 ideas were tested with rules fixed before every look.
+- **No proven, tradeable edge.**
+  - Copying traders: closed NO (COPY-H).
+  - Chart patterns: DROP (COMP-H).
+  - Trend: TOO FEW TO TELL on crypto, FAIL on currencies, metals and
+    indices.
+  - The turn of the month: DROP on its sealed years (TOM-H).
+  - Calendar, session and crypto flows: FAIL.
+- **Two leads remain, unproven:**
+  - **TREASURY-EOM** (the US 10-year over the month's last three days)
+    passed a screen on unseen years 2019–2026 (+16.5 bps a month, t
+    2.25). It is mainly American: about half the size in the Bund and
+    the Gilt (BOND-SIBLINGS fails).
+  - **Crypto trend, long side, net of real funding** (+0.22 R a trade,
+    t 1.9), mostly 2020–21 and near zero since 2022.
+
+**The come-back note.** Rules fixed now, so that a check on months not yet
+lived is honest:
+- **TREASURY-EOM, as CAUSE-TEST ran it** (decisions 2026-12-04,
+  "CAUSE-TEST's RULES FIXED"), on FRED's DGS10 and DTB3, re-fetched.
+  - The new months: 2026-12 onward.
+  - The bar: the monthly mean net of 2 bps with t ≥ 2.0 over at least
+    24 new months; the excess over the null above 0; the mean above 0 at
+    4 bps.
+  - Beside: the new months pooled with sample C.
+- **TREND-D-LONG, the long side of TREND-H's rule** (`apps/poller/trendh/rules.md`)
+  on the same 17 coins, Binance spot hourly klines, re-fetched with the
+  funding files:
+  - net of 20 bps and of each trade's real USDⓈ-M funding, summed as
+    TREND-FUNDING did (settlements floored to the second, in (t0, exitT],
+    in R on the entry);
+  - only trades whose coin's perpetual existed at entry;
+  - the new months: entries from 2026-11 onward;
+  - the bar: the mean in R with the SE clustered by entry month, t ≥ 2.0
+    over at least 24 new months;
+  - beside: the short side, and the spot line without funding.
+- **How to come back:**
+  1. fetch the new months (approved sources; one request at a time);
+  2. run each rule once, with an independent check;
+  3. compare with the bar.
+
+  A worker can do each in hours from the saved benches
+  (`F:\polymarket-follow-research\BENCH-COPIES\2026-12-04\`, 682 files,
+  `manifest-2026-12-04.tsv`).
+
+**What still runs, and who stops it:**
+- **The Windows tasks are the owner's** (Task Scheduler, End then
+  Disable): the paper experiment (daily 04:00Z), MARKET-1 (daily
+  10:30Z) and the collector C1 (around the clock).
+  - The owner will stop the paper experiment and MARKET-1 "these days";
+    the collector is the owner's call.
+  - Their first looks (2026-12-19) are no longer planned.
+- **The supervisor's Dukascopy daily download** (the 2012+ currency and
+  metal files) resumes itself while this session lives. It is resumable;
+  any files still missing can be fetched later.
+
+**Durable copies:**
+- the screens' and plans' benches: `BENCH-COPIES\2026-12-04\`;
+- the data on F:, read-only;
+- the Dukascopy files' second copy: the supervisor's `data-copy\`.
+
 2026-12-04 (the supervisor — BOND-SIBLINGS FAILS: THE MONTH-END EFFECT IN
 THE BUND AND THE GILT IS ABOUT HALF THE US SIZE; TREASURY-EOM STAYS A US
 LEAD, ~21:14Z):
