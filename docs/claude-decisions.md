@@ -1,5 +1,41 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — SCREEN-6's PLAN APPROVED BEFORE ANY LOOK,
+~05:16Z):
+
+The worker's readings of the open details, approved as written (its plan
+05:14Z):
+- **The hole rule:** decided at entry from the calendar of bars alone,
+  over the trade's longest possible walk:
+  - from the bar before entry through D's time-exit bar, IDX-DIP's 10th
+    bar or IDX-TOM's exit bar;
+  - two consecutive bars more than 7 days apart (a day difference above
+    7);
+  - it applies to the null candidates too.
+- **IDX-DIP:**
+  - strict comparisons; the 200-close mean includes bar d;
+  - the exit's 5-close mean includes the bar itself, so the entry day can
+    exit;
+  - the 10-bar cap.
+- **IDX-TOM:**
+  - entry at the open of the last bar dated in the month (a small calendar
+    look-ahead, stated as such);
+  - exit at the close of the next month's 3rd bar;
+  - months without a next month of 3 bars, an ATR, room before 2012 or a
+    clean calendar are not taken, and are counted.
+- **The nulls:**
+  - IDX-DIP: the same exit rule from each candidate day;
+  - IDX-TOM: a 4-bar hold;
+  - the stop lines carry no null.
+- **SCREEN-5's three modules** are imported unchanged, their SHA-256
+  printed.
+
+**Added beside, deciding nothing,** before any outcome:
+- the path and Finotive's arithmetic for every line;
+- for the two index lines, each index's always-long drift over the same
+  months (a 4-bar hold, and DIP's average hold, from every bar), so a
+  positive m can be read against "stocks went up".
+
 2026-12-04 (the supervisor — SCREEN-5: TREND-D FAILS ON 43 CURRENCIES,
 METALS AND INDICES, 1980–2011; ITS DECIDE YEARS STAY UNOPENED; SCREEN-6
 STARTS, WITH A RULE FOR DATA HOLES):
