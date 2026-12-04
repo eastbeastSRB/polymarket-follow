@@ -17,3 +17,4 @@ pnpm-lock.yaml -diff linguist-generated=true
 apps/poller/research/** -text
 apps/poller/comph/** -text
 apps/poller/trendh/** -text
+apps/poller/tomh/** -text

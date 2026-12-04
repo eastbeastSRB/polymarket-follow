@@ -26,3 +26,5 @@ apps/poller/copyh
 apps/poller/comph
 # TREND-H's frozen files (its rules, programs, references and checker): hashed at its freeze.
 apps/poller/trendh
+# TOM-H's frozen files (its rules, programs, references and checker): hashed at its freeze.
+apps/poller/tomh

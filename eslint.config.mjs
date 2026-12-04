@@ -12,6 +12,7 @@ export default defineConfig(
       "apps/poller/research/**",
       "apps/poller/comph/**",
       "apps/poller/trendh/**",
+      "apps/poller/tomh/**",
     ],
   },
   {
