@@ -1,5 +1,73 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — FABLE-AUDIT AND FABLE-HORIZON REPORTED;
+CHECKED; THE OWNER RULES NEXT, ~12:59Z):
+
+**Both reviews ran 12:26Z → ~12:55Z** (reports
+`docs/reviews/fable-audit-2026-12-04.md` and
+`docs/reviews/fable-horizon-2026-12-04.md`).
+- Peak contexts: 507k and 515k. The access scans found only reads of the
+  supervisor's `verify\`, which the AUDIT brief allows.
+- **The cost, read from the plan meter:** 5-hour 5% → 54%, weekly (all
+  models) 71% → 77%, weekly Fable 0% → 13%.
+
+**FABLE-AUDIT: no verdict is taken back.** It recomputed 14 headline
+results equal. Three things were measured too harshly; none turns a fail
+into a pass:
+- **H1, TOM's null held TOM's own days:** 6.2 of a trade's 20.1
+  candidate holds overlap a month's turn. Cleaned of them, the null's mean
+  is −0.0153, not +0.0144, and TOM's excess is **+0.137 R (t 3.70)**;
+  1990–2011 +0.125 (t 3.05); 2002–2011 +0.109 (t 1.71).
+  - **The supervisor recomputed this on its own path, all equal**
+    (`verify\SCREEN-6\check-tom-clean.cjs`). SCREEN-6's 1,504 nulls were
+    reproduced first.
+- **H1, TOM's bar counted screened lines:** z 2.88 for "5 lines tried",
+  while EDGE-RESEARCH's budget ("one idea uses z 2.58") and COMP-H's
+  precedent count only lines that reach the sealed years.
+  - With the clean null at z 2.58, the audit puts a clear answer for TOM
+    alone at about even odds: KEEP 57% if as screened, DROP 57% if zero.
+  - Counting forward months at one look a year: 67% by 2028, 77% by 2031.
+  - Not yet recomputed by the supervisor; a re-plan would.
+- **H2:** the 2012+ daily index files may be CFD bars on the UTC day,
+  not the explore years' cash-index bars. The rule must name its session
+  times.
+- **H3:** "+0.10 R a trade" is not horizon-neutral (0.06–0.31 of a
+  trade's sd), and 5 bps overcharges index CFDs.
+- **M1:** FOMC-DAY was set aside as "gone after 2015" on an abstract.
+  Its status is disputed, and it is a possible partner (r 0.10–0.13 with
+  TOM).
+- Also: no fresh design review of a screen before its rules are fixed
+  (M3); BID-only hourly artefacts at 21:00Z the size of the edges measured
+  (M4); the literature already covers parts of the sealed years (M5);
+  stale opens are common to 2004 but move TOM at most +0.006 R (L1).
+
+**FABLE-HORIZON:**
+- **Finotive's terms** (read again at the source by a separate fetch,
+  2026-12-04; the page shows no date):
+  - 7.12 counts a Swap-Free account as misused when over half a payout
+    cycle's realised profit comes from trades profitable only because no
+    swap was charged. Its examples are rollover-crossing trades, and
+    holding a strongly trending instrument over one calendar week.
+    Remedies run up to closure and payout rejection.
+  - 7.10 allows only an EA the trader genuinely developed, owns and
+    controls.
+  - 8.8.3 forbids EAs on the "2-Step Solo" account (from the page's
+    summary).
+  - 8.2 sets the 2-Step targets at 7.5% and 5.0% (Solo: 10% and 5.0%).
+  - The Swap-Free add-on is listed in section 4 for a religious-compliance
+    purpose.
+- **The goal worked backwards:** TOM alone at the size its 20.6 R
+  drawdown allows makes about +0.26% a month (SCREEN-6, equal), so
+  passing both phases takes about 40 months. About 3 independent lines of
+  TOM's quality, or one twice as strong, would take about a year.
+- **First pick: SYSTEM-MATH** (hours, no new data). Then TOM's one frozen
+  test, and the owner's own MT5 history and spreads.
+- A stop list for hour-scale flows at a taker's cost; and method changes
+  (judge by the month, halve published sizes, a swap line, a scoreboard).
+
+**Nothing is decided here.** The supervisor puts the merged next steps to
+the owner.
+
 2026-12-04 (the owner's ruling and the supervisor's — FABLE-REVIEW-2
 APPROVED, RUN AS TWO FABLE 5.2 REVIEWS, ~12:26Z):
 

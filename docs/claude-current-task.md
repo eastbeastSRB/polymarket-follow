@@ -127,12 +127,17 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
 
 ## Next up — IN ORDER
 
-1. **The owner's next direction, with TOM-H held and no partner found.**
-   - FABLE-REVIEW-2, a cold review of all the research so far, is
-     proposed; it starts only on the owner's explicit yes (its brief is in
-     the supervisor's folder and is brought up to date first).
-   - Otherwise: TOM-H at a lower bar, knowingly; or a new partner
-     mechanism, screened first.
+1. **The owner rules on the two Fable reviews** (FABLE-AUDIT and
+   FABLE-HORIZON, `docs/reviews/fable-*-2026-12-04.md`; decisions
+   2026-12-04). The supervisor's merged proposal:
+   - TOM-H-PLAN-2, a plan only: the clean null (excess +0.137 R, t 3.70,
+     recomputed), z by the budget's rule, forward looks, the 2012+ index
+     bars' format first;
+   - SYSTEM-MATH: the goal worked backwards (TOM alone ≈ +0.26% a month);
+   - a full reading of FOMC-DAY's post-2015 evidence (a possible partner);
+   - the owner's own steps: Finotive in writing on terms 7.12 (swap-free
+     misuse) and which account type is held; optionally MT5's history and
+     spreads.
 2. **The download** of the decide years finishes by itself. Its manifest
    (`manifest-day.tsv`) is written at the end.
 3. **The looks of 2026-12-19:** the paper experiment's and MARKET-1's
