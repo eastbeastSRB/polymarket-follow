@@ -1,5 +1,59 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — SYSTEM-MATH: THE DAILY LIMIT DECIDES; A
+PARTNER'S TARGET; IDEA-HUNT STARTED, ~13:54Z):
+
+**SYSTEM-MATH** (report `docs/reviews/system-math-2026-12-04.md`; Opus
+5.5; peak context 306k; access scan clean):
+- **What it did:** a block bootstrap of the explore years' real months,
+  with the daily path inside, under each Finotive programme's rules read
+  from the terms and the checkout (10,000 paths a cell).
+- **Runs:** one main run (400 cells), and one supplementary run the
+  supervisor approved:
+  - TOM at close-to-close marks, a plan item it had missed;
+  - a bug fixed in the "partners on other days" row;
+  - SCREEN-6's TOMS beside;
+  - the risk at which daily breaches fall under 10%.
+- **Its own independent check:** 13 ok.
+- **The supervisor's check:** the line-worth table recomputed from
+  SCREEN-6's trades, all equal (`verify\SYSTEM-MATH\check-months.cjs`).
+  - TOM: +0.491 R a month, S 0.157 over 1990-12 → 2011.
+  - TOMS: +0.508 R a month, S 0.171.
+
+**The findings:**
+- **The 4.5% daily limit decides plain TOM, not the 9%.** The limit is
+  measured on the prior closing balance with open losses counted (§7.4).
+  - TOM's 5 stacked index longs had 3 of 252 turns at −10 R at the lows,
+    so above about 0.43% a trade (0.53% at closes) one bad turn ends the
+    account.
+  - **TOMS, SCREEN-6's 2·ATR-stop beside line, never breaches the daily
+    limit up to 0.6% a trade.**
+- **On the owner's 2-Step:**
+  - no edge passes 28% (49 months);
+  - TOM alone 71% (79% at closes; TOMS 83%) in about 39 months, about
+    0.21% a month;
+  - TOM + 2 lines like it 92% in about 30 months; TOM + 4 84% in about 18.
+- **Finotive's programmes tabled** (some prices inferred):
+  - Pro 2-Step (5%/10%, from $50K) suits slow lines best;
+  - Instant pays soonest but loses the account more often;
+  - the 2-Step Solo forbids EAs.
+- **Own money,** TOM alone at 0.5% a trade: about 2.9% a year.
+
+**Passed on:**
+- To TOM-H-PLAN-2: name the version judged (TOM or TOMS) before any
+  2012+ outcome, with both versions' odds.
+- **Open for the owner:** §7.20's inactivity rule ("without executing any
+  trade") does not say whether a close counts. TOM's openings are more
+  than 30 days apart in 45% of months.
+
+**IDEA-HUNT is started** (Sonnet 5.5, max; the owner's yes 13:31Z). Its
+target comes from SYSTEM-MATH: a partner of at least TOM's steadiness (S
+about 0.15), independent of TOM's months, ideally on other days, with a
+bounded worst day, held for days, from another asset, side or relative
+trade.
+- It measures no price outcome.
+- Brief: `workers/IDEA-HUNT/brief.md` in the supervisor's folder.
+
 2026-12-04 (the supervisor — FOMC-DAY-READ: THE PRE-FOMC DRIFT IS
 DISPUTED, NOT GONE, AND TOO SMALL TO BE TOM's PARTNER; THE SEALED INDEX
 BARS CHANGE KIND, ~13:42Z):
