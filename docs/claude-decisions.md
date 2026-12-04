@@ -1,5 +1,48 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — SCREEN-7: NO PARTNER FOR TOM; REBAL-ME AND
+FOMC-WK FAIL; TOM-H STAYS HELD):
+
+**SCREEN-7** ran REBAL-ME once (06:38Z) and FOMC-WK with FOMC-DAY once
+(06:41Z, calendar `da765f7b…`), on the 818 explore files (hash
+`61edcb46…d977`), with SCREEN-5's and SCREEN-6's modules imported
+unchanged. Its report: `docs/reviews/screen-7-2026-12-04.md`.
+
+| Line | n | m at 5 bps | t | excess over its null (t) | correlation with TOM | t ÷ √months | verdict |
+|---|---|---|---|---|---|---|---|
+| REBAL-ME (1997-09 → 2011) | 859 | +0.023 | 0.73 | +0.041 (1.18) | −0.001 | 0.055 | FAIL |
+| FOMC-WK, all 302 even weeks (1994-02 → 2011) | 302 | +0.094 | 1.93 | +0.055 (1.11) | +0.21 | 0.132 | FAIL |
+| FOMC-DAY (beside) | 431 | +0.079 | 4.05 | +0.095 (4.88) | +0.16 | — | decides nothing |
+
+- **REBAL-ME:** the right shape for a partner (independent of TOM), but
+  far too weak. A mid-month placebo earns the same (+0.020), so nothing
+  is special about month-end in index prices. Before 1997-09 it lost
+  (−0.081).
+- **FOMC-WK:** just below the bar, and its gain sits on TOM's own days.
+  The 177 weeks that touch none of TOM's days earn +0.032 (t 0.52), the
+  125 that touch them +0.181. So it would repeat TOM rather than partner
+  it.
+- **FOMC-DAY** reproduces the published drift on its own authors' years,
+  but its 2010–11 trades are already negative (−0.017), as the literature's
+  fade after 2015 says.
+- **The supervisor's check:** n, m, SE, G, t and the excess of every line
+  are recomputed equal from the runs' `trades.json`. The worker's check7,
+  written apart from its engine, re-simulated every row equal.
+
+**So:**
+- **No partner for TOM was found.** The combined frozen test has nothing
+  to combine.
+- **TOM-H stays held** by its plan gate (about 1 in 3), and the decide
+  years 2012+ stay unopened.
+- **The count of lines tried on the explore years stays 7.** FOMC-DAY
+  decides nothing.
+- **Closed:**
+  - equity month-end rebalancing and the Fed-cycle lines, as partners;
+  - REBAL-ME's pre-1997 sign and FOMC-DAY are not chased: both were seen
+    after the look.
+- **Any new partner search starts from a different mechanism,** screened
+  first, with its rules fixed before any look.
+
 2026-12-04 (the owner's ruling — THE FED's FOMC CALENDAR APPROVED):
 
 **The owner (~06:25Z):** "yeah, very good ma men! you can fetch it of
