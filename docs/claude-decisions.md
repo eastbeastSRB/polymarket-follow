@@ -1,5 +1,47 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the owner's rulings — THREE NEXT STEPS IN PARALLEL; THE
+ACCOUNT'S FACTS; THE SWAP-FREE CLAUSE SET ASIDE, ~13:24Z):
+
+**The owner** (~13:15Z): "ok, let's start all 3 parallel".
+- **TOM-H-PLAN-2** (Opus 5.5, max): IDX-TOM's frozen test re-planned with
+  FABLE-AUDIT's corrections, as a plan only.
+  - The excess over the clean null decides.
+  - z options 2.58 / 2.33 / 2.88; the owner rules on z before any outcome.
+  - Forward-counting looks; HORIZON's decision line as an option; a
+    TOM + FOMC-DAY variant as an option.
+  - **The 2012+ index bars' format first,** through a format-facts reader
+    whose exact outputs the supervisor approves before it runs once. It
+    may print only rows, flat, Sunday and Saturday rows, stamp hours,
+    gaps, and the share of opens at the previous close; no return, no
+    price level, nothing per month.
+- **SYSTEM-MATH** (Opus 5.5, xhigh): the goal worked backwards on the
+  explore years' real results and the prop-firm rules: what a passing
+  system looks like, each line's worth, and the swap line.
+  - It folds in the owner's ask for a Finotive-only survey ("what
+    everything exist and what will fit the best"): every programme's
+    rules and price, read at the source.
+- **FOMC-DAY-READ** (Sonnet 5.5, xhigh): the pre-FOMC drift's evidence
+  after 2015 and 2019, read in full; no price is read.
+
+**The owner's account** (the owner's screenshots and
+`E:\coding\02-finotive-rules.md`, 2026-12-04):
+- Finotive, Challenge → Two Step, $10K, with the swap-free add-on: no swap
+  and no overnight interest. Not the "2-Step Solo", which forbids EAs.
+- The current rules page:
+  - +7.5% then +5%; 2 profitable days (≥ 0.5%) a phase; 4.5% daily and 9%
+    static maximum drawdown;
+  - strike rules (5 strikes close the account): floating loss at most 2%
+    a symbol, open notional at most 3,000%;
+  - recoverable rules: under 20% of profit from holds under 2 minutes, and
+    from trades opened and closed 21:00–22:59 UTC;
+  - funded: payouts on demand up to a 95% split.
+
+**The swap-free clause (terms 7.12):** the owner will not ask Finotive.
+The research assumes no limit from it and keeps the venue open: "it can't
+depend on Finotive, there is X platform on internet". A swap line stays
+beside every multi-day result, for venues that charge swap.
+
 2026-12-04 (the supervisor — FABLE-AUDIT AND FABLE-HORIZON REPORTED;
 CHECKED; THE OWNER RULES NEXT, ~12:59Z):
 
