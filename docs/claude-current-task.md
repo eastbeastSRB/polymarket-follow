@@ -19,7 +19,7 @@ firm (Finotive):**
 - TREND-D, the daily 20-day breakout: on 17 coins, TREND-H says TOO FEW TO
   TELL (+0.17 R). On 43 currencies, metals and indices 1980–2011, SCREEN-5
   says **FAIL** (+0.016 R, 2026-12-04).
-- **SCREEN-6: IDX-TOM, the turn of the month on 5 stock indices, PASSES** (+0.121 R, t 3.48); its frozen test on 2012–26 waits for the owner's yes.
+- **SCREEN-6: IDX-TOM, the turn of the month on 5 stock indices, PASSES** (+0.121 R, t 3.48), but its frozen test is held by the plan gate, and SCREEN-7 found it no partner.
 
 The plan is the plan page (docs/claude-master-plan.md); what exists is
 architecture.
@@ -85,6 +85,17 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
     - the supervisor re-simulated it from the raw files, equal row by row;
     - TREND-50, TREND-100 and IDX-DIP fail; the trend family fades by
       decade.
+  - **TOM-H is held by its plan gate** (`docs/reviews/tom-h-plan-2026-12-04.md`):
+    - a clear answer is about 1 in 3, with 180 month turns and the
+      indices moving together;
+    - a combined test with 1–2 uncorrelated partners would answer.
+  - **SCREEN-7 found no partner** (`docs/reviews/screen-7-2026-12-04.md`):
+    - REBAL-ME +0.023 R, too weak;
+    - FOMC-WK +0.094, its gain sitting on TOM's days;
+    - FOMC-DAY beside, fading.
+
+    The Fed's calendar (FED-CAL) is in `F:\polymarket-follow-research\FED\`,
+    and 7 more Finotive indices are downloading.
 - **The owner's MT5 costs** (decisions 2026-12-02/03):
   - BTC and ETH: 0.03% a deal;
   - EURUSD and XAUUSD: under 0.5 bps a round trip;
@@ -97,13 +108,13 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
 
 ## Next up — IN ORDER
 
-1. **IDX-TOM's frozen test on 2012-01 → 2026-12, on the owner's yes:**
-   - **its plan first,** with the plan gate: about 890 trades in ~179
-     months; t of roughly 2.4–2.7 at the screen's m, against a z near 2.9
-     for the 5 lines tried;
-   - z, B, the stop version and the indices are all decided before any
-     2012+ outcome;
-   - the cleaning rule is rechecked on 2012+ format facts.
+1. **The owner's next direction, with TOM-H held.**
+   - The candidates:
+     - a crypto flow round (funding, options expiries, ETF flows,
+       weekends) on the Binance data already held;
+     - intraday index flows, which need hourly data and the owner's yes;
+     - TOM-H at a lower bar, knowingly.
+   - Any partner for TOM must come from a new mechanism, screened first.
 2. **The download** of the decide years finishes by itself. Its manifest
    (`manifest-day.tsv`) is written at the end.
 3. **The looks of 2026-12-19:** the paper experiment's and MARKET-1's
@@ -129,7 +140,7 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
   - the download made robust (rotating addresses, patient retries);
   - the explore files checked;
   - **SCREEN-5: TREND-D FAILS**;
-  - **SCREEN-6: IDX-TOM PASSES**, the other three fail.
+  - **SCREEN-6: IDX-TOM PASSES**, the other three fail; TOM-H held by its gate; FLOW-IDEAS, FED-CAL and SCREEN-7: no partner.
 
 Recorded in:
 - decisions 2026-12-02/03/04 and docs/reviews;
