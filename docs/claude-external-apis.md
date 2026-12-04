@@ -789,3 +789,63 @@ DOWNLOAD GOES AHEAD"). Static files, keyless, read only; plain `curl`.
     2022-01, WOO 2022-02, APT 2022-10. All run to 2026-10.
   - **Integrity (`verify\BINANCE\check-h1b.out`):** 0 bad, duplicate,
     out-of-order or off-hour rows. Missing hours per pair 1–25.
+
+### Dukascopy's public candle files (`https://datafeed.dukascopy.com/datafeed/`)
+
+The owner approved them for private research (decisions 2026-12-03,
+"DUKASCOPY APPROVED"); MKT-DATA's report has the source comparison
+(`docs/reviews/mkt-data-2026-12-03.md`).
+
+**What the files are** (verified by the supervisor and SCREEN-5,
+2026-12-03/04; scripts in the supervisor's `verify\DUKASCOPY\`):
+- **The path:** `<ID>/<YYYY>/BID_candles_day_1.bi5`, one file per instrument
+  and year. There is no key and no account.
+- **The format:** LZMA, decoded with `xz --format=lzma -dc`. Records are
+  24 bytes, big-endian:
+  - int32 seconds from the year's start, one row per calendar day at
+    00:00Z;
+  - int32 open, close, low and high, in points;
+  - float32 volume.
+- **A row with O = H = L = C is not a trading day.** Weekends are flat.
+  14,477 Sunday stubs were found in 1980–2011, and no Saturday rows.
+- **The point divisors,** verified by known levels:
+  - currency pairs: 1e5;
+  - JPY and HUF pairs: 1e3;
+  - metals and indices: 1e3.
+
+  For example, US500 closed 1990-01-02 at 359.69, 1980-01-02 at 105.76;
+  FRA40 opened at 1,000 on 1987-12-31; EURUSD was 1.18005 on 1999-01-04.
+- **Each instrument's first daily year** is in Dukascopy's metadata
+  (`startYearForDailyCandles`; the copy is `verify\DUKASCOPY\duka-meta.json`).
+  US500 starts in 1980, the FX majors in 1986, the euro pairs in 1999.
+
+**Quality, on the 818 files of 1980–2011** (`check-explore.out`, SCREEN-5's
+counts):
+- 0 missing files, 0 shape errors, 0 non-positive prices.
+- **Bad bars:** 5,386 bars (2.4%) have the open or close outside [L, H];
+  2,286 of them by more than 10 bps.
+  - Most are a bad open on dates shared across pairs (1999-12-17,
+    2000-04-28, 2000-10-25, 2004-05-07/10).
+  - **Spikes:** USDHKD 2001-09-20 opens at 104.86 against 7.80.
+  - **A corrupt block:** USDZAR 2003-08-04 → 2003-12-16, closes 9–38
+    against a true rate near 7.5.
+- **Gaps:** 107 runs of five or more flat weekdays. The longest gap a
+  trade crossed is CADJPY 2002-01 → 03, 84 days.
+- **Persistent bad wicks:** EURNZD 2000-09/10 and 2002-11 → 2003-01;
+  XAGUSD 2003-05 → 11.
+
+**Behaviour, 2026-12-03** (the supervisor's download log, `fetch-day.log`):
+- **The name is DNS-balanced:** `datafeed.dukascopy.com` →
+  `datafeed.cloud.dukascopy.com` → `datafeed.66proxymity88.net`, with TTLs of
+  33–110 s. It resolved to 194.8.15.180, 16.62.187.25 and 16.62.244.190, and
+  TLS is valid for `datafeed.dukascopy.com` on each.
+- **About a third to a half of the requests failed, at every address:**
+  - 503 "No server is available to handle this request";
+  - connect timeouts and resets;
+  - one TLS error.
+
+  The same file passed a minute later.
+- **Answers took 5–20 s.**
+- **A 429 came after about 10 quick requests** (MKT-DATA, 03:19Z).
+- **The pace achieved:** at one request every 30 s, between 25 and 68 files
+  an hour. Nights were faster.
