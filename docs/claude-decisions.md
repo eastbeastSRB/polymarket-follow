@@ -1,5 +1,41 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the owner's rulings — EVERY RED-TEAM FIX ACCEPTED; THE BUILD
+STARTS RIGHT AFTER THE PLAN'S REVISION, ~15:00Z):
+
+**The owner** (~14:59Z): "yeah, i approve all fixes, start with it. also
+we will start build immediately after that if that next step, no matter
+how tokens i have. we will work until i got 99% used for this week, then
+we will pause and start after Monday reset". Fixed before any 2012+
+outcome:
+- **B1:** KEEP when excess − k·SE > 0, k = 2.79, 2.99, 3.03, 3.05, 3.05,
+  3.05 at looks 1–6. DROP when excess + d·SE < B, d = 2.69, 2.89, 2.93,
+  2.95, 2.95, 2.95. The total false KEEP stays at 0.5% on the real
+  months' shape.
+- **B2:** the build's guards as plan text, before the build: the home
+  `apps/poller/tomh/`; byte copies of the bench with their folders; the
+  freeze list; the gate; the checker; the order; the crash and
+  disagreement rules. The durable copies are made (decisions 2026-12-04,
+  "TOM-H-REDTEAM REPORTED").
+- **S1–S9 as the red-team wrote them:**
+  - S1: page 1's odds at realistic noise, with the half-size row;
+  - S2: B = 0.15, stated honestly;
+  - S3: no verdict on any beside line;
+  - S4: Check 1 mechanical, with its tripwire;
+  - S5: the placebo;
+  - S6: the Sunday-row cross-check on XAUUSD and EURUSD 1999–2011;
+  - S7: holiday-evening rows listed, not folded;
+  - S8: the forward-look procedure;
+  - S9: the account facts on page 1.
+- **P3 rides beside,** with its definition as plan text and its explore
+  reading recorded first. **P2 and P4 stay out.**
+- **Run.** The build starts as soon as the revised plan is committed and
+  checked, not after the weekly reset. Work pauses only at about 99% of
+  the week's usage, and resumes after the reset.
+- **The owner on the forward looks:** waiting for them is not a plan.
+  If look 1 says "too few to tell", the work moves on to other lines; the
+  yearly looks run on their own and decide nothing before they come.
+
 2026-12-04 (the supervisor — TOM-H-REDTEAM REPORTED: SAFE TO BUILD AFTER
 TWO CHANGES; THE ODDS ABOUT EVEN AT LOOK 1; THE BENCH COPIED, ~14:55Z):
 
