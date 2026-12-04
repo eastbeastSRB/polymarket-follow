@@ -1,5 +1,53 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — TOM-H-PLAN-2 REPORTED AND CHECKED: TOMS
+JUDGED, ABOUT EVEN ODDS NOW AND BETTER FORWARD; THE OWNER RULES NEXT,
+~14:01Z):
+
+**TOM-H-PLAN-2** (plan `docs/reviews/tom-h-plan-2-2026-12-04.md`,
+commits 169ffa8 and 8f9e315 by the worker; Opus 5.5; peak context 445k;
+access scan: only reads of the supervisor's `verify\`):
+- **The version judged: TOMS,** SCREEN-6's 2·ATR-stop line. Plain TOM
+  goes beside.
+  - Why: the owner's 4.5% daily limit. TOM's 5 stacked longs reached
+    −10.3 R at the lows (1998-08-05), a breach above 0.44% a trade.
+  - TOMS's worst day was −5.0 R, a breach only above 0.90%.
+- **The statistic:** TOMS's excess over the clean null, the same stop on
+  every candidate hold, with candidates touching any month's turn left
+  out.
+- **The level:** 0.5%, z 2.58 for one look (EDGE-RESEARCH's "one idea";
+  COMP-H's precedent). B is 0.15.
+- **The looks:** look 1 now on 168 turns (Dec 2011 → Nov 2025; 2026's
+  file does not exist yet), then one each January 2027–2031, with the
+  error spent by months (Lan–DeMets; bars 2.69 → 2.95).
+- **The odds:**
+  - as screened: KEEP 58% at look 1, 73% by 2031;
+  - at the 1990–2011 size: 54% → 68%;
+  - if nothing: DROP 64% → 79%;
+  - the held plan gave 28% / 31%.
+- **The bars:** the sealed index bars switch to CFD bars in 2013, with
+  Sunday rows and trading on most exchange holidays. The rule stays on
+  the bars as recorded; the clean null is built from the same bars.
+- **Not recommended:** TOM + FOMC-DAY (it answers less often at the
+  halved size), and HORIZON's decision line (a 16.6% false yes).
+- **Build:** about 5½ h.
+
+**The supervisor's checks:**
+- **TOMS's clean excess recomputed on its own path, equal:** +0.1413 R
+  (t 4.01); 2002–2011 +0.1262 (t 2.08)
+  (`verify\SCREEN-6\check-toms-clean.cjs`). SCREEN-6's 1,504 TOMS trades
+  and nulls were reproduced first.
+- **The look-1 odds recomputed by hand from the normal model,** equal:
+  - SE = 0.6355 / √168 = 0.0490;
+  - KEEP = Φ(0.1413 / 0.0490 − 2.58) = 61.9% (one look);
+  - DROP = Φ(0.15 / 0.0490 − 2.58) = 68.5%.
+
+**For the owner's ruling, before any sealed byte:** the version judged
+(TOMS), the level (0.5%), alone, the forward looks to 2031, B 0.15, the
+bars as recorded, look 1 now, and run or hold. The owner asked
+(2026-12-04) that Fable red-team TOM's final plan before the freeze if
+TOM shows better than at first; it does (58% against 28%).
+
 2026-12-04 (the supervisor — SYSTEM-MATH: THE DAILY LIMIT DECIDES; A
 PARTNER'S TARGET; IDEA-HUNT STARTED, ~13:54Z):
 
