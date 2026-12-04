@@ -1,5 +1,41 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the owner's ruling — TOM-H HELD BY THE PLAN GATE; ONE COMBINED
+FROZEN TEST AFTER SCREEN-7):
+
+**TOM-H-PLAN's gate** (outline 05:59Z; the explore trades only, with no
+2012+ byte read): **NO, a clear answer is about 1 in 3.**
+- 2012–26 holds about 180 month turns.
+- The 5 indices' trades in one month correlate 0.57–0.66, so a month is
+  worth little more than one index.
+- **The projected SE is about 0.047.** KEEP / DROP / too few to tell, at
+  z 2.88 (5 lines at a 1% family):
+  - at the screen's size, 38 / 0 / 62%;
+  - at 1990–2011's size (+0.098 R, t 2.49, without the 1980s' old bars),
+    22 / 1 / 78%;
+  - if TOM is zero, 0.2 / 37 / 62%.
+- **Nothing tried passes:**
+  - the 7 more indices cut the SE by 2%, with a floor of 0.044;
+  - one look or two, B, the stop, winsorizing: none passes;
+  - about 243 months would be needed.
+- **Judged on m, a long-only line would also carry 2012–26's rise;** the
+  excess over the null is immune to it.
+
+**The supervisor recommended holding it, and the owner agreed (~06:04Z):**
+"ok, let's do as you recommended."
+- **TOM-H is not built.** The decide years 2012-01 → 2026 stay unopened.
+- The gate report and the design that would be built are in
+  `docs/reviews/tom-h-plan-2026-12-04.md`: the excess over the null, z
+  2.88, B +0.11, no stop, the 5 indices, the December 2011 turn included,
+  one look.
+- **After SCREEN-7:**
+  - if it passes lines whose monthly results are roughly uncorrelated with
+    TOM's, **one frozen test of a pre-registered combined system** (TOM
+    plus those lines, one statistic, one z) is planned on 2012–26;
+  - its plan gate comes first;
+  - the gate report's "combined test" section says what such lines would
+    need to look like.
+
 2026-12-04 (the owner's rulings — THE 7 MORE INDICES APPROVED; SCREEN-7,
 A NEW INVESTIGATION OF FLOW AND CALENDAR IDEAS, YES):
 
