@@ -1,5 +1,34 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — THE FUNDING FILES IN; FUND-SQUEEZE's STEP 0
+MET; ITS RUN APPROVED, ~09:17Z):
+
+**The funding files:**
+- 2,227 zips for the 30 coins, 2020-01 → 2026-11. Every `.CHECKSUM` is
+  equal, none failed, and there is no gap after a coin's start.
+- `manifest-funding.tsv` sha256 `93eb7b04…`, in
+  `F:\polymarket-follow-research\BINANCE\funding\`, read-only.
+- Columns: calc_time (ms), funding_interval_hours, last_funding_rate.
+- 216,591 settlements, every one on the hour.
+
+**FUND-SQUEEZE's step 0** (funding only, no price read):
+- **explore 2020-01 → 2022-12:** 4,142 events (|rate| ≥ 0.10%) in 35 of
+  36 months, so the condition (n ≥ 200 in at least 24 months) is met;
+- **decide 2023-01 → 2026-10:** 1,517 events in 45 months.
+- The explore events cluster in 2021-01 → 04 (62%).
+
+**The run is approved,** with one more line beside, fixed before any look
+and deciding nothing: the month-weighted m (the mean of the monthly means
+at 20 bps) with its t over months.
+
+**EXPIRY-REV**, run 07:44Z, **FAILS:**
+- m −0.047 R at 12 bps, n 314, t −1.31;
+- its excess over non-Friday days is +0.007 (t 0.20);
+- the average gross move is +12 bps.
+
+The supervisor recomputed it equal. The full record follows with SCREEN-9's
+report.
+
 2026-12-04 (the supervisor — SCREEN-8's PLAN APPROVED BEFORE ANY LOOK,
 ~07:45Z):
 
