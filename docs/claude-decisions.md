@@ -1,5 +1,35 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the owner's rulings — TOM-H-PLAN-2's SETTINGS ACCEPTED
+BEFORE ANY SEALED BYTE; A FABLE RED-TEAM OF THE PLAN BEFORE THE BUILD,
+~14:15Z):
+
+**The owner** (~14:13Z): "I agree with everything, we will proceed as you
+suggested, you can run Fable". Fixed now, before any 2012+ outcome is
+read:
+- **The version judged: TOMS** (SCREEN-6's 2·ATR-stop turn of the month
+  on US500, US100, UK100, FRA40 and JPN225). Plain TOM goes beside.
+- **The statistic:** TOMS's excess over the clean null, as
+  `docs/reviews/tom-h-plan-2-2026-12-04.md` defines it. m goes beside.
+- **The level:** 0.5% in total, z 2.58 for one look. B is 0.15.
+- **TOMS alone,** with no FOMC-DAY partner.
+- **The looks:** look 1 on the 168 turns Dec 2011 → Nov 2025, then one
+  look each January 2027–2031, the error spent by months as the plan
+  sets.
+- **The bars:** as recorded, the rule stated period by period in session
+  terms as the plan sets; no hourly rebuild.
+- **Run, not hold.**
+
+**Next:**
+- **TOM-H-REDTEAM** (Fable 5.2, max): a cold red-team of the plan before
+  the build, as the owner asked on 2026-12-04 ("we will use Fable next on
+  TOM's final plan before we freeze it", if TOM shows better than at
+  first: 58% against 28%).
+- Then the build (about 5½ h), its Final review, the freeze, and look 1.
+- **The build waits for the red-team's findings and the weekly usage
+  reset** (weekly at 80% on 2026-12-04 14:02Z, resetting 2026-12-07
+  02:00Z), unless the owner says otherwise.
+
 2026-12-04 (the supervisor — TOM-H-PLAN-2 REPORTED AND CHECKED: TOMS
 JUDGED, ABOUT EVEN ODDS NOW AND BETTER FORWARD; THE OWNER RULES NEXT,
 ~14:01Z):
