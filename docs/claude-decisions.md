@@ -1,5 +1,54 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — CAUSE-TEST: TREASURY-EOM PASSES ITS SCREEN
+AFTER THE PAPER; THE MONTH-END CASH CYCLE IS ALIVE AFTER 2018, ~15:09Z):
+
+**CAUSE-TEST** (report `docs/reviews/cause-test-2026-12-04.md`; Opus 5.5;
+peak context 254k; access scan clean):
+- **Run once:** 15:06:01Z, outside 10:25–11:15Z. check.mjs ALL OK on 61
+  numbers.
+- **Replication first:** sample B (1990–2018) matched Hartley and Schwarz
+  in the proof run. Gross +21.1 bps a month (t 5.0), 62% positive,
+  Sharpe 0.93.
+- **TREASURY-EOM, sample C (2019-01 → 2026-11, 95 months, read once):
+  PASS on every count.**
+  - +16.54 bps a month after 2 bps, t 2.25 (against the bar's 2.0);
+  - +14.54 at 4 bps;
+  - excess over the month's other 3-day holds +26.20 (t 3.23);
+  - S 0.230, against 0.234 if the paper's size held after cost;
+  - 7 of 8 years positive; 2026 so far −14 bps a month.
+- **The supervisor recomputed C and B from FRED's raw CSVs, all equal**
+  (`verify\CAUSE-TEST\check-eom.cjs`): C n 95, +16.54, t 2.25, S 0.230;
+  B gross +21.09, t 4.55.
+- **Beside, deciding nothing:**
+  - the 5-year passes the same counts (+9.95, t 2.33); the 2-year shows
+    little (+0.59);
+  - before 1990, nothing (+2 bps);
+  - **its months are independent of TOM's: r +0.02** (TOMS, 1990-12 →
+    2011-11);
+  - **P5 went the other way:** Friday month-ends were weaker in C and in
+    B;
+  - PRETOM's spread read shows the same pattern as 1990–2018 (+4.4 bps a
+    day in the window against +0.9) but cannot decide (t 0.48 by month).
+- **The month-end-cycle register:** 1 line tried, 1 passed.
+
+**What it means:**
+- **Independent evidence that TOM's cause still works after 2018,** got
+  without touching TOM's sealed years.
+- **Recorded as is.** No Friday filter, no other window, no other
+  maturity: any of those would be chosen after the look.
+- **It cannot join TOM's frozen test as a decider:** its 2019–2025 months
+  are now read, and its 2012–2018 months are the paper's.
+- **It is a candidate second line for a system.**
+  - On SYSTEM-MATH's arithmetic, a partner of S about 0.23, independent
+    of TOM, is better than the "line like TOM" that took the 2-Step pass
+    from 71% to about 91%.
+  - It needs a venue with Treasury futures or CFDs (Finotive lists no
+    bonds), which is the owner's call.
+  - Its next proof is forward months.
+- **Proposed:** a free forward paper record by the month from FRED's
+  daily file. Nothing is decided here.
+
 2026-12-04 (the owner's rulings — EVERY RED-TEAM FIX ACCEPTED; THE BUILD
 STARTS RIGHT AFTER THE PLAN'S REVISION, ~15:00Z):
 

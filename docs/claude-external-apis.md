@@ -790,6 +790,31 @@ DOWNLOAD GOES AHEAD"). Static files, keyless, read only; plain `curl`.
   - **Integrity (`verify\BINANCE\check-h1b.out`):** 0 bad, duplicate,
     out-of-order or off-hour rows. Missing hours per pair 1–25.
 
+### FRED's H.15 Treasury yields and Ken French's data library (public files)
+
+Approved by the owner on 2026-12-04 for CAUSE-TEST (decisions 2026-12-04,
+"FRED'S YIELDS AND KEN FRENCH'S LIBRARY APPROVED"). Both were fetched once
+by the supervisor (2026-12-04 14:44Z) into
+`F:\polymarket-follow-research\FRED-YIELDS\`, read-only, with
+`manifest.tsv` (bytes, SHA-256).
+
+- **FRED:** `https://fred.stlouisfed.org/graph/fredgraph.csv?id=<ID>`,
+  for DGS10, DGS5, DGS2 and DTB3.
+  - HTTP 200 with `application/csv`; no key; public domain, citation
+    requested.
+  - Columns `observation_date,<ID>`, in percent.
+  - **A missing day is a blank cell, not "."** (CAUSE-TEST); LF line ends.
+  - DGS10 and DGS5 run from 1962-01-02, DGS2 from 1976-06-01, DTB3 from
+    1954-01-04; all through 2026-12-02 when fetched.
+  - H.15 yields are quoted around 3:30 pm ET, not at 4 pm.
+- **Ken French's data library:**
+  `https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/6_Portfolios_ME_Prior_12_2_Daily_CSV.zip`
+  (593 KB; last-modified 2026-10-27).
+  - One CRLF CSV inside, built from the 202609 CRSP database.
+  - A value-weighted block (1926-11-03 → 2026-09-30), then an
+    equal-weighted block.
+  - Missing values are −99.99 or −999.
+
 ### Dukascopy's public candle files (`https://datafeed.dukascopy.com/datafeed/`)
 
 The owner approved them for private research (decisions 2026-12-03,
