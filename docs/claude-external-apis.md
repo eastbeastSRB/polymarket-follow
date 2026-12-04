@@ -825,6 +825,23 @@ The owner approved them for private research (decisions 2026-12-03,
     `F:\polymarket-follow-research\DUKASCOPY\hour\` under calendar-month
     names (01–12), `manifest-hour.tsv` sha256 `002884a2…`.
   - 89 failed requests over 4 h 18 min, each passed on a retry.
+- **No yearly daily file for the current year:** all 12 indices'
+  `2026` files answered 404 on 2026-12-04 (`fetch-day.log`). A year's file
+  appears after it ends (assumed, not yet seen).
+- **The index files change kind after 2011** (TOM-H-PLAN-2's format-facts
+  reader, 2026-12-04 13:37Z: counts and dates only, no prices; decisions
+  2026-12-04). Every file has one row per calendar day stamped 00:00Z. On
+  US500, US100, UK100, FRA40 and JPN225:
+  - through 2012: no Sunday rows; cash-index sessions, with many stale
+    opens (US500 19–47% of opens within 0.5 bp of the previous close);
+  - 2013–15: some non-flat Sunday rows (11–32 a year on the US indices);
+  - 2016–17: none, and real opens (2–3% at the previous close);
+  - from 2018: about 50 non-flat Sunday rows a year, so a CFD with a
+    Sunday-evening session, and again many opens at the previous close
+    (US500 33–68%).
+  
+  Stale opens in 1980–2011 by index: FABLE-AUDIT's L1
+  (`docs/reviews/fable-audit-2026-12-04.md`).
 - **Each instrument's first daily year** is in Dukascopy's metadata
   (`startYearForDailyCandles`; the copy is `verify\DUKASCOPY\duka-meta.json`).
   US500 starts in 1980, the FX majors in 1986, the euro pairs in 1999.

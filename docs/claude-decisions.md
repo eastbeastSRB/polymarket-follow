@@ -1,5 +1,50 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — FOMC-DAY-READ: THE PRE-FOMC DRIFT IS
+DISPUTED, NOT GONE, AND TOO SMALL TO BE TOM's PARTNER; THE SEALED INDEX
+BARS CHANGE KIND, ~13:42Z):
+
+**FOMC-DAY-READ** (report `docs/reviews/fomc-day-read-2026-12-04.md`;
+Sonnet 5.5, peak context 319k, access scan clean; no price read):
+- **After 2011 the drift is about a third of print:**
+  - +16 bps a meeting, t 1.5, 2011-04 → 2023-12 (Knox and
+    Vissing-Jorgensen, FEDS 2026-023, Table 4; the same figures as
+    FABLE-HORIZON's separate reading);
+  - weak 2016–19 (Kurov et al.: +9 bps, t 1.3);
+  - back in 2020–23 (+37 bps, one working paper).
+- **This replaces the record's "gone after 2015"** (FLOW-IDEAS and the
+  SCREEN-7 entries, which stay as written): **weak 2016–2019, disputed
+  since, about a third of print after 2011.**
+- **Halved by the project's rule:** about +0.02 R a trade at 1 bp on
+  SCREEN-7's rule. SCREEN-7's open → close bar misses the overnight part
+  that survives.
+- **As TOM's partner on the sealed years:**
+  - 118 meetings; expected z about 1 (halved) to 2.1 (unhalved). The
+    supervisor recomputed the SE, 0.0194 × √144 / √118 ≈ 0.0214 R.
+  - Published studies already read 95 of the 118 meetings.
+  - **So FOMC-DAY is not a pre-registered partner in TOM's test.** It
+    stays beside, or becomes a forward-only paper line if the owner wants
+    one.
+- Its inputs went to TOM-H-PLAN-2 for the combined option's odds.
+
+**TOM-H-PLAN-2's format-facts reader** (approved 13:36Z after the
+supervisor read its code; ran once 13:37Z; 164 files; counts and dates
+only):
+- **The sealed index bars change kind.** For the 5 indices:
+  - 2012 is like the explore years;
+  - 2013–15 carry some Sunday rows (11–32 a year on the US indices);
+  - 2016–17 carry none, with real opens (2–3% of opens at the previous
+    close);
+  - **from 2018 about 50 Sunday rows a year,** a CFD with a
+    Sunday-evening session.
+- This confirms FABLE-AUDIT's H2. The plan writes TOM's rule against it
+  (the screens' Sunday fold, the session terms).
+- **Dukascopy publishes no yearly daily file for the current year** (all
+  12 indices' 2026 files 404). TOM's first look holds 168 turns, Dec 2011
+  → Nov 2025; 2026 joins at a forward look.
+- The index watcher was stopped: its count of 166 included the 12 missing
+  2026 files.
+
 2026-12-04 (the owner's rulings — THREE NEXT STEPS IN PARALLEL; THE
 ACCOUNT'S FACTS; THE SWAP-FREE CLAUSE SET ASIDE, ~13:24Z):
 
