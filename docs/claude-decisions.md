@@ -1,5 +1,28 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor and the owner — TOM-H's RULES COMMITTED; THE
+BUILD, THE CHECKER AND BOND-VENUES RUNNING; THE FORWARD PAPER RECORD
+RECORDED, NOT STARTED, ~15:25Z):
+
+- **TOM-H's frozen rules:** `apps/poller/tomh/rules.md` (R1–R13),
+  committed c2a129f with the supervisor's yes. TOMH-BUILD wrote it from
+  the revised plan (bc44df8).
+  - All 12 of the builder's readings were confirmed. Among them: the
+    look's sample is set by the turn's last bar ke ≥ 2012-01-01, and KEEP
+    stands where KEEP and DROP both hold.
+  - **One addition:** liblzma-5.dll's SHA-256 joins xz.exe's on the
+    freeze list and in the gate.
+- **TOMH-BUILD** (Opus 5.5, xhigh) builds `apps/poller/tomh/`. **TOMH-CHECK**
+  (Sonnet 5.5, max) writes `check/check.cjs` from the rules alone,
+  starting from the supervisor's `verify\SCREEN-6\check-toms-clean.cjs`.
+- **BOND-VENUES** (Sonnet 5.5, xhigh), on the owner's ask: where a US
+  Treasury month-end line could be traded. Prop firms first (futures and
+  CFD), then brokers. Facts only, no advice.
+- **The owner on a forward paper record of TREASURY-EOM** (~15:20Z):
+  "maybe still not start with that forward paper rules... you can record
+  it and we will see". **Recorded as an option; not started.** If TOM's
+  look 1 says KEEP, the owner may not need it.
+
 2026-12-04 (the supervisor — CAUSE-TEST: TREASURY-EOM PASSES ITS SCREEN
 AFTER THE PAPER; THE MONTH-END CASH CYCLE IS ALIVE AFTER 2018, ~15:09Z):
 
