@@ -19,7 +19,7 @@ firm (Finotive):**
 - TREND-D, the daily 20-day breakout: on 17 coins, TREND-H says TOO FEW TO
   TELL (+0.17 R). On 43 currencies, metals and indices 1980–2011, SCREEN-5
   says **FAIL** (+0.016 R, 2026-12-04).
-- **SCREEN-6** (four classic daily lines on the same data) is running.
+- **SCREEN-6: IDX-TOM, the turn of the month on 5 stock indices, PASSES** (+0.121 R, t 3.48); its frozen test on 2012–26 waits for the owner's yes.
 
 The plan is the plan page (docs/claude-master-plan.md); what exists is
 architecture.
@@ -77,11 +77,14 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
       +0.10. It faded from +0.22 R in the 1980s to −0.07 in 2010–11;
     - the supervisor recomputed it equal;
     - **TREND-D is closed on these markets.**
-  - **SCREEN-6** (decisions 2026-12-03, `6c45a5d`; started 2026-12-04):
-    - the lines TREND-50 and TREND-100 (43 instruments), IDX-DIP and
-      IDX-TOM (5 indices);
-    - each judged alone at +0.10 R above its null;
-    - the same worker and bench as SCREEN-5; its plan comes first.
+  - **SCREEN-6** (`docs/reviews/screen-6-2026-12-04.md`; decisions
+    2026-12-04):
+    - **IDX-TOM PASSES:** the turn of the month on the 5 indices, +0.121 R
+      over 1,504 trades, t 3.48, +0.107 over its null; every index and
+      decade positive;
+    - the supervisor re-simulated it from the raw files, equal row by row;
+    - TREND-50, TREND-100 and IDX-DIP fail; the trend family fades by
+      decade.
 - **The owner's MT5 costs** (decisions 2026-12-02/03):
   - BTC and ETH: 0.03% a deal;
   - EURUSD and XAUUSD: under 0.5 bps a round trip;
@@ -94,16 +97,19 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
 
 ## Next up — IN ORDER
 
-1. **SCREEN-6:** its plan, then the supervisor's yes, the one run, the
-   supervisor's check, and the report to the owner. A line that passes goes
-   to a frozen test on 2012–26, whose plan sets z for the 5 lines tried
-   and rechecks the cleaning rule (SNB 2015) on format facts first.
+1. **IDX-TOM's frozen test on 2012-01 → 2026-12, on the owner's yes:**
+   - **its plan first,** with the plan gate: about 890 trades in ~179
+     months; t of roughly 2.4–2.7 at the screen's m, against a z near 2.9
+     for the 5 lines tried;
+   - z, B, the stop version and the indices are all decided before any
+     2012+ outcome;
+   - the cleaning rule is rechecked on 2012+ format facts.
 2. **The download** of the decide years finishes by itself. Its manifest
    (`manifest-day.tsv`) is written at the end.
 3. **The looks of 2026-12-19:** the paper experiment's and MARKET-1's
    first look.
-4. **The owner's next direction** if SCREEN-6 finds nothing. The forward
-   journal of the owner's own calls is liked, but "not now".
+4. **The forward journal** of the owner's own calls is liked, but "not
+   now".
 5. **Clearing F:** what COPY-H no longer needs, from an exact list on the
    owner's yes.
 6. **The paper experiment's refused market-days** (FABLE-REVIEW H1): a fix
@@ -123,7 +129,7 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
   - the download made robust (rotating addresses, patient retries);
   - the explore files checked;
   - **SCREEN-5: TREND-D FAILS**;
-  - SCREEN-6 started.
+  - **SCREEN-6: IDX-TOM PASSES**, the other three fail.
 
 Recorded in:
 - decisions 2026-12-02/03/04 and docs/reviews;

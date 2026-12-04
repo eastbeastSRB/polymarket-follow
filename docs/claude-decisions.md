@@ -1,5 +1,56 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — SCREEN-6: IDX-TOM PASSES; TREND-50,
+TREND-100 AND IDX-DIP FAIL):
+
+**SCREEN-6** ran once, 05:21:00–05:21:10Z, on the same 818 files (hash
+`61edcb46…d977`), with SCREEN-5's modules imported unchanged. Report:
+`docs/reviews/screen-6-2026-12-04.md`.
+
+| Line | n | m at 5 bps | t | excess over its null (t) | verdict |
+|---|---|---|---|---|---|
+| TREND-50 | 6,438 | +0.010 | 0.31 | +0.006 (0.24) | FAIL |
+| TREND-100 | 4,489 | +0.043 | 1.16 | +0.016 (0.54) | FAIL |
+| IDX-DIP | 1,529 | +0.060 | 2.46 | +0.024 (1.14) | FAIL |
+| **IDX-TOM** | **1,504** | **+0.121** | **3.48** | **+0.107 (3.12)** | **PASS** |
+
+**IDX-TOM, the turn of the month on the 5 indices** (long at the open of
+each month's last trading day, out at the close of the next month's 3rd):
+- **Every index positive:** UK100 +0.17, FRA40 +0.15, US500 +0.14, US100
+  +0.09, JPN225 +0.06.
+- **Every decade positive:** +0.27, +0.11, +0.08, +0.14 (2010–11).
+- +0.10 at 10 bps; +0.117 with a 2·ATR stop.
+- **Each index's always-long drift** over a 4-bar hold is +0.018. So the
+  gain is the month's turn, not "stocks went up".
+- **The path:** a 20.6 R marked drawdown and a −6.0 R worst day. That is
+  0.44% risk a trade under the 9% limit, about +0.26% a month on paper
+  (about 5 trades a month).
+- **The trend lines fade by decade,** as D did (TREND-50: +0.33 in the
+  1980s, −0.14 in 2010–11). The trend family is done on these markets.
+
+**The supervisor's check** (`verify\SCREEN-6\check-tom.cjs`,
+`check-tom.out`):
+- IDX-TOM was re-simulated on its own path from the raw files (decode,
+  Sunday fold, the cleaning rule, the month calendar, the hole rule). All
+  1,504 trades are equal row by row.
+- n, m, SE, t, the excess and the per-index means are recomputed equal.
+
+The worker's check6.mjs, written apart from its engine, re-simulated all
+six lines row by row and found them equal.
+
+**Next, by the rules fixed in advance (6c45a5d):**
+- IDX-TOM goes to a frozen test on 2012-01 → 2026-12, still unopened.
+- **The plan gate first** (the worker's Q1):
+  - about 890 trades in ~179 months;
+  - at the screen's m, t is roughly 2.4–2.7, against a z near 2.9 for the
+    5 lines tried;
+  - so the plan must show the chance of a clear answer before anything is
+    built.
+- **No instrument is added because of these numbers** (the worker's
+  caution). Any change to the line (the stop version, more Finotive
+  indices) is decided in the plan before any 2012+ outcome.
+- **The owner's yes is asked for the plan.**
+
 2026-12-04 (the supervisor — SCREEN-6's PLAN APPROVED BEFORE ANY LOOK,
 ~05:16Z):
 
