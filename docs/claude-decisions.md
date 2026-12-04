@@ -1,5 +1,27 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the owner's ruling — THE FED's FOMC CALENDAR APPROVED):
+
+**The owner (~06:25Z):** "yeah, very good ma men! you can fetch it of
+course."
+
+**What is fetched** (Iron Rule 1):
+- the Federal Reserve Board's own pages on federalreserve.gov:
+  `fomc_historical_year.htm`, each year's historical page, and
+  `fomccalendars.htm` for the recent years;
+- **the dates of every FOMC meeting 1980–2026,** each marked scheduled or
+  unscheduled (conference calls included).
+
+**How:**
+- **FED-CAL**, a small worker (Sonnet 5.5, high), reads the pages with
+  the fetch tools: no browser, a generic User-Agent, a few seconds between
+  pages.
+- It writes one CSV with the first day, the last day, the scheduled flag
+  and the source URL of each meeting, held to its SHA-256, in
+  `F:\polymarket-follow-research\FED\`.
+- **SCREEN-7 receives only the 1981–2011 rows.** The 2012+ rows are dates
+  known in advance, not outcomes. They are kept for a frozen test.
+
 2026-12-04 (the supervisor — SCREEN-7's PLAN APPROVED BEFORE ANY LOOK,
 ~06:25Z):
 
