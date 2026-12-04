@@ -1,5 +1,38 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — TOM-H FROZEN; CHECK 1 PASSED; LOOK 1 SAYS
+DROP, THE CHECKER AGREES; THE FINAL REVIEW NEXT (C15), ~17:05Z):
+
+- **The freeze:** `apps/poller/tomh/FROZEN.sha256` (the 12 files, node
+  v24.13.0, xz 5.8.2, liblzma-5.dll), commit 3a39cfb, tag
+  `tomh-freeze-1`.
+- **Check 1 PASSED** (17:03:46Z; `F:\polymarket-follow-research\TOM-H\check1-2026-12-04T17-03-46-538Z`):
+  - 0 bars dropped by the cleaning rule;
+  - 0 "no" in 147 first-open checks, so no price-level break at the
+    2013 switch;
+  - 10 long spans listed (holidays);
+  - no tripwire.
+- **Look 1** (17:04:00Z; `…\TOM-H\look1-2026-12-04T17-04-00-916Z`), the
+  turns of 2011-12 → 2025-11: **DROP.**
+  - TOMS's clean excess m −0.0355 R, SE 0.0497, n 840, G 168, t −0.71;
+  - m + 2.69·SE = +0.0981, below B 0.15.
+- **The checker agrees bit for bit:** 840 TOMS rows; TOM's 840, the 7's
+  970 and the placebo's 840 rows; n, m, SE, G and the verdict.
+- **Beside, deciding nothing:**
+  - TOM without the stop: −0.076;
+  - TOMS m at 1 bp: +0.022 (SE 0.045);
+  - every one of the 5 indices negative (JPN225 −0.099);
+  - ke in 2012–2019: −0.063; in 2020–2025: +0.001;
+  - the 12 pooled: −0.026;
+  - the placebo (turns 10 days late): +0.046;
+  - P3, Friday − other: +0.082 (SE 0.100).
+- **A DROP ends the test** (R5). No later look runs.
+- **C15:** the verdict stands only after the Final review in independent
+  code. TOMH-FINAL (Opus 5.5, max, fresh) is started.
+  - **The supervisor's slip:** it showed the owner the look's verdict
+    before that review, in its running notes. The owner is told that it
+    is official only once the review stands.
+
 2026-12-04 (the supervisor — TOM-H BUILT AND CHECKED; THE FREEZE NEXT,
 ~17:04Z):
 
