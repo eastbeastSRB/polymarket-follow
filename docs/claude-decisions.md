@@ -1,5 +1,42 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — IDEA-HUNT REPORTED: NO UNPUBLISHED EDGE BY
+READING; THE MONTH-END CASH CYCLE IN THREE OTHER PLACES, ~14:33Z):
+
+**IDEA-HUNT** (report `docs/reviews/idea-hunt-2026-12-04.md`; Sonnet 5.5,
+max; peak context 472k; access scan clean; nothing measured on prices):
+- **No unpublished edge was found by reading;** it says one would show
+  only on data.
+- **It followed TOM's cause, the month-end cash cycle (Etula et al.
+  2020), into three places TOM does not touch.** None was in the record.
+  - **TREASURY-EOM:** long the 10-year Treasury over the month's last 3
+    trading days.
+    - Hartley and Schwarz 2019: Sharpe about 1, S about 0.25 at print,
+      positive in every five-year block 1990–2018.
+    - The supervisor checked the paper's text and abstract.
+    - Not on Finotive's list.
+  - **PRETOM:** winners against losers in the six days ending four before
+    month-end (Nathan, Suominen and Tasa 2026, working paper). Market
+    neutral; on Finotive's stock CFDs. S about 0.07 halved.
+  - **DIV-FX:** currencies after a country's big dividend-payment days
+    (Zheng 2023). Needs paid dividend data; parked.
+  - **They share one cause, so they are one bet in three forms.**
+- **Five predictions to write before TOM's sealed years are read (P1–P5).**
+  The 2027-10-11 European T+1 move, the 2024 US move, Friday month-ends,
+  the dip before the rebound, and TREASURY-EOM's Friday effect.
+- **A crowd-skew log** from the recordings (prior 1 in 20; a log, not a
+  line).
+
+**Its first pick, for the owner's ruling:** a cause test on two free
+public sources not yet approved under Iron Rule 1: FRED's H.15 Treasury
+yields and Ken French's data library.
+- **Scope:** TREASURY-EOM on 2019-01 → 2026-09 (after the paper), with
+  1962–1989 and 1990–2018 beside, and a read of PRETOM's cause.
+- **It reads no equity-index return of 2012–2026,** so it stays blind to
+  TOM's sealed years.
+
+Nothing is decided here.
+
 2026-12-04 (the owner's rulings — TOM-H-PLAN-2's SETTINGS ACCEPTED
 BEFORE ANY SEALED BYTE; A FABLE RED-TEAM OF THE PLAN BEFORE THE BUILD,
 ~14:15Z):
