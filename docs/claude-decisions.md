@@ -1,5 +1,38 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the owner's rulings — THE 7 MORE INDICES APPROVED; SCREEN-7,
+A NEW INVESTIGATION OF FLOW AND CALENDAR IDEAS, YES):
+
+**The owner (~05:50Z):** "ok man, yeah, let's download them also, why
+not, and see what this new 7 markets will gave us"; and on SCREEN-7:
+"yeah, if you think it is safe and make sense for some further
+investigation".
+
+1. **The 7 more indices** (Iron Rule 1): Dukascopy's daily candle files of
+   Finotive's other index CFDs, through 2026, about 91 files:
+   - US30 (`USA30IDXUSD`) and GER40 (`DEUIDXEUR`), from 2013;
+   - HK50 (`HKGIDXHKD`), from 2013;
+   - AUS200 (`AUSIDXAUD`), EU50 (`EUSIDXEUR`) and ESP35 (`ESPIDXEUR`),
+     from 2014;
+   - CHINA50 (`CHIIDXUSD`), from 2017.
+
+   The terms are those of the approved download: a generic User-Agent, one
+   request every 30 s, the manifest at the end. **The 12 indices' 2012+
+   files come first,** so TOM-H's plan gets its format facts sooner.
+   - None of the 7 was screened, and all their years are decide years.
+   - Whether they join TOM-H's test is TOM-H-PLAN's call, by power and
+     before any outcome.
+2. **SCREEN-7: a new investigation, apart from TOM-H.**
+   - **What:** flow and calendar effects other than the turn of the month,
+     screened on the explore years (before 2012).
+   - **First a research step, FLOW-IDEAS:** 2–4 ideas from primary
+     sources, with exact rules. Then the supervisor fixes SCREEN-7's rules
+     here, before any look, and the screen runs on SCREEN-5's bench.
+   - **It changes nothing in TOM-H:** no variation of TOM's days, exits or
+     indices is tried, and no trend variation either.
+   - Its lines are new tries. A line that passes would get its own frozen
+     test, with its own z.
+
 2026-12-04 (the owner's ruling — TOM-H's PLAN, YES):
 
 **The owner (~05:36Z):** "ok, ma men, yeah, you can start with the plan."
