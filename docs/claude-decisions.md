@@ -1,5 +1,39 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — BOND-SIBLINGS FAILS: THE MONTH-END EFFECT IN
+THE BUND AND THE GILT IS ABOUT HALF THE US SIZE; TREASURY-EOM STAYS A US
+LEAD, ~21:14Z):
+
+**BOND-SIBLINGS** (report `docs/reviews/bond-siblings-2026-12-04.md`;
+Opus 5.5; peak context 326k; access scan clean):
+- **Run once:** 21:11:34Z, after the roll ruling. check.mjs ALL OK on 78
+  numbers.
+- **The deciding line** (the Bund and the Gilt pooled by month, 116
+  months, 2016-05 → 2025-12): **FAIL.**
+  - +7.75 bps a month net of 3 bps, t 1.32 against 2.0;
+  - +4.75 at 6 bps;
+  - excess over the month's other holds +13.72 (t 1.99);
+  - S 0.122.
+- **Each market alone:** the Bund +6.40 (t 1.20), the Gilt +12.05 (t
+  1.13), the T-Bond +15.47 (t 1.19).
+  - The supervisor recomputed the Bund from the raw files, equal
+    (`verify\BOND-SIBLINGS\check-bund.cjs`).
+- **Beside, deciding nothing:**
+  - **The months move with the US:** r +0.71 for the pool (T-Bond +0.93).
+  - Friday month-ends show no difference in the pool.
+  - The unamended Bund null gives an excess of +15.61 (t 2.22).
+- **The supervisor's descriptive line** (the worker's Q3): TREASURY-EOM's
+  10-year over the same 116 months earned +20.18 bps (t 3.21, S 0.298),
+  part of it in the paper's years. **So the gap is the market, not the
+  window: the effect is mainly American.**
+
+**So:**
+- **The month-end-cycle register:** 2 lines tried, 1 passed.
+- **TREASURY-EOM stays an unconfirmed US lead.** Its next proof is forward
+  months (the recorded paper-record option).
+- **Nothing is changed after the look:** no other window, no Friday
+  filter, and no dropped years or roll months.
+
 2026-12-04 (the supervisor — BOND-SIBLINGS' ROLL RULING BEFORE THE LOOK,
 ~21:05Z):
 

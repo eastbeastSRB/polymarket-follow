@@ -884,6 +884,10 @@ The owner approved them for private research (decisions 2026-12-03,
       2017-07-12 (US500) and 2024-12-12 (US500, US100, UK100);
     - JPN225 is flat on 2013-09-30 and 10-01, 03 and 04, days Tokyo
       traded.
+- **Bond CFDs** (BOND-SIBLINGS, 2026-12-04; files in `F:polymarket-follow-researchDUKASCOPY-BONDS`): `BUNDTREUR` (first bar 2016-05-02), `UKGILTTRGBP` (2017-12-26) and `USTBONDTRUSD` (2018-12-18), divisor 1e3, CFDs on the front futures (BID).
+  - Non-flat Sunday rows on the T-Bond only (354, 2018–2025).
+  - **The rolls:** the Bund's on the 3rd–10th of Mar/Jun/Sep/Dec, with gaps up to 5.5 ATR; the Gilt's and the T-Bond's in the last days of Feb/May/Aug/Nov (the T-Bond's as Monday gaps), some at the month's last bar.
+  - The Gilt is missing 2018-05-30 and 31.
 - **Each instrument's first daily year** is in Dukascopy's metadata
   (`startYearForDailyCandles`; the copy is `verify\DUKASCOPY\duka-meta.json`).
   US500 starts in 1980, the FX majors in 1986, the euro pairs in 1999.
