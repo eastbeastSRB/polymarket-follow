@@ -1,5 +1,41 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the owner's rulings — THE FX HOURLY FILES APPROVED;
+IDX-LASTHOUR HELD; FABLE-REVIEW-2 ONLY ON THE OWNER'S YES, LATER):
+
+**The owner (~07:22Z):**
+- **the download:** "yeah, you can download them then, i agree";
+- **IDX-LASTHOUR:** "record that then later when you think is the time
+  we can do that";
+- **Fable:** "before any Fable5.2 start tell me to approve, we will not
+  start before approvement ... maybe is good to continue our work ... and
+  then tomorrow or in a few days to do this Fable5.2 review".
+
+1. **Approved (Iron Rule 1):** Dukascopy's hourly candle files of EURUSD
+   and GBPUSD, 2003-05 → 2011-12, for FX-SESSION's screen.
+   - That is 208 files:
+     `datafeed/<ID>/<YYYY>/<MM>/BID_candles_hour_1.bi5`, where MM counts
+     the month from 00.
+   - **The terms of the daily download:** one request at a time, every
+     30 s; the retry rules; a manifest at the end; files in
+     `F:\polymarket-follow-research\DUKASCOPY\hour\`.
+   - **The daily download pauses** while these files come, then resumes
+     by itself. It is never run in parallel with them.
+   - The 2012+ hourly files of these pairs are **not** approved. They come
+     only for a frozen test, on a new yes.
+2. **IDX-LASTHOUR is held,** recorded for later. It can enter only a frozen
+   test, with its rule taken from the papers (INTRADAY-IDEAS §2), because
+   index hourly data start 2011-09.
+3. **FABLE-REVIEW-2 waits.**
+   - Its brief is written (`workers\FABLE-REVIEW-2\`) and is brought up to
+     date before it starts.
+   - It starts only on the owner's explicit yes, after more of the current
+     rounds have reported. The owner suggested tomorrow or in a few days.
+4. **FX-SESSION's screen rules** (the pass bar by the month, the R of the
+   window, the deciding cost) are fixed here **before any hourly file is
+   opened for outcomes.** The supervisor writes them after
+   CRYPTO-FLOW-IDEAS reports, so the two rounds' rules are set together.
+
 2026-12-04 (the owner's rulings — TWO RESEARCH ROUNDS IN PARALLEL: CRYPTO
 FLOWS AND INTRADAY FLOWS; A FABLE 5.2 REVIEW AFTER THEM):
 
