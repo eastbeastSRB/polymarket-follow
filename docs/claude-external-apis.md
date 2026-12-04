@@ -815,6 +815,16 @@ The owner approved them for private research (decisions 2026-12-03,
 
   For example, US500 closed 1990-01-02 at 359.69, 1980-01-02 at 105.76;
   FRA40 opened at 1,000 on 1987-12-31; EURUSD was 1.18005 on 1999-01-04.
+- **Hourly candles** (fetched 2026-12-04 for SCREEN-8; decisions
+  2026-12-04): `<ID>/<YYYY>/<MM>/BID_candles_hour_1.bi5`, where MM is the
+  month **counted from 00** (00 = January). The same 24-byte records, with
+  int32 seconds from **the month's** start and one row per hour of the
+  month; a flat row is not a trading hour.
+  - EURUSD and GBPUSD 2003-05 → 2011-12: 208 files, 1.7 MB, 152,016
+    rows (108,451 trading hours), in
+    `F:\polymarket-follow-research\DUKASCOPY\hour\` under calendar-month
+    names (01–12), `manifest-hour.tsv` sha256 `002884a2…`.
+  - 89 failed requests over 4 h 18 min, each passed on a retry.
 - **Each instrument's first daily year** is in Dukascopy's metadata
   (`startYearForDailyCandles`; the copy is `verify\DUKASCOPY\duka-meta.json`).
   US500 starts in 1980, the FX majors in 1986, the euro pairs in 1999.

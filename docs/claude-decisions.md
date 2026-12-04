@@ -1,5 +1,53 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — SCREEN-8: FX-SESSION FAILS; TOM STAYS
+HELD WITHOUT A PARTNER, ~11:46Z):
+
+**SCREEN-8** (report `docs/reviews/screen-8-2026-12-04.md`) ran once at
+11:42:57Z, 8 s after the 208 hourly files' manifest and outside
+10:25–11:15Z. Every file was hashed equal to the manifest, and check8 is
+ALL OK (all 8,949 trades equal row by row).
+
+| Line | n | m at 1.5 bps | monthly mean (t, G) | at 3 bps | excess (t) | gross a trade | verdict |
+|---|---|---|---|---|---|---|---|
+| pooled | 8,949 | +0.0037 | +0.0041 (0.98, 103) | −0.0095 | +0.0172 (4.07) | +1.96 bps | **FAIL** |
+| 2003–07 | 4,773 | +0.0110 | +0.0114 (2.20, 55) | −0.0045 | +0.0260 (4.75) | +2.57 bps | beside |
+| 2008–11 | 4,176 | −0.0046 | −0.0043 (−0.65, 48) | −0.0153 | +0.0071 (1.13) | +1.27 bps | beside |
+
+- **The hand-off is real before costs:** about +2 bps a trade, and well
+  above the same holds at other hours (excess t 4.1 by the month). But 1 R
+  averages about 124 bps, so 1.5 bps costs 0.0136 R and takes almost all
+  of it. The fixed bar (t ≥ 2.0 by the month) fails at t 0.98, and the
+  3 bps mean is below 0.
+- **Beside TOM:** its months are independent of TOM's (r −0.048 over 102
+  months), so the partner shape was right, but t ÷ √months is 0.096,
+  under the ~0.13 a partner needs, and 2008–11 is flat.
+- **The supervisor's check** (`verify/SCREEN-8/check-fx.cjs`, from
+  trades.json): the pooled, per-leg and per-period n, m, monthly mean, t,
+  the 3 bps mean, the excess, gross bps, t ÷ √months and the correlation
+  with TOM are all equal to the report.
+- The worker's peak context was 274k. The access scan found 0 calls
+  outside its folder.
+
+**So:**
+- **FX-SESSION closes.** No variant is tried: KMW's windows, EURUSD alone,
+  a cheaper cost or a stop would all be chosen after the result.
+- **The Dukascopy explore register stays at 8** (it counted FX-SESSION
+  when the line was fixed).
+- **The null's own pattern** (the euro and pound rising in the off hours,
+  mostly 20:00–02:00Z; leg A's null t −5.7 by month) is noted only. It was
+  found after looking. Any future line on it must be fixed from the
+  literature before any look, and run only on years not yet read (2012
+  on).
+- **IDX-TOM stays held** (TOM-H-PLAN's gate): no partner has passed (REBAL-ME,
+  FOMC-WK and FX-SESSION all failed). TOM's decide years stay unopened.
+- **The MT5 spread check at the FX hours** (INTRADAY-IDEAS Q6) is no
+  longer needed for this line.
+- **The 2012+ FX hourly files are not requested.**
+- **Next:** the supervisor asks the owner whether to run FABLE-REVIEW-2, a
+  cold review of all the research so far; it starts only on the owner's
+  explicit yes (the owner, 2026-12-04).
+
 2026-12-04 (the supervisor — SCREEN-9: BOTH CRYPTO FLOW LINES FAIL; THE
 CRYPTO REGISTER CLOSED AT 2 TRIED):
 

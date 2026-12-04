@@ -19,7 +19,9 @@ firm (Finotive):**
 - TREND-D, the daily 20-day breakout: on 17 coins, TREND-H says TOO FEW TO
   TELL (+0.17 R). On 43 currencies, metals and indices 1980–2011, SCREEN-5
   says **FAIL** (+0.016 R, 2026-12-04).
-- **SCREEN-6: IDX-TOM, the turn of the month on 5 stock indices, PASSES** (+0.121 R, t 3.48), but its frozen test is held by the plan gate, and SCREEN-7 found it no partner.
+- **SCREEN-6: IDX-TOM, the turn of the month on 5 stock indices, PASSES** (+0.121 R, t 3.48), but its frozen test is held by the plan gate. No partner has passed: SCREEN-7 (REBAL-ME, FOMC-WK) and SCREEN-8 (FX-SESSION) fail.
+- Crypto flows: SCREEN-9 (EXPIRY-REV, FUND-SQUEEZE) fails; the crypto
+  register is closed at 2 tried.
 
 The plan is the plan page (docs/claude-master-plan.md); what exists is
 architecture.
@@ -95,7 +97,24 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
     - FOMC-DAY beside, fading.
 
     The Fed's calendar (FED-CAL) is in `F:\polymarket-follow-research\FED\`,
-    and 7 more Finotive indices are downloading.
+    and 7 more Finotive indices are downloading (their data starts 2013+,
+    so they sit beside TOM's test and decide nothing).
+  - **SCREEN-8 fails** (`docs/reviews/screen-8-2026-12-04.md`):
+    - FX-SESSION (INTRADAY-IDEAS), the euro and pound's session hand-off
+      on Dukascopy hourly bars 2003-05 → 2011;
+    - real before costs (about +2 bps a trade; excess over other hours
+      t 4.1), but +0.004 R after 1.5 bps, t 0.98 against 2.0, flat in
+      2008–11;
+    - independent of TOM (r −0.05) but too weak to be its partner.
+
+    The Dukascopy explore register stands at 8 lines tried; IDX-LASTHOUR
+    is held.
+- **Crypto flows** (`docs/reviews/crypto-flow-ideas-2026-12-04.md`,
+  `docs/reviews/screen-9-2026-12-04.md`):
+  - EXPIRY-REV −0.047 R and FUND-SQUEEZE −0.021 R: both FAIL;
+  - each moved about 12 bps against a 40–50 bps bar on hourly holds;
+  - the crypto register is closed at 2 tried; Binance's funding files are
+    kept in `F:\polymarket-follow-research\BINANCE\funding\`.
 - **The owner's MT5 costs** (decisions 2026-12-02/03):
   - BTC and ETH: 0.03% a deal;
   - EURUSD and XAUUSD: under 0.5 bps a round trip;
@@ -108,13 +127,12 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
 
 ## Next up — IN ORDER
 
-1. **The owner's next direction, with TOM-H held.**
-   - The candidates:
-     - a crypto flow round (funding, options expiries, ETF flows,
-       weekends) on the Binance data already held;
-     - intraday index flows, which need hourly data and the owner's yes;
-     - TOM-H at a lower bar, knowingly.
-   - Any partner for TOM must come from a new mechanism, screened first.
+1. **The owner's next direction, with TOM-H held and no partner found.**
+   - FABLE-REVIEW-2, a cold review of all the research so far, is
+     proposed; it starts only on the owner's explicit yes (its brief is in
+     the supervisor's folder and is brought up to date first).
+   - Otherwise: TOM-H at a lower bar, knowingly; or a new partner
+     mechanism, screened first.
 2. **The download** of the decide years finishes by itself. Its manifest
    (`manifest-day.tsv`) is written at the end.
 3. **The looks of 2026-12-19:** the paper experiment's and MARKET-1's
@@ -140,7 +158,9 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
   - the download made robust (rotating addresses, patient retries);
   - the explore files checked;
   - **SCREEN-5: TREND-D FAILS**;
-  - **SCREEN-6: IDX-TOM PASSES**, the other three fail; TOM-H held by its gate; FLOW-IDEAS, FED-CAL and SCREEN-7: no partner.
+  - **SCREEN-6: IDX-TOM PASSES**, the other three fail; TOM-H held by its gate; FLOW-IDEAS, FED-CAL and SCREEN-7: no partner;
+  - INTRADAY-IDEAS and SCREEN-8: FX-SESSION fails;
+  - CRYPTO-FLOW-IDEAS and SCREEN-9: both crypto flow lines fail.
 
 Recorded in:
 - decisions 2026-12-02/03/04 and docs/reviews;
