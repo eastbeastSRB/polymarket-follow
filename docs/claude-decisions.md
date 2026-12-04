@@ -1,5 +1,34 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — BOND-SIBLINGS' ROLL RULING BEFORE THE LOOK,
+~21:05Z):
+
+**BOND-SIBLINGS' plan** was approved before any look; its roll scan ran
+21:01:33Z, using dates and unsigned gap sizes in ATR only, with no hold
+or return computed.
+- **The 27 files:** all equal their manifest; the divisor is 1e3; nothing
+  was cleaned and there are no holes.
+- **First full months:** Bund 2016-05, Gilt 2018-01, T-Bond 2019-01.
+- **The rolls:**
+  - The Bund's rolls are large (up to about 5 ATR) but sit on the 3rd–10th
+    of Mar/Jun/Sep/Dec, never in a month-end hold.
+  - The Gilt's and the T-Bond's sit in the last days of Feb/May/Aug/Nov,
+    some inside T−3..T.
+  - The plan's mechanical rule found all three "not visible" bar by bar,
+    so the Gilt's and the T-Bond's Feb/May/Aug/Nov months are left out
+    by date (32 of 96 and 28 of 84).
+- **The deciding line:** 116 months, 2016-05 → 2025-12. The pass chance,
+  stated before the look: 63.0% at the printed US size, 14.5% at half,
+  0.7% with nothing.
+
+**The supervisor's ruling, before the look:**
+- **Bund null holds spanning a bar dated the 1st–10th of Mar/Jun/Sep/Dec
+  are left out and counted** (236 of 1,766 holds), so the Bund's rolls do
+  not feed the null or the excess. This is by date only.
+- The fixed rule's unamended Bund null is printed beside and decides
+  nothing.
+- The month-end holds, t, the means and n are untouched by this ruling.
+
 2026-12-04 (the owner's ruling and the supervisor's — THE BOND CFDs
 APPROVED; BOND-SIBLINGS' RULES FIXED BEFORE ANY LOOK, ~20:27Z):
 
