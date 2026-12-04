@@ -1,5 +1,41 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — SCREEN-7's PLAN APPROVED BEFORE ANY LOOK,
+~06:25Z):
+
+The worker's readings are approved as written (its plan, 06:25Z):
+- **The bench:** SCREEN-5's and SCREEN-6's modules (`screen5.mjs` and
+  `screen6.mjs` included) are imported unchanged, with their SHA-256
+  printed. TOM's 1,504 explore trades are re-run equal before use.
+- **REBAL-ME:**
+  - **months not taken, each counted:** an index's first month, a month of
+    fewer than 5 bars, a month without an ATR, and a month with equal
+    closes;
+  - **the hole rule** spans the previous month's day 0 through day +1;
+  - **the null's exclusion:** a candidate whose 3 held bars touch a
+    month's last 5 bars or first 3 bars;
+  - **the placebo:** the signal at the 7th bar, entry at the 8th bar's
+    open, exit at the 10th bar's close.
+- **FOMC-WK:**
+  - a meeting without a US500 bar is counted, and its weeks are not
+    taken;
+  - a week fits when its exit bar is before the next meeting's day −1;
+  - the hole rule spans day 0 through the exit bar;
+  - **the TOM-overlap count** comes from bar dates alone, by its own
+    command, before any trade.
+- **FOMC-DAY:**
+  - the announcement day from 1994-02; before that, the meeting's last
+    day, printed beside;
+  - the main window is 1994-02 → 2011 on US500, UK100 and FRA40.
+- **The correlation with TOM:** Pearson's r of the monthly mean net R,
+  over the months both lines trade, paired by entry month.
+- **The yardstick:** t ÷ √(months traded) and t ÷ √(calendar months in
+  the window), both printed. The calendar months are read.
+- **The Fed's calendar, if approved:** for the screen, the scheduled
+  meetings 1981–2011 only. Each row holds the first and last day, the
+  scheduled flag and the source URL. It is checked for order, weekdays and
+  about 8 meetings a year, and its SHA-256 is printed.
+
 2026-12-04 (the supervisor — FLOW-IDEAS FILED; SCREEN-7's RULES FIXED
 BEFORE ANY LOOK):
 
