@@ -1,5 +1,47 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — TOM-H BUILT AND CHECKED; THE FREEZE NEXT,
+~17:04Z):
+
+**TOMH-BUILD** (Opus 5.5; peak context 497k):
+- **Commits:** f8b7e3f (the program, reader, byte copies, ref/, tests and
+  breaks) and edaad24 (a placebo test and a breaks fix). It edited no doc.
+- **Tests and breaks:** `pnpm verify` green on a quiet machine (1,425
+  tests). Breaks rounds 101/102 (the survivor closed by a new test), then
+  102/102.
+- **Check 2 PASS:** 1,504 TOM and 1,504 TOMS rows equal SCREEN-6's; clean
+  excess TOM +0.1374 (SE 0.0371), TOMS +0.1413 (SE 0.0352), n 1,503.
+- **Placebo PASS:** +0.0310 (SE 0.0368, t 0.84, n 1,501).
+
+**TOMH-CHECK** (Sonnet 5.5; peak context 623k):
+- **Commit:** e20f53d, `check/check.cjs` and `check/tests.cjs` (54
+  tests), written from `rules.md` alone and extending the supervisor's
+  `check-toms-clean.cjs`.
+- **Breaks:** the last round caught 153 of 154; the survivor is an
+  equivalent condition.
+- **Against the engine's explore folders,** bit-identical in every field:
+  TOMS and TOM 1,504 rows each, the placebo 1,502, the Sunday-row
+  cross-check 303 (XAUUSD and EURUSD 1999–2011, 0 differences).
+- **Readings that could split the programs** are listed in its report.
+  None differs from the engine on any explore row.
+
+**The supervisor's checks before the freeze:**
+- the byte copies' SHA-256 equal the plan's (lib 2e7aa295, bars 2c37f15e,
+  lib6 3a597896, trades.json 3d28f03c);
+- `ref/data-manifest.tsv` (93c67d1b): its 154 sealed lines equal the
+  format-facts listing exactly;
+- the working tree is clean at e20f53d.
+
+**A ruling on reading R13** (sent to both before the freeze): a look's
+`trades.json` holds the look's sample only (R3: ke dated 2012-01-01 or
+later; the placebo by the real day of ke). The explore modes hold every
+trade. The engine already wrote it so, and its tests pin it.
+
+**Next:** FROZEN.sha256 and the tag `tomh-freeze-1`; then Check 1 (its
+tripwire); then look 1; then the checker's look and the comparison. A
+fresh Final review follows. Nothing else is committed between the tag
+and look 1.
+
 2026-12-04 (the supervisor — BOND-VENUES: WHERE A TREASURY MONTH-END LINE
 COULD BE PLACED, AS FACTS, ~15:44Z):
 
