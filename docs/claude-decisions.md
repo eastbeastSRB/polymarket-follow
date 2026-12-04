@@ -1,5 +1,42 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the owner's rulings — TWO RESEARCH ROUNDS IN PARALLEL: CRYPTO
+FLOWS AND INTRADAY FLOWS; A FABLE 5.2 REVIEW AFTER THEM):
+
+**The owner (~06:52Z):**
+- "I agree with crypto flow round, if we have everything and can do that
+  research first before everything, yeah you can do it";
+- on the intraday index flows: "should we proceed with that also?";
+- on the order: "if we can run parallel also is ok";
+- on Fable 5.2: "can we use all of that and run one Fable5.2 run which
+  will review all our information, and see maybe something that we didn't
+  recognized".
+
+**The supervisor's plan, in its order:**
+1. **CRYPTO-FLOW-IDEAS** (Opus 5.5, xhigh, research only).
+   - Scheduled or forced flows in crypto: funding, options expiries, ETF
+     flows, weekends and others. Each idea comes from primary sources, with
+     exact rules on data already held or named for the owner's yes.
+   - **Many repetitions a year,** so a test can answer.
+   - **Finotive's crypto costs:** about 11–13 bps a round trip on BTC and
+     ETH.
+   - **An explore/decide split proposed before any look.** TREND-H opened
+     2020-01 → 2026-10 for the daily breakout only.
+2. **INTRADAY-IDEAS** (Opus 5.5, xhigh, research only, in parallel).
+   - Intraday and overnight flows on indices, currencies and gold.
+   - What Dukascopy's hourly candles would need: the years, the files, the
+     approval.
+   - Partner fit with TOM.
+   - Nothing is downloaded without the owner's yes.
+3. **FABLE-REVIEW-2, after both report.** A cold review of the whole
+   record by Fable 5.2 (the owner asked for it, so the "ask before Fable"
+   rule is met):
+   - methods and blind spots;
+   - what the data holds that is not used;
+   - the best next directions, ranked.
+
+   It reads the two new reports too.
+
 2026-12-04 (the supervisor — SCREEN-7: NO PARTNER FOR TOM; REBAL-ME AND
 FOMC-WK FAIL; TOM-H STAYS HELD):
 
