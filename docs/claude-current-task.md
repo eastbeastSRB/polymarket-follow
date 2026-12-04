@@ -19,9 +19,16 @@ firm (Finotive):**
 - TREND-D, the daily 20-day breakout: on 17 coins, TREND-H says TOO FEW TO
   TELL (+0.17 R). On 43 currencies, metals and indices 1980–2011, SCREEN-5
   says **FAIL** (+0.016 R, 2026-12-04).
-- **SCREEN-6: IDX-TOM, the turn of the month on 5 stock indices, PASSES** (+0.121 R, t 3.48), but its frozen test is held by the plan gate. No partner has passed: SCREEN-7 (REBAL-ME, FOMC-WK) and SCREEN-8 (FX-SESSION) fail.
-- Crypto flows: SCREEN-9 (EXPIRY-REV, FUND-SQUEEZE) fails; the crypto
-  register is closed at 2 tried.
+- **IDX-TOM, the turn of the month on 5 stock indices,** passed SCREEN-6 on
+  1980–2011 (+0.121 R, t 3.48). **Its frozen test, TOM-H, said DROP on
+  2012–2025** (TOMS's clean excess −0.035 R, n 840; the Final review
+  stands; 2026-12-04). **Closed.**
+- **TREASURY-EOM,** the same month-end cash cycle in US 10-year Treasuries,
+  **passed its screen on unseen years 2019–2026** (CAUSE-TEST: +16.5 bps a
+  month after cost, t 2.25; independent of TOM). It is not on Finotive
+  (BOND-VENUES lists the venues).
+- Failed screens: SCREEN-7 (REBAL-ME, FOMC-WK), SCREEN-8 (FX-SESSION) and
+  SCREEN-9 (the crypto flows; that register is closed at 2 tried).
 
 The plan is the plan page (docs/claude-master-plan.md); what exists is
 architecture.
@@ -87,18 +94,19 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
     - the supervisor re-simulated it from the raw files, equal row by row;
     - TREND-50, TREND-100 and IDX-DIP fail; the trend family fades by
       decade.
-  - **TOM-H is held by its plan gate** (`docs/reviews/tom-h-plan-2026-12-04.md`):
-    - a clear answer is about 1 in 3, with 180 month turns and the
-      indices moving together;
-    - a combined test with 1–2 uncorrelated partners would answer.
+  - **TOM-H, its frozen test** (architecture, "TOM-H"): re-planned with
+    FABLE-AUDIT's corrections (TOM-H-PLAN-2), red-teamed, built with an
+    independent checker, frozen (`tomh-freeze-1`) and run: **look 1 DROP**
+    on 2012–2025 (`docs/reviews/tom-h-look1-2026-12-04.md`; the Final
+    review stands). Closed.
   - **SCREEN-7 found no partner** (`docs/reviews/screen-7-2026-12-04.md`):
     - REBAL-ME +0.023 R, too weak;
     - FOMC-WK +0.094, its gain sitting on TOM's days;
     - FOMC-DAY beside, fading.
 
     The Fed's calendar (FED-CAL) is in `F:\polymarket-follow-research\FED\`,
-    and 7 more Finotive indices are downloading (their data starts 2013+,
-    so they sit beside TOM's test and decide nothing).
+    and 7 more Finotive indices are downloaded (2013+; they sat beside
+    TOM-H's look and decided nothing).
   - **SCREEN-8 fails** (`docs/reviews/screen-8-2026-12-04.md`):
     - FX-SESSION (INTRADAY-IDEAS), the euro and pound's session hand-off
       on Dukascopy hourly bars 2003-05 → 2011;
@@ -127,20 +135,14 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
 
 ## Next up — IN ORDER
 
-1. **The owner rules on TOM-H-PLAN-2** (`docs/reviews/tom-h-plan-2-2026-12-04.md`;
-   decisions 2026-12-04):
-   - the version judged: TOMS (the 2·ATR stop), on its clean excess
-     (+0.141 R, t 4.01);
-   - z 2.58; look 1 on 168 turns, then yearly forward looks to 2031;
-   - KEEP 58% → 73% as screened;
-   - run or hold.
-
-   Then, if run: Fable red-teams the plan before the build and freeze (the
-   owner's ask).
-   - Done today: FABLE-AUDIT, FABLE-HORIZON, SYSTEM-MATH (the 4.5% daily
-     limit decides plain TOM) and FOMC-DAY-READ (disputed; not a partner).
-   - **Running:** IDEA-HUNT (unpublished edges, toward SYSTEM-MATH's
-     partner target).
+1. **The owner's next direction, after TOM-H's DROP** (decisions
+   2026-12-04, "TOM-H's FINAL REVIEW STANDS"). The candidates:
+   - TREASURY-EOM: forward proof and a venue (`docs/reviews/cause-test-…`,
+     `bond-venues-…`). A forward paper record is recorded as an option, not
+     started.
+   - TREND-D on crypto: price TREND-H's trades with real funding (hours).
+   - A new hunt with the day's lessons: forced flows, gross size at least
+     twice the cost, days not hours, other assets than stocks.
 2. **The download** of the decide years finishes by itself. Its manifest
    (`manifest-day.tsv`) is written at the end.
 3. **The looks of 2026-12-19:** the paper experiment's and MARKET-1's
@@ -169,9 +171,14 @@ folder outside the repo, `E:\coding\Claude\supervisor\polymarket-follow\`
   - **SCREEN-6: IDX-TOM PASSES**, the other three fail; TOM-H held by its gate; FLOW-IDEAS, FED-CAL and SCREEN-7: no partner;
   - INTRADAY-IDEAS and SCREEN-8: FX-SESSION fails;
   - CRYPTO-FLOW-IDEAS and SCREEN-9: both crypto flow lines fail.
+  - FABLE-AUDIT and FABLE-HORIZON (Fable 5.2), SYSTEM-MATH, FOMC-DAY-READ,
+    IDEA-HUNT, CAUSE-TEST (**TREASURY-EOM passes on 2019–2026**) and
+    BOND-VENUES;
+  - TOM-H-PLAN-2 and TOM-H-REDTEAM, then **TOM-H built, frozen and run:
+    look 1 DROP**, the checker equal, the Final review standing.
 
 Recorded in:
 - decisions 2026-12-02/03/04 and docs/reviews;
-- architecture, "COMP-H" and "TREND-H";
-- external-apis (Binance);
+- architecture, "COMP-H", "TREND-H" and "TOM-H";
+- external-apis (Binance, Dukascopy, FRED and Ken French);
 - code-rules (two Node gotchas).

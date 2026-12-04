@@ -1600,3 +1600,44 @@ on 17 coins (decisions 2026-12-02; `docs/reviews/trend-h-plan-2026-12-02.md`).
   `check\`).
 - **The data:** Binance's hourly klines of the 17 USDT pairs, read-only in
   `F:\polymarket-follow-research\BINANCE\h1\` with `manifest-h1.tsv`.
+
+## TOM-H (planned 2026-12-04 by TOM-H-PLAN and TOM-H-PLAN-2, red-teamed by TOM-H-REDTEAM; built 2026-12-04 by TOMH-BUILD, its independent checker by TOMH-CHECK; frozen 2026-12-04, tag `tomh-freeze-1`; look 1 DROP, closed)
+
+**What it is.** The frozen test of IDX-TOM, the turn of the month, in its
+stopped version TOMS, on Dukascopy's sealed daily index files (decisions
+2026-12-04; `docs/reviews/tom-h-plan-2-2026-12-04.md`). Look 1 said DROP
+and the Final review stands, so the test is closed: no later look runs.
+- **Plain Node modules in `apps/poller/tomh/`,** with no build step. The
+  folder is outside vitest, tsc and ESLint, ignored by Prettier, and
+  `-text` in `.gitattributes`: its bytes are hashed in `FROZEN.sha256`.
+- **The rules:** `rules.md`, R1–R13.
+- **The program:**
+  - `read.mjs`: the Dukascopy daily reader, with the manifest, the year
+    gate and Git's xz by absolute path;
+  - `tomh.mjs`: the series, the lines, the clean null, the statistic, the
+    looks, the lines beside, Check 1, the modes and the freeze gate;
+  - byte copies with their folders: `SCREEN-5/lib.mjs`,
+    `SCREEN-5/bars.mjs`, `SCREEN-6/lib6.mjs`;
+  - `tests.mjs` (29 `node:test` tests) and `breaks.mjs`.
+- **The checker:** `check/check.cjs` and `check/tests.cjs` (54 tests),
+  written from `rules.md` alone.
+- **The references,** in `ref/`: SCREEN-6's trades (`screen6-trades.json`)
+  and the data manifest (`data-manifest.tsv`, 309 files).
+- **Modes:** `node --max-old-space-size=4096 apps/poller/tomh/tomh.mjs
+  --check2 | --placebo | --sunday | --check1 | --look L`. The checker has
+  `--check2`, `--placebo`, `--sunday` (each with `--against`) and
+  `--look L`.
+- **`--check1` and `--look L` refuse to run unless:**
+  - HEAD carries the tag and the folder is clean;
+  - every line of `FROZEN.sha256` matches: every file of the folder, `node
+    v24.13.0`, and Git's `xz.exe` and `liblzma-5.dll` by SHA-256;
+  - the time is outside 02:30–06:00Z and 10:25–11:15Z.
+
+  `--look L` also needs Check 1's PASSED at the same commit in `runs.log`.
+- **Outputs:** `F:\polymarket-follow-research\TOM-H\` (`check2-`,
+  `placebo-`, `sunday-`, `check1-` and `look1-<stamp>\` folders,
+  `runs.log`; the checker's explore runs under `checker\`, its look files
+  in the look's folder).
+- **The data:** Dukascopy's yearly daily files, read-only in
+  `F:\polymarket-follow-research\DUKASCOPY\day\`, held to
+  `ref/data-manifest.tsv`.

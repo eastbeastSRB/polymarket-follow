@@ -867,6 +867,23 @@ The owner approved them for private research (decisions 2026-12-03,
   
   Stale opens in 1980–2011 by index: FABLE-AUDIT's L1
   (`docs/reviews/fable-audit-2026-12-04.md`).
+- **Reading the 2012+ index bars, checked by TOMH-FINAL** (2026-12-04,
+  `docs/reviews/tom-h-final-review-2026-12-04.md`):
+  - **The UTC day is the trading day:** crash days fall on their own
+    dates on all five indices; the 2012 closes equal known cash closes
+    (US500 1362.16 on 06-29 and 1426.19 on 12-31). No level break at the
+    2013 switch.
+  - **First Sunday rows:** 2013-03-03 (US500, US100), 2013-05-19 (FRA40),
+    2013-05-26 (UK100, JPN225), with holes around the switch.
+  - **The CFDs trade on most exchange holidays,** and a holiday's UTC day
+    can hold only the evening reopening (1 January, 25–26 December).
+  - **Flaws:**
+    - US500 and US100 rows of 2013-02-25 → 28 are shifted or near flat
+      (the 26th holds the 25th's session);
+    - near-flat bars on ordinary trading days 2013-10-25 (US100, JPN225),
+      2017-07-12 (US500) and 2024-12-12 (US500, US100, UK100);
+    - JPN225 is flat on 2013-09-30 and 10-01, 03 and 04, days Tokyo
+      traded.
 - **Each instrument's first daily year** is in Dukascopy's metadata
   (`startYearForDailyCandles`; the copy is `verify\DUKASCOPY\duka-meta.json`).
   US500 starts in 1980, the FX majors in 1986, the euro pairs in 1999.

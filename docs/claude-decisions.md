@@ -1,5 +1,58 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — TOM-H's FINAL REVIEW STANDS: IDX-TOM CLOSED,
+DROP; THE TURN OF THE MONTH DID NOT SURVIVE 2011, ~17:33Z):
+
+**TOMH-FINAL** (report `docs/reviews/tom-h-final-review-2026-12-04.md`;
+Opus 5.5, max, fresh; peak context 357k; access scan: only reads of the
+supervisor's `verify\TOM-H\`): **the run stands.**
+- **Its own code from rules.md** reproduced every judged TOMS row, every
+  null, the statistic and the DROP, bit for bit, from the 283 raw files.
+  It also reproduced TOM's, the 7's and the placebo's rows, all 280
+  numbers in run.json, and Check 1's lists.
+- **64 trades were re-priced step by step and 15 nulls candidate by
+  candidate,** across every bar period. 20 trades hold a folded Sunday
+  row and 2 a holiday-evening row.
+- **The freeze held:** Check 1 and look 1 ran at 3a39cfb with the tag at
+  HEAD, and nothing in `apps/poller/tomh/` changed after it.
+- **No leak.** The CFD bars are read in the right place: crash days fall
+  on their own dates, the 2012 closes equal known cash closes, and there
+  is no level break at the 2013 switch.
+- **Nothing moves the excess toward WAIT by more than +0.0035 R;** a WAIT
+  needed +0.052. Every clustering (day, week, month, quarter, year) gives
+  DROP.
+
+**IDX-TOM is closed: DROP** (look 1, R5; the test ends).
+- On 2012–2025 the turn's 4 days earned +0.006 R after costs, while
+  ordinary 4-day holds in the same months earned +0.042.
+- The first new-month bar still rose (+0.065 R raw), but the month's last
+  bar and days 2–3 gave it back, on every one of the 5 indices.
+- The turn of the month paid in 1980–2011 and stopped after it, as trend
+  did on these markets.
+- **What still stands from the same cause:** TREASURY-EOM's screen pass
+  on 2019–2026 (decisions 2026-12-04, "CAUSE-TEST").
+
+**Corrections to the record** (the log is append-only; these note the
+entries above):
+- **C1:** the look-1 entry's "0 'no' in 147 first-open checks, so no
+  price-level break at the 2013 switch" overreaches. Those checks sit at
+  year boundaries. The conclusion holds on the switch-day gaps the Final
+  review measured and on 0 "far" drops.
+- **C2:** of Check 1's 10 long spans, 9 are holidays; JPN225 2013-09-27 →
+  10-08 is missing data.
+- **C3:** the "+0.084 R (t 4.2)" for the first new-month bar is the
+  1990-12 → 2011-11 figure; the full explore years give +0.075.
+- **C4:** report.md's "t -0.71" uses a hyphen (frozen output; cosmetic).
+- **C5:** the Final review's brief stamp says 17:07Z; it was written at
+  17:05:37Z.
+
+**Dukascopy data flaws found** (recorded in external-apis; they change
+nothing, by R13):
+- US500 and US100 rows of 2013-02-25 → 28 are shifted or near flat;
+- near-flat bars on 2013-10-25 (US100, JPN225), 2017-07-12 (US500) and
+  2024-12-12 (US500, US100, UK100);
+- JPN225's missing days around 2013-09-30 → 10-04.
+
 2026-12-04 (the supervisor — TOM-H FROZEN; CHECK 1 PASSED; LOOK 1 SAYS
 DROP, THE CHECKER AGREES; THE FINAL REVIEW NEXT (C15), ~17:05Z):
 
