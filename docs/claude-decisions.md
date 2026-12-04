@@ -1,5 +1,80 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the owner's rulings and the supervisor's — FRED'S YIELDS AND
+KEN FRENCH'S LIBRARY APPROVED; FIVE PREDICTIONS WRITTEN BEFORE ANY SEALED
+BYTE; CAUSE-TEST's RULES FIXED BEFORE ANY LOOK, ~14:45Z):
+
+**The owner** (~14:40Z), on IDEA-HUNT's two data sources: "yeah, i agree,
+add both, add whatever you think is needed". Approved under Iron Rule 1,
+as public, read-only files:
+- **FRED's H.15 daily Treasury yields:** DGS10, DGS5, DGS2 and DTB3,
+  from `fred.stlouisfed.org/graph/fredgraph.csv` (public domain,
+  citation requested).
+- **Ken French's data library:** "6 Portfolios Formed on Size and
+  Momentum (2 x 3) [Daily]", from
+  `mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/`.
+
+**Five predictions** (IDEA-HUNT card 4), written before any 2012+ outcome
+is read. They test the month-end cash cycle's cause (settlement delays,
+Etula et al. 2020). A prediction decides nothing. T is the month's last
+trading day.
+- **P1.** After Europe's and the UK's move to next-day settlement on
+  2027-10-11, the end of month-end selling in UK100, FRA40, GER40, EU50
+  and ESP35 moves one trading day later, from T−3 to T−2. Readable from
+  about 2029.
+- **P2.** After the US move to T+1 on 2024-05-28, the same one-day shift
+  shows in US500 and US100 from June 2024.
+- **P3.** TOMS's excess is larger in months whose last trading day is a
+  Friday.
+- **P4.** Across months, the return of T−3..T−1 correlates negatively
+  with that of T−8..T−4.
+- **P5.** TREASURY-EOM's month-end excess is larger in Friday
+  month-ends.
+
+P2–P4 go to TOM-H-REDTEAM, to say whether they may ride beside TOM's
+frozen test as statistics that decide nothing.
+
+**CAUSE-TEST** (Opus 5.5, xhigh): is the month-end cash cycle alive after
+the papers' samples? Fixed before any look.
+- **TREASURY-EOM, the deciding line.**
+  - **Position:** long the 10-year constant-maturity Treasury from the
+    close of T−3 to the close of T (the returns of T−2, T−1 and T).
+  - **Return:** in excess of the 3-month bill (DTB3). Each day's return
+    is a par bond's carry by calendar days plus −D·Δy + ½·C·Δy², with D
+    and C of a semiannual par 10-year bond at the prior day's yield.
+  - T is the month's last day with a DGS10 observation.
+  - **Cost:** 2 bps of price a round trip deciding; 4 bps beside.
+  - **Samples:**
+    - A: 1962-01 → 1989-12, beside;
+    - B: 1990-01 → 2018-12, the paper's years; it must replicate
+      Hartley and Schwarz's sign and rough size, which checks the code;
+    - **C: 2019-01 → 2026-11, the decisive sample, read once.**
+  - **The bar on C:**
+    - the monthly mean's t ≥ 2.0 (one trade a month);
+    - the mean still above 0 at 4 bps;
+    - its excess over the null above 0 (the null: the mean of the same
+      3-day excess hold started on each other trading day of the month
+      that does not reach T−2);
+    - at least 80 months.
+  - **Beside, deciding nothing:**
+    - the 5-year and 2-year notes;
+    - Friday month-ends against the rest (P5);
+    - by year; the worst month; the share of months positive;
+    - the correlation with TOM's months on 1990-12 → 2011-11 (SCREEN-6's
+      explore trades only);
+    - the screen's chance to pass at the printed size and at half
+      (FABLE-AUDIT M2).
+- **PRETOM's cause, a descriptive read deciding nothing:**
+  - French's big-winners minus big-losers daily spread (Big-High minus
+    Big-Low) in the window T−9..T−4, against the other days, by period
+    (1990–2018 and 2019 → the file's end).
+  - **Blind to TOM's sealed years:** the reader drops every day from
+    T−3 to T+3 of every month before any computation, and keeps only the
+    spread, never a leg. **No equity-index return of 2012–2026 is read
+    anywhere.**
+- **The register:** a month-end-cycle register opens at 1 line tried
+  (TREASURY-EOM). PRETOM's read is not a line.
+
 2026-12-04 (the supervisor — IDEA-HUNT REPORTED: NO UNPUBLISHED EDGE BY
 READING; THE MONTH-END CASH CYCLE IN THREE OTHER PLACES, ~14:33Z):
 
