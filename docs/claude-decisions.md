@@ -1,5 +1,54 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — SCREEN-5: TREND-D FAILS ON 43 CURRENCIES,
+METALS AND INDICES, 1980–2011; ITS DECIDE YEARS STAY UNOPENED; SCREEN-6
+STARTS, WITH A RULE FOR DATA HOLES):
+
+**SCREEN-5** ran once, 05:06:49–05:06:59Z. The file list's hash,
+`61edcb46…d977`, equals that of the format counts. Report:
+`docs/reviews/screen-5-2026-12-04.md`.
+- **D:** n 9,881; **m +0.016 R** at 5 bps (−0.009 at 10); SE 0.025 by
+  month (G 370); t 0.65.
+- **FAIL** by the fixed bar of +0.10 R. The other two conditions are met:
+  the excess over the hindsight-free null is +0.039 (t 2.0), and n ≥ 200.
+- **What the breakout does carry is small:**
+  - its entry beats a later entry on the same side (+0.039 R, t 2.0);
+  - its side beats the mirror (coin flip p = 0.01);
+  - both are far below costs and drawdowns.
+- **It faded decade by decade:** +0.22 R (1980s, 449 trades), +0.06
+  (1990s), −0.01 (2000s), −0.07 (2010–11).
+- **The splits, deciding nothing:**
+  - long +0.06, short −0.03;
+  - indices +0.05, FX +0.01, metals +0.02;
+  - V1 +0.020; F3 +0.048 (t 1.4).
+- **The path:** D's marked drawdown is 270 R. That is 0.033% risk a trade
+  under the 9% limit, about +0.02% a month: nothing worth trading.
+- **The supervisor's check** (`verify\SCREEN-5\check.cjs`, `check.out`):
+  - n, m, SE, t of D, V1 and F3, and D's excess, are recomputed equal;
+  - all 430 US500 D trades, re-simulated on the supervisor's own path from
+    the raw files, are equal row by row.
+
+  The worker's own check.mjs, written apart from its engine, re-simulated
+  D and V1 row by row and found them equal.
+
+**So TREND-D is closed on these markets.** By the rule fixed before any
+look, its decide years (2012-01 → 2026-12) are not opened for D and stay
+unopened. Crypto's +0.17 R (TREND-H) did not carry over to independent
+markets, which reads as crypto-specific or chance.
+
+**SCREEN-6 starts now** (the owner's yes, 2026-12-03, decisions
+`6c45a5d`). It runs on SCREEN-5's bench, by the same worker (context
+~318k), under SCREEN-5's data rules (`4278b52`: the cleaning rule, 43
+instruments for the trend lines). Its plan comes first.
+
+**One rule added before SCREEN-6's look, from SCREEN-5's checks:**
+- 31 D trades walked across a data hole of more than 7 calendar days
+  without a bar (up to 84 days: CADJPY 2002-01 → 03).
+- **In SCREEN-6, a trade whose walk would cross more than 7 calendar days
+  without a bar is not taken.** It is counted and named, and blocks
+  nothing.
+- On D, this would have moved the mean by at most ±0.01 R.
+
 2026-12-04 (the supervisor — SCREEN-5's DATA RULES FIXED BEFORE ANY
 OUTCOME: THE CLEANING RULE; USDHKD OUT, 43 INSTRUMENTS; F3's TIES):
 
