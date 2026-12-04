@@ -1,5 +1,98 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the owner's ruling and the supervisor's — THE FUNDING FILES
+APPROVED; SCREEN-8 (FX-SESSION) AND SCREEN-9 (EXPIRY-REV, FUND-SQUEEZE)
+FIXED BEFORE ANY LOOK):
+
+**The owner (~07:31Z):** "ok, i approve both, you can start with it."
+- **Approved (Iron Rule 1):** Binance's public monthly USDⓈ-M
+  funding-rate files for the 30 coins (the 17 and the 13), 2020-01 →
+  2026-11:
+  - `data.binance.vision/data/futures/um/monthly/fundingRate/`;
+  - under 3 MB, each zip held to its `.CHECKSUM`;
+  - into `F:\polymarket-follow-research\BINANCE\funding\` with a manifest
+    (`verify\BINANCE\fetch-funding.sh`).
+- **And the screens below.**
+
+**SCREEN-8: FX-SESSION**, INTRADAY-IDEAS §1 and its Q4–Q8, the supervisor's
+rulings:
+- **The rule:** EURUSD and GBPUSD on Dukascopy's hourly BID bars, pooled.
+  - **Leg A:** short from 07:00 London to 08:00 New York.
+  - **Leg B:** long from 08:00 New York to 16:00 New York.
+  - The clocks come from the IANA database (`Europe/London`,
+    `America/New_York`). Entry is at the open of the bar starting at the
+    hour; exit at the close of the bar ending at the hour.
+  - Every weekday. No stop; a stop at 2·the window's ATR is printed beside.
+- **The hole rule:** a window with a missing or flat bar is not traded,
+  and is counted.
+- **R = 2 × the window's ATR20:** the mean, over the 20 prior valid days,
+  of the window's highest high minus its lowest low. The daily 2·ATR(20)
+  is printed beside.
+- **Costs:** 1.5 bps a round trip decides; 3 bps beside. The owner may
+  supply live MT5 spreads at these hours later, for a frozen test.
+- **The null:** the same pair, side and window length, starting at every
+  other whole hour of the same day whose window overlaps neither leg's
+  window. Its mean.
+- **Pass, judged by the month** (Q4: the per-trade +0.10 R bar is for
+  about 5 trades a month):
+  - the monthly mean net R, with the SE by month, gives t ≥ 2.0 over the
+    explore months;
+  - the mean is still above 0 at 3 bps;
+  - the excess over the null is above 0;
+  - n ≥ 200.
+- **Explore:** 2003-05 → 2011-12. The 2012+ hourly files are not
+  approved, and nothing 2012+ is read.
+- **Beside:**
+  - each leg alone; each pair; 2003–07 and 2008–11;
+  - the month-level correlation with IDX-TOM's monthly result (2003-05 →
+    2011-11);
+  - t ÷ √months;
+  - the path and Finotive's arithmetic.
+- **The register of lines tried on the Dukascopy explore years becomes 8.**
+
+**SCREEN-9: EXPIRY-REV and FUND-SQUEEZE**, CRYPTO-FLOW-IDEAS §1–§2 and its
+Q1–Q9, the supervisor's rulings:
+- **Common to both:**
+  - Binance spot hourly bars (UTC);
+  - **R = the net move ÷ (2·A·√H),** where A is the mean true range of the
+    20 hourly bars before entry and H the hours held;
+  - **explore 2020-01 → 2022-12; decide 2023-01 → 2026-10.** Nothing dated
+    2023 or later is read for outcomes;
+  - pass at m ≥ +0.10 R at the deciding cost, beating the null, with
+    n ≥ 200;
+  - the SE by month of entry; t ÷ √months beside;
+  - **a crypto register of its own: 2 lines.**
+- **EXPIRY-REV:**
+  - long BTCUSDT and ETHUSDT at the open of the 08:00 UTC bar every
+    Friday, out at the close of the 09:00 bar (10:00 UTC);
+  - a Friday missing any bar from 07:00 to 10:00 is not taken;
+  - 12 bps decides, 20 beside;
+  - **the null:** the same long 08:00 → 10:00 on every non-Friday day
+    within ±30 calendar days;
+  - **beside:** the other even 2-hour windows on Fridays; the Fridays of
+    2017-08 → 2020-01 (the low-open-interest check); the SE by Friday.
+- **FUND-SQUEEZE:**
+  - **step 0 first:** count the events from the funding files alone, no
+    price read. Run only if explore gives n ≥ 200 in at least 24 months;
+  - **the event:** a settlement at T with |rate| ≥ 0.10% per payment. A
+    positive rate is long, a negative one short;
+  - entry at the open of the hourly bar starting at T, exit at its close;
+    one position per coin;
+  - 20 bps decides, 12 beside;
+  - **the null:** the same coin, side and 1-hour hold from each hourly bar
+    within ±12 hours of T that starts at no settlement time and does not
+    overlap [T−1h, T+1h];
+  - **beside:** by settlement interval; the share of events within 3 hours
+    of a ±5% hourly move (to see whether this is MARKET-1's wave in another
+    form).
+
+**Who:**
+- **SCREEN-8:** a fresh worker, building on SCREEN-5's ideas with a new
+  hourly reader. It runs when the 208 files are in.
+- **SCREEN-9:** a fresh worker. EXPIRY-REV first; FUND-SQUEEZE after the
+  funding files and step 0.
+- Both write their plans first.
+
 2026-12-04 (the owner's rulings — THE FX HOURLY FILES APPROVED;
 IDX-LASTHOUR HELD; FABLE-REVIEW-2 ONLY ON THE OWNER'S YES, LATER):
 
