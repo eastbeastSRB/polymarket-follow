@@ -1,5 +1,31 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — SCREEN-9's PLAN APPROVED BEFORE ANY LOOK,
+~07:40Z):
+
+The worker's readings are approved as written (its plan, 07:37Z).
+- **The data and the reader:** zips checked against their manifests; the
+  reader refuses 2023+; off-hour rows are dropped and counted.
+- **The ATR at entry:** the mean true range of the 20 rows before the
+  entry bar; with too few rows, or A = 0, the trade is not taken.
+- **The missing-bar rules:** EXPIRY-REV needs its 07:00, 08:00 and
+  09:00 bars; FUND-SQUEEZE needs the bar starting at T. Null candidates
+  are treated the same way.
+- **FUND-SQUEEZE's settlement instants:** T is calc_time floored to the
+  hour when the offset is under 60 s; otherwise the event is not taken,
+  and is counted.
+- **The nulls:**
+  - EXPIRY-REV: every non-Friday day within ±30 days;
+  - FUND-SQUEEZE: the bars T+k for k = −12 … +12, excluding k = −1 and 0
+    and the coin's settlement times.
+- **Its five questions, all yes:**
+  - EXPIRY-REV's explore starts 2020-01-03;
+  - FUND-SQUEEZE's 20 bps decides for all 30 coins;
+  - descriptive splits by coin, year and side, deciding nothing;
+  - the ±5% beside line shows its share in the 3 bars before T, and m with
+    and without such a move;
+  - step 0 also counts the decide years, from the funding files only.
+
 2026-12-04 (the owner's ruling and the supervisor's — THE FUNDING FILES
 APPROVED; SCREEN-8 (FX-SESSION) AND SCREEN-9 (EXPIRY-REV, FUND-SQUEEZE)
 FIXED BEFORE ANY LOOK):
