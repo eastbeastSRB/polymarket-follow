@@ -1,5 +1,50 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the owner's ruling and the supervisor's — THE BOND CFDs
+APPROVED; BOND-SIBLINGS' RULES FIXED BEFORE ANY LOOK, ~20:27Z):
+
+**The owner** (~20:25Z): "yes, you can do that". Approved under Iron Rule
+1, from Dukascopy's public datafeed (the source approved 2026-12-03):
+- the yearly daily BID candle files of three bond CFDs: the Euro Bund
+  (`BUNDTREUR`, from 2016), the UK Long Gilt (`UKGILTTRGBP`, from 2017)
+  and the US T-Bond (`USTBONDTRUSD`, from 2018);
+- through 2025, since no current-year file exists;
+- 27 files, about 150 KB, into `F:\polymarket-follow-research\DUKASCOPY-BONDS\`.
+
+They are fetched by `verify\DUKASCOPY\fetch-bonds.cjs` (a copy of
+fetch-day.cjs with the ids and years changed), after the running daily
+download, one request at a time.
+
+**BOND-SIBLINGS: is TREASURY-EOM's month-end effect broad, or US-only?**
+Fixed before any look:
+- **The rule, TREASURY-EOM's:** long from the close of T−3 to the close
+  of T, where T is the month's last bar after the screens' bar rules (flat
+  rows dropped, the Sunday fold, decisions 4278b52's cleaning rule).
+- **Return:** the price return in bps. No carry or bill: CFD prices.
+- **Cost:** 3 bps a round trip deciding, 6 bps beside.
+- **The deciding line:** the Bund and the Gilt pooled by month (each
+  month's mean over the instruments that have it). The months are the
+  Bund's first full month to 2025-12.
+- **The bar** (CAUSE-TEST's, by the month):
+  - t ≥ 2.0;
+  - the mean still above 0 at 6 bps;
+  - the excess above 0 over the null (the same 3-day hold started on each
+    of the month's other bars that does not reach T−2);
+  - at least 80 months.
+- **Beside, deciding nothing:**
+  - each instrument alone;
+  - the US T-Bond, which shares CAUSE-TEST's US months;
+  - Friday month-ends;
+  - the correlation with TREASURY-EOM's months (CAUSE-TEST's
+    `months.json`);
+  - the screen's chance to pass at the printed US size and at half,
+    stated before the look.
+- **The futures roll:** these CFDs may carry roll jumps. The worker's plan
+  says how they are found (dates and sizes in ATR only, no month-end
+  return) and handled, for the supervisor's yes before the look.
+- **The month-end-cycle register:** 2 lines tried (TREASURY-EOM,
+  BOND-SIBLINGS).
+
 2026-12-04 (the supervisor — TREND-FUNDING: CRYPTO TREND NET OF REAL
 FUNDING +0.122 R, STILL UNPROVEN; NO COIN-AGAINST-COIN PLAN, ~20:15Z):
 
