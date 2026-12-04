@@ -1,5 +1,94 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — SCREEN-5's DATA RULES FIXED BEFORE ANY
+OUTCOME: THE CLEANING RULE; USDHKD OUT, 43 INSTRUMENTS; F3's TIES):
+
+**Where it stands:**
+- All 818 explore files (before 2012) were downloaded by ~04:34Z.
+- The supervisor's format check passed (`verify\DUKASCOPY\check-explore.out`,
+  04:41Z): 0 missing, 0 shape errors, 0 non-positive prices, 219,890
+  trading rows.
+- SCREEN-5 (Opus, xhigh) started at 04:41Z. Its plan was approved at
+  ~04:58Z.
+- Its format-only counts ran at 04:52 and 04:56Z: no signal, no trade, no
+  R. The hash of their file list is `61edcb46…d977`.
+
+**The cleaning rule, fixed now:**
+- **Scope:** per instrument, on the bars left after the flat rows are
+  dropped and the Sunday stubs folded, in order. P is the last kept bar's
+  close; A is the mean true range of the last 20 kept bars.
+- **Drop a bar** (treat it as a flat row) when either holds:
+  - **(a) out:** its open or close lies outside [L, H] by more than 1·A;
+  - **(b) far:** any of O, H, L or C lies more than 20·A from P.
+- **Otherwise keep it,** with H widened to max(H, O, C) and L to
+  min(L, O, C).
+- The first 20 bars are only widened.
+- **No "two in a row" guard,** so a block of bad bars is dropped whole
+  and the series resumes by itself.
+
+**What it touches, on 198,893 bars of the 43:**
+- **4,933 widened** (2.5%).
+- **84 dropped as "out":** mostly a bad open on dates shared across pairs
+  (1999-12-17, 2000-04-28, 2000-10-25, 2004-05-07/10), plus a few bad lows
+  or closes (EURTRY 2005-05-04 and 2006-09-22, GBPAUD 1992-04-17, JPN225
+  2004-04-26).
+- **79 dropped as "far":** all of them the **corrupt USDZAR block,
+  2003-08-04 → 2003-12-16.** Its closes swing between 9 and 38 against a
+  true rate near 7.5. The supervisor confirmed this on its own path: the
+  monthly closes from Aug to Dec 2003 range 7.7–38.2, against 7.4–7.8 in
+  July.
+- **No real event is touched.** The largest real moves are well below
+  20·A:
+  - XAUUSD 1999-09-28, 15.6 ATR (the Washington Agreement);
+  - JPN225 1987-10-20, 14.2;
+  - USDZAR 1996-02-16, 13.7;
+  - FRA40 1991-08-19, 11.1;
+  - EURHUF 2001-05-04, 10.9;
+  - US500 1987-10-19, 10.0.
+  The smallest corrupt bar is 202 ATR. K = 25 drops the same bars; K = 15
+  would drop the real gold move.
+- **Known and left as they are:** persistent bad wicks that a per-bar
+  rule cannot see:
+  - EURNZD 2000-09/10 and 2002-11 → 2003-01;
+  - XAGUSD 2003-05 → 2003-11.
+
+  They work against D (its stop is nearer than its target), and the
+  report's data page names them.
+- **Checks:** USDZAR has no bars from 2003-08-01 to 2003-12-18. Every
+  trade whose walk crosses more than 7 calendar days without a bar is
+  counted and named, as a check, not a line.
+- **For the frozen test on 2012–26:** with no guard, a real move above
+  20·A that lasts would drop every bar after it. **SNB 2015-01-15
+  (EURCHF) is one.** The frozen test's plan must therefore check this rule
+  against the 2012+ format facts before any outcome, and amend it (for
+  example a guard plus a named list).
+
+**USDHKD out, decided before any look, for the decide years too:**
+- It is a peg: its median ATR is 4.4 bps, so 5 bps costs about 0.57 R a
+  trade by construction.
+- It also holds the worst bad ticks (2001-09-20, 48,530 ATR).
+- **TREND-D's screen and its frozen test therefore run on 43
+  instruments.**
+
+**Also fixed:**
+- **A per-instrument table** of n and m, as a data check deciding nothing.
+  No instrument is chosen or dropped later by its screen result; the
+  frozen test takes all 43.
+- **F3's ties:** each group of signals at the same close is shuffled once
+  (Fisher–Yates, one rng(20261204) stream, groups in time order). The
+  alphabetical order favoured the A–E pairs.
+- **The return a month** is taken over 2005-01 → 2011-12, when all 43
+  run.
+
+The other readings in SCREEN-5's plan stand as written:
+- Sunday stubs fold into Monday; there are no Saturday rows.
+- The 20 closes and ATR count bars, not days.
+- Past the end: a trade is not taken without a bar on or after entry + 30
+  days before 2012.
+- The null: R8's mean over every candidate day e+1 … e+30.
+- The coin flip, the pass bar and the 10 example trades (the first trade
+  of 2011 on 10 named instruments).
+
 2026-12-03 (the owner's ruling and the supervisor's — SCREEN-6 YES, ITS
 RULES FIXED BEFORE ANY LOOK; THE DOWNLOAD'S RETRY RULE, CORRECTING THE
 ENTRY BELOW):
