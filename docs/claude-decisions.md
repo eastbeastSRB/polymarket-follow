@@ -1,5 +1,39 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — TREND-FUNDING: CRYPTO TREND NET OF REAL
+FUNDING +0.122 R, STILL UNPROVEN; NO COIN-AGAINST-COIN PLAN, ~20:15Z):
+
+**TREND-FUNDING** (report `docs/reviews/trend-funding-2026-12-04.md`;
+Sonnet 5.5; peak context 270k; access scan clean; no new price read):
+- **The perp-comparable number:** 55 of TREND-H's 1,969 trades were
+  entered before their coin's perpetual existed. They carried 17.6% of
+  the profit, so TREND-D on perps is **+0.142 R spot** (1,914 trades).
+  - The supervisor recomputed the split from the saved trades: equal,
+    within one boundary trade dated on a perp's first day.
+- **Net of real Binance funding:** +0.122 R (SE 0.072, t 1.7). Funding
+  takes about 15%. Longs paid 21% a year in months when most signals
+  were long, and about 0 otherwise.
+- **Net of a swap:** at 10, 20 and 30% a year, +0.132, +0.095 and
+  +0.059 R. The mean hold is 15.4 days, not 30.
+- **The long side holds under every cost** (+0.21 to +0.28 R). The short
+  side is about 0 or below.
+- **2020–21 carries the edge;** 2022–26 is near zero (+0.059 net of
+  funding, −0.016 at a 20% swap).
+- **A coin-against-coin frozen test is not worth a plan.** Balancing
+  longs against shorts cut the month clustering only from 4.52 to 4.22,
+  and the 13 clean coins hold about 78 months. A clear answer is about
+  5–27%.
+  - A screen of hours on the 17 opened coins is worth it only if the
+    owner would trade crypto away from Finotive. Its pass lines: a hedged
+    D at +0.16 R or more after two legs; or a weekly strongest-against-
+    weakest book at an annual Sharpe of 1.5 or more.
+- **For later swap lines:** use the line's real mean hold.
+
+**Binance funding-file facts** (recorded in external-apis):
+- calc_time sits 1–47 ms after the hour in 45% of rows;
+- IOST and ONT also carry 1 h and 4 h intervals;
+- each coin's first settlement date.
+
 2026-12-04 (the supervisor — TOM-H's FINAL REVIEW STANDS: IDX-TOM CLOSED,
 DROP; THE TURN OF THE MONTH DID NOT SURVIVE 2011, ~17:33Z):
 

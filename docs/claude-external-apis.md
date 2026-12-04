@@ -967,7 +967,10 @@ reads matched.
   `manifest-funding.tsv` sha256 `93eb7b04…`.
 - **The columns:** `calc_time` (ms UTC), `funding_interval_hours`,
   `last_funding_rate` (a fraction: 0.001 = 0.10%).
-- **The rows:** 216,591 settlements, every one on the hour; no duplicates.
+- **The rows:** 216,591 settlements, every one on the hour to the second; no duplicates.
+  - **calc_time is not exact to the millisecond:** of the 17 TREND-H coins' 128,225 rows, 45% fall 1–47 ms after the nominal hour and 55% exactly on it, none before. Floor to the second before comparing with an hour (TREND-FUNDING, 2026-12-04).
+  - IOST and ONT also carry 1-hour and 4-hour intervals; the other 15 of those coins only 8 hours. Rates per settlement run from −2.00% to +0.60%.
+  - First settlements: BTC, ETH and BCH 2020-01-01 (the files' start); XRP 01-06; LTC 01-09; TRX 01-15; ETC 01-16; LINK 01-17; XMR 02-01; ZEC and DASH 02-04; BNB 02-10; ONT 02-11; BAT 02-13; IOST 02-21; ALGO 2020-06-01; CHZ 2021-01-01.
 - **First months:** most coins 2020-01/02; CAKE 2023-11, AR 2021-09.
 - **The intervals:** 8 h, except SOL at 2 h and 4 h in 2022-11 (the FTX
   weeks). 4-hour intervals appear from 2023, 1-hour from 2025 (2026 is
