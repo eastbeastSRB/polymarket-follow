@@ -140,7 +140,8 @@ function runTests(dir) {
 
 function main(scratchArg, outFile) {
   const scratch = path.resolve(scratchArg);
-  if (!path.relative(REPO, scratch).startsWith("..")) throw new Error("the scratch folder must be outside the repository");
+  const rel = path.relative(REPO, scratch);
+  if (!(rel.startsWith("..") || path.isAbsolute(rel))) throw new Error("the scratch folder must be outside the repository");
   if (fs.existsSync(scratch) && fs.readdirSync(scratch).length > 0) throw new Error("the scratch folder must be new or empty");
   const head = git("rev-parse", "HEAD").toString().trim();
   const files = git("ls-tree", "-r", "--name-only", "HEAD", "apps/poller/tomh").toString().split("\n").filter((x) => x !== "");

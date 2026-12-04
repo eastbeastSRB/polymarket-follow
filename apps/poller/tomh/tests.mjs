@@ -330,10 +330,11 @@ test("R10: made-up turns 10 days late, real windows skipped, both windows out of
   const fake = windowMarks(B, 10);
   for (const t of P.trades) for (const d of t.keptDays) { const k = B.day.indexOf(d); for (let j = k; j <= k + 3; j++) assert.ok(!real[j] && !fake[j]); }
   const Bw = barsOf("2011-01-01", "2011-12-31", (_, j) => [1000 + (j % 5), 1010, 990, 1002 + (j % 3)]);
-  const gone = Bw.day.map((d) => iso(d) >= "2011-06-01" && iso(d) <= "2011-06-07");
+  const august = ["01", "02", "03", "10", "17", "24", "31"].map((x) => `2011-08-${x}`);
+  const gone = Bw.day.map((d) => (iso(d) >= "2011-06-01" && iso(d) <= "2011-06-07") || (iso(d).startsWith("2011-08") && !august.includes(iso(d))));
   for (const k of Object.keys(Bw)) Bw[k] = Bw[k].filter((_, j) => !gone[j]);
   const Q = placeboOf({ US500: { B: Bw } }, ["US500"], 2012 * 12);
-  assert.deepEqual(Q.skipped.map((t) => iso(t.t0)), ["2011-06-10"]);
+  assert.deepEqual(Q.skipped.map((t) => iso(t.t0)), ["2011-06-10", "2011-08-10"]);
   assert.ok(!Q.trades.some((t) => iso(t.t0) === "2011-06-10"));
   assert.ok(Q.trades.some((t) => iso(t.t0) === "2011-07-10"));
   const s = excessOf(P.trades, (t) => monthOf(t.madeUp));
