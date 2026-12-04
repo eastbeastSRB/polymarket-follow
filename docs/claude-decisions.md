@@ -1,5 +1,72 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the supervisor — TOM-H-REDTEAM REPORTED: SAFE TO BUILD AFTER
+TWO CHANGES; THE ODDS ABOUT EVEN AT LOOK 1; THE BENCH COPIED, ~14:55Z):
+
+**TOM-H-REDTEAM** (report `docs/reviews/tom-h-redteam-2026-12-04.md`;
+Fable 5.2, max; peak context 410k; access scan: only reads of the
+supervisor's `verify\`):
+- **What it found sound:** no look-ahead, no leak of the sealed years,
+  and the deciding statistic is right. The plan's arithmetic reproduced
+  to the digit. The bars as recorded are fair. All five indices are
+  positive on TOMS.
+- **B1, blocking: the level.** On the real months the planned bars give
+  a total false KEEP of about 0.65%, not 0.5%. The months lean to the
+  downside, and the SE is estimated.
+  - **The supervisor's check:** one look at z 2.58 on 168 months
+    bootstrapped from the 252 all-5 months gives 0.611%, against the
+    normal model's 0.494% (`verify\SCREEN-6\check-toms-clean.cjs`, BOOT).
+  - **The fix:** KEEP bars + 0.10 (2.79, 2.99, 3.03, 3.05, 3.05, 3.05);
+    DROP's bars unchanged. It costs about 4 points of KEEP.
+- **B2, blocking: the build's guards must be plan text before the
+  build:** the home and byte copies, the freeze list, the gate, the
+  checker's place, the order, and the crash and disagreement rules.
+- **Should-fix:**
+  - **S1:** page 1's odds at realistic noise. The indices moved together
+    more each decade, and synchronous CFD bars show it. With KEEP bars
+    + 0.10, KEEP-if-as-screened at look 1 is 45–54% (59–69% by 2031),
+    and DROP-if-nothing is 55–64%. **Look 1 is about an even chance of a
+    clear answer.**
+  - **S2:** B 0.15 stated honestly.
+  - **S3:** no beside line prints a verdict.
+  - **S4:** a mechanical Check 1 with a tripwire on the price level at
+    the 2013 switch.
+  - **S5:** a placebo line.
+  - **S6:** a Sunday-row cross-check of engine and checker on XAUUSD and
+    EURUSD 1999–2011.
+  - **S7:** holiday-evening rows listed, not folded.
+  - **S8:** a forward-look procedure.
+  - **S9:** inactivity and the minimum lot size on page 1.
+- **The predictions:**
+  - **P3** may ride beside, with its definition given as plan text. On
+    the explore years it read the opposite way: Friday entries +0.068
+    against +0.196.
+  - **P2 and P4 stay out:** P2 cannot be seen at this sample size, and
+    P4 is a tradeable line's outcome on the sealed years.
+- **N1:** the verdict is free of costs. The excess carries the same cost
+  on both sides, so a KEEP says the turn beat the rest of the month, not
+  that the trade pays after costs and swap.
+
+**Done by the supervisor at once** (B2's "durable copies"):
+- the screens' and plans' scratch benches (SCREEN-5 … SCREEN-9,
+  TOM-H-PLAN, TOM-H-PLAN-2, SYSTEM-MATH, the Fable reviews, IDEA-HUNT,
+  FOMC-DAY-READ; 62 MB, 470 files) were copied to
+  `F:\polymarket-follow-research\BENCH-COPIES\2026-12-04\`, hashed in
+  `manifest-2026-12-04.tsv`;
+- the Dukascopy day and hour files, as of 14:54Z, were copied to the
+  supervisor's `data-copy\DUKASCOPY\`.
+
+**For the owner's ruling:**
+- the level (KEEP + 0.10 recommended);
+- B 0.15 stated honestly;
+- run at about even odds;
+- holiday rows listed;
+- P3 in, P2 and P4 out;
+- the placebo and the cross-check.
+
+Then TOM-H-PLAN-2 writes every change as plan text, and the build follows
+after the weekly usage reset.
+
 2026-12-04 (the owner's rulings and the supervisor's — FRED'S YIELDS AND
 KEN FRENCH'S LIBRARY APPROVED; FIVE PREDICTIONS WRITTEN BEFORE ANY SEALED
 BYTE; CAUSE-TEST's RULES FIXED BEFORE ANY LOOK, ~14:45Z):
