@@ -849,3 +849,41 @@ counts):
 - **A 429 came after about 10 quick requests** (MKT-DATA, 03:19Z).
 - **The pace achieved:** at one request every 30 s, between 25 and 68 files
   an hour. Nights were faster.
+
+### The Fed's FOMC meeting calendar (`https://www.federalreserve.gov/monetarypolicy/`)
+
+The owner approved it (decisions 2026-12-04, "THE FED's FOMC CALENDAR
+APPROVED"). FED-CAL read it with WebFetch on 2026-12-04.
+
+**The pages:**
+- `fomchistorical<YYYY>.htm` for 1980–2020;
+- `fomccalendars.htm` for 2021–2026. No historical page exists yet for
+  2021 or later.
+
+**The labels:**
+- A heading reads "Meeting", "Conference Call", or (from 2013) a heading
+  marked "(unscheduled)", "(cancelled)" or "(notation vote)".
+- The word "scheduled" is never printed. A plain "Meeting" heading is read
+  as scheduled.
+
+**The files** (`F:\polymarket-follow-research\FED\`):
+- **`fomc-meetings.csv`:** 497 rows, 1980-01-08 → 2026-12-09, sha256
+  `f6a78945…5e96`. It holds 379 scheduled meetings, 5 unscheduled and 113
+  calls.
+- **`fomc-scheduled-1981-2011.csv`:** 248 rows, sha256 `da765f7b…521d`.
+  Exactly 8 a year from 1981.
+- The check is in `check.out`.
+
+**Quirks:**
+- **2003:** a separate "September 15 Meeting" (no statement) sits beside
+  September 16. The screen file keeps September 16 only.
+- **1980:** 11 plain meetings.
+- **2020:** the March 17–18 meeting was cancelled, and two unscheduled
+  meetings were held (March 2 and 15). Notation votes are left out.
+- Three calls fall on a weekend.
+- Two-day meetings that cross a month are printed as "Apr/May 30-1".
+
+**Known in advance:** scheduled meetings are published ahead. For a live
+tool, read `fomccalendars.htm`, which lists the current and next year.
+WebFetch returns a model's quote of the page, not the raw HTML; repeat
+reads matched.
