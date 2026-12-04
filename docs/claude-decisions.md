@@ -1,5 +1,36 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-04 (the owner's ruling — TOM-H's PLAN, YES):
+
+**The owner (~05:36Z):** "ok, ma men, yeah, you can start with the plan."
+
+**What follows:**
+- **TOM-H-PLAN** (Opus 5.5, max, fresh) writes the plan for IDX-TOM's
+  frozen test on 2012-01 → 2026 (`docs/reviews/tom-h-plan-2026-12-04.md`).
+- The plan gate comes first: the chance of a clear answer, from counts and
+  from the explore trades only.
+- It settles each of these before any 2012+ outcome is seen:
+  - the sample;
+  - the index set: the 5 screened, or those plus Finotive's other 7 index
+    CFDs;
+  - the statistic, the z for the 5 lines tried, and B;
+  - the stop version;
+  - the cleaning rule on 2012+ format facts;
+  - the looks;
+  - the build.
+- 2012+ files may be read for format facts only.
+
+**The owner also asked what more could be downloaded to add indices.**
+- Finotive lists 12 index CFDs. Dukascopy holds daily candles for the 7
+  not yet downloaded:
+  - US30 and GER40, from 2013-09;
+  - HK50, from 2013-06;
+  - AUS200, EU50 and ESP35, from 2014-06;
+  - CHINA50, from 2017-07.
+- That is about 90 yearly files.
+- The supervisor asks the owner's yes for them (Iron Rule 1) before any
+  download.
+
 2026-12-04 (the supervisor — SCREEN-6: IDX-TOM PASSES; TREND-50,
 TREND-100 AND IDX-DIP FAIL):
 
