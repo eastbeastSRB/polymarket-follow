@@ -1,5 +1,50 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-05 (the owner's ruling — THE PROJECT SHUT DOWN: TASKS STOPPED,
+DATA DELETED AS LISTED, ~05:17Z):
+
+**The owner** (2026-12-05): "let's stop whole project, schedulers,
+collector, remove what we don't need, and only stay with this project and
+maybe with some data which can be re-used". On the supervisor's exact
+list, the owner answered "Yes, as listed".
+
+- **The 5 Windows tasks** (`polymarket-follow poller`, `poller check`,
+  `paper`, `market1`, `backup`) were stopped at about 05:12Z; the
+  collector no longer runs.
+  - Disabling them needs administrator rights, so the owner disables
+    them from an elevated window.
+  - polymarket-lab's tasks were not touched.
+- **Removed:** the spare git worktree `E:\coding\polymarket-follow-polish-run`
+  (11 MB). Its link to the main repository's `node_modules` was removed
+  first, and the main repository is intact.
+- **Deleted from `F:\polymarket-follow-research\`,** 05:14–05:16Z (log:
+  the supervisor's `verify\cleanup-2026-12-05.log`; none left):
+  - WAVE-H, FRESH, COPY-H, ANALYZER (the Hyperliquid and analyzer stores,
+    about 540 GB);
+  - EARLY;
+  - the old study outputs: FIND-1 … FIND-7, FIND-5-10, FIND-6-EXITS,
+    FIND-REVIEW-6/A/C, FIND-SLOTS, R2-LABELS, R2-STYLE, R3-PAPER,
+    R3-WEEKDAY, R8-PRETEST, KIT, COPY-H-torn-20261126 and
+    COPY-H-aside-20261127.
+
+  F: went from 871 GB to 326 GB used. **Their results stay in
+  `docs/reviews` and in this log; the stores themselves cannot be
+  restored except by re-downloading.**
+- **Kept:**
+  - the repository and the supervisor's folder;
+  - in `F:\polymarket-follow-research\`: BINANCE, DUKASCOPY,
+    DUKASCOPY-BONDS, FRED-YIELDS, FED (reusable market data, about
+    0.4 GB), BENCH-COPIES, and the frozen tests' outputs COMP-H, TREND-H
+    and TOM-H;
+  - `F:\polymarket-follow\` (the collector's Polymarket recordings
+    2026-11-10 → 12-05, 10.5 GB, plus paper and market1);
+  - `F:\backups\polymarket-follow\`;
+  - the MongoDB database `polymarket_follow`.
+- **The architecture's sections** on the collector, the paper experiment,
+  MARKET-1, WAVE-H, the analyzer and COPY-H describe code that no longer
+  runs, and stores that are partly deleted. The code stays in the
+  repository and its history.
+
 2026-12-04 (the owner's ruling — THE RESEARCH ENDS HERE; THE COME-BACK
 NOTE; WHAT STILL RUNS, ~21:26Z):
 

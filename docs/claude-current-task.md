@@ -13,6 +13,11 @@ polymarket-follow: a watch-only tracker of Polymarket Perps traders
 - WAVE-H's one look: NOT SETTLED. The polishing's look 1: WITHHELD.
 - COPY-H: closed NO (2026-12-02).
 
+**THE PROJECT IS SHUT DOWN (2026-12-05):** its Windows tasks are stopped (the
+collector too) and the big Hyperliquid and analyzer stores are deleted; the
+repository, the reusable market data and the recordings are kept (decisions
+2026-12-05, "THE PROJECT SHUT DOWN").
+
 **THE RESEARCH ENDED on 2026-12-04, by the owner's ruling** (decisions
 2026-12-04, "THE RESEARCH ENDS HERE"). No further work is planned. To come
 back, read that entry first: it holds the come-back note (the rules for

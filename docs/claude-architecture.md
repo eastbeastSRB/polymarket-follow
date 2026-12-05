@@ -4,6 +4,8 @@ This file describes the system as it exists, and only that — no plans, no
 history. Every build that changes the shape updates it in the same commit.
 What is planned: the plan page. Why: decisions.
 
+**Shut down 2026-12-05** (decisions 2026-12-05, "THE PROJECT SHUT DOWN"): no task runs, and the stores of WAVE-H, FRESH, COPY-H, the analyzer and EARLY are deleted. The sections below describe the code as built; it stays in the repository.
+
 ## The collector (C1), live since 2026-11-10 (parts 0–6, 2026-11-11)
 
 **What it is.** One Node 24 program, the poller (`apps/poller`, TypeScript,
