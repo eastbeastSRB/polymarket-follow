@@ -1,5 +1,14 @@
 # Decisions log (append-only; newest on top)
 
+2026-12-05 (the owner — THE PROJECT'S TASKS DELETED; THE PROJECT CLOSED):
+
+**The owner disabled and deleted the 5 `polymarket-follow` Windows tasks.**
+- The supervisor checked: none remains.
+- polymarket-lab's tasks are untouched.
+
+The owner moves on to another project. This repository, the supervisor's
+folder and the kept data stay as the record.
+
 2026-12-05 (the owner's ruling — THE PROJECT SHUT DOWN: TASKS STOPPED,
 DATA DELETED AS LISTED, ~05:17Z):
 
